@@ -8,7 +8,7 @@ Mounts `docs/` at GitHub Pages subpath `/veristack-studio/` on 127.0.0.1 and ver
      0 failed responses (>=400), 0 external network requests, and 0px horizontal overflow.
   2. All 6 interactive catalog filter tabs (`all`, `mcp-ai`, `eu-compliance`, `devops-security`,
      `saas-productivity`, `showcase`) click cleanly and display exact expected card counts (21/4/4/4/4/5).
-  3. All 12/12 live Polar.sh checkout links resolve in the rendered DOM with 0 unauthorized links.
+  3. All 14/14 live Polar.sh checkout links resolve in the rendered DOM with 0 unauthorized links.
   4. Live XSS probe injected into the Scope Estimator `#project-note` field triggers zero script execution
      (`window.__xss === undefined`, 0 dialogs) and strips angle brackets in the generated scope brief.
 """
@@ -48,6 +48,8 @@ EXPECTED_POLAR_LINKS = {
     "https://buy.polar.sh/polar_cl_EspE4Y0w5jDkROFKunZtbQCoq6T9cqrluxIjs0kPsHI",
     "https://buy.polar.sh/polar_cl_Ecg7jBMaMuCuO8c88FbUi8gv3fRfF7Ih168TK2LUhVG",
     "https://buy.polar.sh/polar_cl_hSkScguYzT1T7E9G771Du2MqtoK9DiWVBnffI1geyzY",
+    "https://buy.polar.sh/polar_cl_R03T6zzlREf8CQoz9aMsKToWfpHrIcNnqFak44UNwpH",
+    "https://buy.polar.sh/polar_cl_soDAz1LrPLMdegwSv8tk5uU4MRdhrdRj1s2LY0YdeAe",
 }
 
 EXPECTED_FILTER_COUNTS = [
@@ -179,7 +181,7 @@ def run_audit() -> dict:
                         assert metrics["xssType"] == "undefined"
 
                         if page_name == "index.html" and vp_name == "desktop-1440x900":
-                            # Verify all 12/12 Polar.sh checkout links rendered in DOM
+                            # Verify all 14/14 Polar.sh checkout links rendered in DOM
                             polar_hrefs = set(
                                 page.evaluate(
                                     """() => Array.from(document.querySelectorAll('a[href^="https://buy.polar.sh/"]'))

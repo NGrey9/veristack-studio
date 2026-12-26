@@ -20,9 +20,9 @@ const ALL_DOCS_FILES = [...HTML_FILES, 'styles.css', 'app.js'];
 const EXPECTED_STRICT_CSP =
   "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none';";
 
-// All 12 live authorized Polar.sh checkout links for VeriStack Studio (ngrey9-studio):
+// All 14 live authorized Polar.sh checkout links for VeriStack Studio (ngrey9-studio):
 // ReqMCP ($29/$49/yr) + MCPKit Pro ($79/$199) + CertCliff 2027 ($39/$129) + DataExit Kit ($79/$199)
-// + CRAGuard ($49/$149) + EUFlow E-Invoice ($49/$149).
+// + CRAGuard ($49/$149) + EUFlow E-Invoice ($49/$149) + VaultShield ($24/$49).
 const POLAR_REQMCP_INDIE =
   'https://buy.polar.sh/polar_cl_h5maDK7K2JyWm8ktN55I0OWttdWpZ0AmDSzwc0XtGQt';
 const POLAR_REQMCP_TEAM =
@@ -47,6 +47,10 @@ const POLAR_EUFLOW_SOLO =
   'https://buy.polar.sh/polar_cl_Ecg7jBMaMuCuO8c88FbUi8gv3fRfF7Ih168TK2LUhVG';
 const POLAR_EUFLOW_TEAM =
   'https://buy.polar.sh/polar_cl_hSkScguYzT1T7E9G771Du2MqtoK9DiWVBnffI1geyzY';
+const POLAR_VAULTSHIELD_SOLO =
+  'https://buy.polar.sh/polar_cl_R03T6zzlREf8CQoz9aMsKToWfpHrIcNnqFak44UNwpH';
+const POLAR_VAULTSHIELD_TEAM =
+  'https://buy.polar.sh/polar_cl_soDAz1LrPLMdegwSv8tk5uU4MRdhrdRj1s2LY0YdeAe';
 
 const ALLOWED_POLAR_CHECKOUT_URLS = new Set([
   POLAR_REQMCP_INDIE,
@@ -61,6 +65,8 @@ const ALLOWED_POLAR_CHECKOUT_URLS = new Set([
   POLAR_CRAGUARD_TEAM,
   POLAR_EUFLOW_SOLO,
   POLAR_EUFLOW_TEAM,
+  POLAR_VAULTSHIELD_SOLO,
+  POLAR_VAULTSHIELD_TEAM,
 ]);
 
 const EXPECTED_22_PUBLIC_REPOS = [
@@ -252,7 +258,7 @@ test('All HTML pages enforce Strict CSP, balanced tags, zero broken links, and s
         if (u.hostname === 'buy.polar.sh') {
           assert.ok(
             ALLOWED_POLAR_CHECKOUT_URLS.has(value),
-            `docs/${file}: unauthorized Polar.sh checkout URL ${value} (must be one of the 12 verified VeriStack Studio links)`
+            `docs/${file}: unauthorized Polar.sh checkout URL ${value} (must be one of the 14 verified VeriStack Studio links)`
           );
         }
         continue;
@@ -377,7 +383,7 @@ test('Zero placeholders, zero local workspace leaks, and zero fabricated claims'
   }
 });
 
-test('Studio Catalog v5 (v1.6.0) verifies all 22 Public Repos, 19 Live Pages, 6 Category Filters, Showcases, 12/12 Live Polar.sh Checkouts, and #services', () => {
+test('Studio Catalog v5 (v1.7.0) verifies all 22 Public Repos, 19 Live Pages, 6 Category Filters, Showcases, 14/14 Live Polar.sh Checkouts, and #services', () => {
   const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
   const readmeMd = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   const privacyHtml = fs.readFileSync(path.join(DOCS_DIR, 'privacy.html'), 'utf8');
@@ -414,24 +420,26 @@ test('Studio Catalog v5 (v1.6.0) verifies all 22 Public Repos, 19 Live Pages, 6 
     POLAR_CRAGUARD_TEAM,
     POLAR_EUFLOW_SOLO,
     POLAR_EUFLOW_TEAM,
+    POLAR_VAULTSHIELD_SOLO,
+    POLAR_VAULTSHIELD_TEAM,
     'https://github.com/NGrey9',
     'https://www.upwork.com/freelancers/~01cf418859265ced48',
   ]) {
     assert.ok(indexHtml.includes(`href="${extraUrl}"`), `docs/index.html missing verified anchor href="${extraUrl}"`);
   }
 
-  // 2. Verify all 12/12 live Polar.sh checkout links and zero unauthorized Polar links
+  // 2. Verify all 14/14 live Polar.sh checkout links and zero unauthorized Polar links
   const allPolarLinks = [...indexHtml.matchAll(/https:\/\/buy\.polar\.sh\/[^\s"']+/g)].map((m) => m[0]);
   const uniquePolarLinks = new Set(allPolarLinks);
   assert.equal(
     uniquePolarLinks.size,
-    12,
-    `Expected exactly 12 unique Polar.sh checkout links, found ${uniquePolarLinks.size}`
+    14,
+    `Expected exactly 14 unique Polar.sh checkout links, found ${uniquePolarLinks.size}`
   );
   assert.deepEqual(
     uniquePolarLinks,
     ALLOWED_POLAR_CHECKOUT_URLS,
-    'Polar.sh checkout links on docs/index.html must match the exact 12 authorized URLs'
+    'Polar.sh checkout links on docs/index.html must match the exact 14 authorized URLs'
   );
   for (const polarUrl of ALLOWED_POLAR_CHECKOUT_URLS) {
     assert.ok(readmeMd.includes(polarUrl), `README.md missing live Polar.sh checkout URL ${polarUrl}`);
@@ -471,15 +479,21 @@ test('Studio Catalog v5 (v1.6.0) verifies all 22 Public Repos, 19 Live Pages, 6 
   assert.ok(euflowSpotlightMatch[1].includes(`href="${POLAR_EUFLOW_SOLO}"`), '#euflow-einvoice missing Solo $49 link');
   assert.ok(euflowSpotlightMatch[1].includes(`href="${POLAR_EUFLOW_TEAM}"`), '#euflow-einvoice missing Team $149 link');
 
-  // 3. Required Studio Catalog v5 (v1.6.0) real strings & #services B2B ladders + 60-second diagnostics
+  const vaultshieldSpotlightMatch = indexHtml.match(/<article class="spotlight-card" id="vaultshield">([\s\S]*?)<\/article>/);
+  assert.ok(vaultshieldSpotlightMatch, 'docs/index.html missing #vaultshield spotlight card');
+  assert.ok(vaultshieldSpotlightMatch[1].includes(`href="${POLAR_VAULTSHIELD_SOLO}"`), '#vaultshield missing Solo $24 link');
+  assert.ok(vaultshieldSpotlightMatch[1].includes(`href="${POLAR_VAULTSHIELD_TEAM}"`), '#vaultshield missing Team $49 link');
+
+  // 3. Required Studio Catalog v5 (v1.7.0) real strings & #services B2B ladders + 60-second diagnostics
   const requiredIndexStrings = [
     'VeriStack Studio',
     'ngrey9-studio',
     'Studio Catalog v5',
-    'v1.6.0',
+    'v1.7.0',
     'nguyennhanqng123@gmail.com',
     'Polar.sh',
     '$0',
+    '$24',
     '$29',
     '$39',
     '$49',
@@ -489,7 +503,7 @@ test('Studio Catalog v5 (v1.6.0) verifies all 22 Public Repos, 19 Live Pages, 6 
     '$199',
     '22 Live Repos',
     '19 Live Pages',
-    '12 Polar.sh USD',
+    '14 Polar.sh USD',
     'Competition &amp; Open-Source Engineering Showcases',
     '60-Second Quantitative Diagnostics',
     'EN 16931',
@@ -653,6 +667,16 @@ test('Studio Catalog v5 (v1.6.0) verifies all 22 Public Repos, 19 Live Pages, 6 
     'EUFlow E-Invoice catalog card missing live Solo $49 / Team $149 Polar.sh buttons'
   );
 
+  const vaultshieldCard = cardBlocks.find(([, cat, body]) => cat === 'devops-security' && body.includes('<h3>VaultShield</h3>'));
+  assert.ok(
+    vaultshieldCard &&
+      vaultshieldCard[2].includes(`href="${POLAR_VAULTSHIELD_SOLO}"`) &&
+      vaultshieldCard[2].includes('Solo $24 ↗') &&
+      vaultshieldCard[2].includes(`href="${POLAR_VAULTSHIELD_TEAM}"`) &&
+      vaultshieldCard[2].includes('Team $49 ↗'),
+    'VaultShield catalog card missing live Solo $24 / Team $49 Polar.sh buttons'
+  );
+
   const veilEscrowCard = cardBlocks.find(([, cat, body]) => cat === 'showcase' && body.includes('<h3>VeilEscrow</h3>'));
   assert.ok(
     veilEscrowCard &&
@@ -694,7 +718,9 @@ test('Studio Catalog v5 (v1.6.0) verifies all 22 Public Repos, 19 Live Pages, 6 
     assert.ok(html.includes('VeriStack Studio (ngrey9-studio)'), `docs/${label}: missing VeriStack Studio (ngrey9-studio)`);
     assert.ok(html.includes('nguyennhanqng123@gmail.com'), `docs/${label}: missing real email`);
     assert.ok(html.includes('Polar.sh'), `docs/${label}: missing Polar.sh Merchant of Record notice`);
+    assert.ok(html.includes('VaultShield'), `docs/${label}: missing VaultShield product coverage`);
   }
+  assert.ok(termsHtml.includes('14 Live Products'), 'docs/terms.html: missing 14 Live Products heading');
   assert.ok(refundHtml.includes('14 calendar days'), 'docs/refund.html: missing 14 calendar days refund policy');
   assert.ok(refundHtml.includes('Merchant of Record'), 'docs/refund.html: missing Merchant of Record wording');
 });
