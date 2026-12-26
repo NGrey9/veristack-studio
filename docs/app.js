@@ -8,246 +8,293 @@
   'use strict';
 
   const TRACKS = Object.freeze({
+    'eu-cra': {
+      id: 'eu-cra',
+      name: 'EU CRA Article 14 SBOM / OpenVEX Pipeline',
+      unitNoun: 'repositories & release streams',
+      defaultUnits: 6,
+      tiers: {
+        wedge: {
+          label: 'Stage 1 — CRA Gap Audit & Blueprint',
+          baseMin: 2000,
+          baseMax: 2600,
+          includedUnits: 6,
+          perUnitMin: 90,
+          perUnitMax: 120,
+          daysMin: 4,
+          daysMax: 5,
+          capMax: 3000,
+        },
+        core: {
+          label: 'Stage 2 — Core Post-Release Hub Rollout',
+          baseMin: 6000,
+          baseMax: 10500,
+          includedUnits: 12,
+          perUnitMin: 220,
+          perUnitMax: 320,
+          daysMin: 12,
+          daysMax: 18,
+          capMax: 14500,
+        },
+        enterprise: {
+          label: 'Stage 2 — Enterprise Multi-Org CRA Pipeline',
+          baseMin: 10500,
+          baseMax: 15500,
+          includedUnits: 20,
+          perUnitMin: 260,
+          perUnitMax: 350,
+          daysMin: 15,
+          daysMax: 25,
+          capMax: 18000,
+        },
+      },
+      retainerMonthly: 1000,
+      criteria: [
+        'Validated CycloneDX 1.6 SBOM + OpenVEX v0.2.0 artifacts from client lockfiles',
+        'Simulated 24h CISA-KEV exit-code-2 drill with 24h/72h/14d ENISA draft output',
+        'SHA-256 tamper-evident audit chain, SSRF-hardened alerts & 14-day warranty (technical tooling only; not legal advice)',
+      ],
+    },
+    'eu-einvoice': {
+      id: 'eu-einvoice',
+      name: 'Germany EN 16931 / Shopify & ERP E-Rechnung',
+      unitNoun: 'tax/document scenarios',
+      defaultUnits: 8,
+      tiers: {
+        wedge: {
+          label: 'Stage 1 — Audit & Staging Blueprint',
+          baseMin: 950,
+          baseMax: 1250,
+          includedUnits: 8,
+          perUnitMin: 55,
+          perUnitMax: 75,
+          daysMin: 4,
+          daysMax: 5,
+          capMax: 1500,
+        },
+        core: {
+          label: 'Stage 2 — Core Production Integration',
+          baseMin: 4500,
+          baseMax: 7500,
+          includedUnits: 14,
+          perUnitMin: 160,
+          perUnitMax: 220,
+          daysMin: 10,
+          daysMax: 15,
+          capMax: 9500,
+        },
+        enterprise: {
+          label: 'Stage 2 — Multi-Store EN 16931 + ERP/DATEV',
+          baseMin: 7500,
+          baseMax: 10500,
+          includedUnits: 20,
+          perUnitMin: 190,
+          perUnitMax: 250,
+          daysMin: 14,
+          daysMax: 20,
+          capMax: 12000,
+        },
+      },
+      retainerMonthly: 650,
+      criteria: [
+        'Valid XRechnung 3.0.2 & ZUGFeRD 2.3 PDF/A-3B (0-cent rounding variance)',
+        'Immutable GoBD sequential ledger + TypeCode 381 Credit Note & DATEV EXTF CSV',
+        'Automated Vitest concurrency & HMAC/VIES report ready for Steuerberater review',
+      ],
+    },
+    'mcp-n8n': {
+      id: 'mcp-n8n',
+      name: 'Enterprise MCP Server + GitHub Actions CI FinOps',
+      unitNoun: 'MCP tools & workflow guards',
+      defaultUnits: 6,
+      tiers: {
+        wedge: {
+          label: 'Stage 1 — MCP Security & CI FinOps Audit',
+          baseMin: 1500,
+          baseMax: 2100,
+          includedUnits: 6,
+          perUnitMin: 80,
+          perUnitMax: 105,
+          daysMin: 4,
+          daysMax: 5,
+          capMax: 2500,
+        },
+        core: {
+          label: 'Stage 2 — Hardened MCP + RunnerFuse Core',
+          baseMin: 5500,
+          baseMax: 9500,
+          includedUnits: 12,
+          perUnitMin: 200,
+          perUnitMax: 280,
+          daysMin: 10,
+          daysMax: 16,
+          capMax: 12500,
+        },
+        enterprise: {
+          label: 'Stage 2 — Enterprise MCP Platform + Org FinOps',
+          baseMin: 9000,
+          baseMax: 13500,
+          includedUnits: 18,
+          perUnitMin: 230,
+          perUnitMax: 310,
+          daysMin: 14,
+          daysMax: 22,
+          capMax: 15000,
+        },
+      },
+      retainerMonthly: 800,
+      criteria: [
+        'Scoped OAuth 2.1 / RBAC MCP server with dual-stage Zero-Leak redaction & idempotency',
+        'ReqMCP CI contract diff gates (JUnit/SARIF) + RunnerFuse BigInt micro-cent CI circuit breaker',
+        'Adversarial SSRF, HMAC & runaway-loop kill tests passing 100% + Docker/VPC runbook',
+      ],
+    },
+    'voice-ai': {
+      id: 'voice-ai',
+      name: 'Twilio ConversationRelay Voice AI + CRM',
+      unitNoun: 'call intents & tool actions',
+      defaultUnits: 5,
+      tiers: {
+        wedge: {
+          label: 'Stage 1 — Voice AI Prototype Wedge',
+          baseMin: 950,
+          baseMax: 1300,
+          includedUnits: 5,
+          perUnitMin: 55,
+          perUnitMax: 75,
+          daysMin: 4,
+          daysMax: 5,
+          capMax: 1500,
+        },
+        core: {
+          label: 'Stage 2 — Core Multilingual Receptionist',
+          baseMin: 4500,
+          baseMax: 7200,
+          includedUnits: 10,
+          perUnitMin: 170,
+          perUnitMax: 230,
+          daysMin: 10,
+          daysMax: 15,
+          capMax: 8500,
+        },
+        enterprise: {
+          label: 'Stage 2 — Voice AI + CRM + 24/7 QA Platform',
+          baseMin: 6800,
+          baseMax: 9000,
+          includedUnits: 16,
+          perUnitMin: 180,
+          perUnitMax: 240,
+          daysMin: 14,
+          daysMax: 20,
+          capMax: 10000,
+        },
+      },
+      retainerMonthly: 650,
+      criteria: [
+        'Live Twilio ConversationRelay WebSocket + verified HMAC-SHA1 signature security',
+        'Async mid-stream barge-in cancellation, <1ms safety escalation & PCI redaction',
+        'Pytest atomic slot-lock concurrency proof (0 double-bookings) + operator telemetry UI',
+      ],
+    },
     'playwright-qa': {
       id: 'playwright-qa',
-      name: 'Playwright E2E QA & GA4/Consent v2',
+      name: 'Playwright E2E QA & GA4/Consent Mode v2',
       unitNoun: 'core user flows',
       defaultUnits: 10,
       tiers: {
         wedge: {
-          label: 'Fixed-Price Wedge',
+          label: 'Entry Wedge — Playwright + Consent v2 Gate',
           baseMin: 600,
-          baseMax: 600,
+          baseMax: 950,
           includedUnits: 10,
-          perUnitMin: 40,
-          perUnitMax: 55,
+          perUnitMin: 45,
+          perUnitMax: 65,
           daysMin: 3,
           daysMax: 4,
-          capMax: 1200,
+          capMax: 1500,
         },
         core: {
-          label: 'Core Production Suite',
+          label: 'Stage 2 — Core Production QA Suite',
           baseMin: 2500,
-          baseMax: 3400,
+          baseMax: 4500,
           includedUnits: 20,
-          perUnitMin: 90,
-          perUnitMax: 130,
+          perUnitMin: 110,
+          perUnitMax: 150,
           daysMin: 8,
           daysMax: 12,
           capMax: 6500,
         },
         enterprise: {
-          label: 'Full Platform QA + Analytics Ops',
+          label: 'Stage 2 — Full Platform QA + Analytics Ops',
           baseMin: 5000,
-          baseMax: 6800,
+          baseMax: 7800,
           includedUnits: 30,
-          perUnitMin: 110,
-          perUnitMax: 150,
+          perUnitMin: 130,
+          perUnitMax: 175,
           daysMin: 14,
           daysMax: 20,
-          capMax: 9500,
+          capMax: 10000,
         },
       },
       retainerMonthly: 450,
       criteria: [
-        '100% passing Playwright specs with HTML trace artifacts & screenshots',
-        'Verified GA4 GET/POST & Consent Mode v2 (gcs/gcd) regression assertions',
-        '1-command README, CI workflow file & 14-day bug-fix warranty',
-      ],
-    },
-    'eu-einvoice': {
-      id: 'eu-einvoice',
-      name: 'Shopify / EU EN 16931 E-Rechnung',
-      unitNoun: 'tax/document scenarios',
-      defaultUnits: 8,
-      tiers: {
-        wedge: {
-          label: 'Fixed-Price Wedge',
-          baseMin: 950,
-          baseMax: 950,
-          includedUnits: 8,
-          perUnitMin: 50,
-          perUnitMax: 65,
-          daysMin: 4,
-          daysMax: 5,
-          capMax: 1200,
-        },
-        core: {
-          label: 'Core Production Integration',
-          baseMin: 4500,
-          baseMax: 5800,
-          includedUnits: 14,
-          perUnitMin: 130,
-          perUnitMax: 180,
-          daysMin: 10,
-          daysMax: 15,
-          capMax: 7500,
-        },
-        enterprise: {
-          label: 'Multi-Store EN 16931 + ERP/DATEV',
-          baseMin: 6800,
-          baseMax: 8400,
-          includedUnits: 20,
-          perUnitMin: 150,
-          perUnitMax: 200,
-          daysMin: 15,
-          daysMax: 22,
-          capMax: 9500,
-        },
-      },
-      retainerMonthly: 550,
-      criteria: [
-        'Valid XRechnung 3.0.2 & ZUGFeRD 2.3 PDF/A-3B (0-cent rounding variance)',
-        'GoBD sequential ledger + TypeCode 381 Credit Note & DATEV EXTF CSV',
-        'Automated Vitest validation report covering VAT/VIES & HMAC webhooks',
-      ],
-    },
-    'voice-ai': {
-      id: 'voice-ai',
-      name: 'Twilio ConversationRelay Voice AI',
-      unitNoun: 'call intents & tool actions',
-      defaultUnits: 5,
-      tiers: {
-        wedge: {
-          label: 'Fixed-Price Wedge',
-          baseMin: 1050,
-          baseMax: 1200,
-          includedUnits: 5,
-          perUnitMin: 50,
-          perUnitMax: 60,
-          daysMin: 4,
-          daysMax: 5,
-          capMax: 1200,
-        },
-        core: {
-          label: 'Core Production Receptionist',
-          baseMin: 3600,
-          baseMax: 5200,
-          includedUnits: 10,
-          perUnitMin: 140,
-          perUnitMax: 190,
-          daysMin: 10,
-          daysMax: 15,
-          capMax: 8000,
-        },
-        enterprise: {
-          label: 'Multi-Clinic Voice + CRM + Telemetry',
-          baseMin: 6200,
-          baseMax: 8200,
-          includedUnits: 16,
-          perUnitMin: 160,
-          perUnitMax: 210,
-          daysMin: 15,
-          daysMax: 22,
-          capMax: 9500,
-        },
-      },
-      retainerMonthly: 650,
-      criteria: [
-        'Live Twilio ConversationRelay WebSocket + verified HMAC-SHA1 security',
-        'Async mid-stream barge-in cancellation, SMS confirmation & fallback escalation',
-        'Pytest concurrency proof (0 double-bookings) + telemetry dashboard',
+        '100% passing Playwright specs with downloadable HTML trace artifacts & screenshots',
+        'Verified GA4 GET/POST & EEA Consent Mode v2 (gcs/gcd) pre/post-CMP assertions',
+        '1-command README, CI workflow pipeline, Slack/Discord alerts & 14-day warranty',
       ],
     },
     'chrome-mv3': {
       id: 'chrome-mv3',
-      name: 'Chrome Extension MV3 & Plugin Engineering',
+      name: 'Chrome Extension MV3 & Figma Plugin Engineering',
       unitNoun: 'views & integration hooks',
       defaultUnits: 6,
       tiers: {
         wedge: {
-          label: 'Fixed-Price Wedge',
+          label: 'Entry Wedge — MV3 / Plugin Prototype',
           baseMin: 750,
-          baseMax: 950,
+          baseMax: 1050,
           includedUnits: 6,
-          perUnitMin: 45,
-          perUnitMax: 60,
+          perUnitMin: 50,
+          perUnitMax: 65,
           daysMin: 3,
           daysMax: 5,
-          capMax: 1200,
+          capMax: 1500,
         },
         core: {
-          label: 'Core Production MV3 / Plugin Build',
+          label: 'Stage 2 — Core Production MV3 / Plugin Build',
           baseMin: 2500,
-          baseMax: 4200,
+          baseMax: 4800,
           includedUnits: 12,
-          perUnitMin: 110,
-          perUnitMax: 150,
+          perUnitMin: 120,
+          perUnitMax: 165,
           daysMin: 10,
           daysMax: 14,
           capMax: 7000,
         },
         enterprise: {
-          label: 'Extension / Plugin SaaS + Sync Backend',
+          label: 'Stage 2 — Extension / Plugin + Sync Backend',
           baseMin: 5200,
-          baseMax: 7400,
-          includedUnits: 18,
-          perUnitMin: 140,
-          perUnitMax: 185,
-          daysMin: 14,
-          daysMax: 20,
-          capMax: 9500,
-        },
-      },
-      retainerMonthly: 400,
-      criteria: [
-        'Least-privilege Manifest V3 / plugin package passing automated store audit',
-        'Zero-PII ephemeral storage architecture & XSS-safe textContent UI rendering',
-        'Automated Chromium / compiler test suite + store Privacy Practices copy',
-      ],
-    },
-    'mcp-n8n': {
-      id: 'mcp-n8n',
-      name: 'Custom MCP Servers, FinOps & DevOps Apps',
-      unitNoun: 'workflows & MCP tools',
-      defaultUnits: 6,
-      tiers: {
-        wedge: {
-          label: 'Fixed-Price Wedge',
-          baseMin: 900,
-          baseMax: 1100,
-          includedUnits: 6,
-          perUnitMin: 50,
-          perUnitMax: 60,
-          daysMin: 4,
-          daysMax: 5,
-          capMax: 1200,
-        },
-        core: {
-          label: 'Core Production MCP / Automation Pack',
-          baseMin: 3200,
-          baseMax: 5200,
-          includedUnits: 12,
-          perUnitMin: 135,
-          perUnitMax: 180,
-          daysMin: 10,
-          daysMax: 14,
-          capMax: 7500,
-        },
-        enterprise: {
-          label: 'Multi-System AI Automation Platform',
-          baseMin: 5500,
           baseMax: 8000,
           includedUnits: 18,
-          perUnitMin: 160,
-          perUnitMax: 210,
+          perUnitMin: 150,
+          perUnitMax: 200,
           daysMin: 14,
-          daysMax: 21,
-          capMax: 9500,
+          daysMax: 20,
+          capMax: 10000,
         },
       },
-      retainerMonthly: 600,
+      retainerMonthly: 450,
       criteria: [
-        'Scoped read/write MCP server or Forge/GitHub app with deterministic auth guards',
-        'Self-hosted Docker Compose / zero-egress architecture with SSRF & HMAC checks',
-        'Automated unit/integration tests + webhook replay & failure alerting',
+        'Least-privilege Manifest V3 or Figma plugin engineered for clean store review',
+        'Zero-PII ephemeral storage architecture & XSS-safe textContent UI rendering',
+        'Automated Chromium MV3 / compiler test suite + store Privacy Practices copy',
       ],
     },
   });
 
   const ADDON_COSTS = Object.freeze({
-    'ci-cd': { wedge: 100, core: 450, enterprise: 600, days: 1, label: 'CI/CD & Docker Pipeline' },
-    'eu-compliance': { wedge: 150, core: 650, enterprise: 850, days: 2, label: 'Compliance Hardening Pack' },
+    'ci-cd': { wedge: 150, core: 500, enterprise: 750, days: 1, label: 'CI/CD & Docker Pipeline' },
+    'eu-compliance': { wedge: 200, core: 750, enterprise: 1000, days: 2, label: 'Compliance Hardening Pack' },
   });
 
   function roundToNearest50(amount) {
@@ -332,36 +379,68 @@
       daysMax = Math.max(daysMin, Math.min(daysMax, 5));
     } else if (tierKey === 'core') {
       minUsd = Math.max(2500, Math.min(minUsd, tier.capMax));
-      maxUsd = Math.max(minUsd, Math.min(maxUsd, 9500));
+      maxUsd = Math.max(minUsd, Math.min(maxUsd, tier.capMax));
     } else {
-      minUsd = Math.max(4500, minUsd);
-      maxUsd = Math.max(minUsd, Math.min(maxUsd, 12000));
+      minUsd = Math.max(4500, Math.min(minUsd, tier.capMax));
+      maxUsd = Math.max(minUsd, Math.min(maxUsd, tier.capMax));
     }
 
-    const milestones =
-      tierKey === 'wedge'
-        ? [
-            {
-              title: 'Milestone 1 (100% Escrow on Acceptance)',
-              percent: 100,
-              minUsd: minUsd,
-              maxUsd: maxUsd,
-            },
-          ]
-        : [
-            {
-              title: 'Milestone 1 — Architecture & Staging Proof',
-              percent: 40,
-              minUsd: Math.round(minUsd * 0.4),
-              maxUsd: Math.round(maxUsd * 0.4),
-            },
-            {
-              title: 'Milestone 2 — Verified Production Handoff',
-              percent: 60,
-              minUsd: minUsd - Math.round(minUsd * 0.4),
-              maxUsd: maxUsd - Math.round(maxUsd * 0.4),
-            },
-          ];
+    let milestones;
+    if (tierKey === 'wedge') {
+      milestones = [
+        {
+          title: 'Milestone 1 (100% Escrow on Acceptance)',
+          percent: 100,
+          minUsd: minUsd,
+          maxUsd: maxUsd,
+        },
+      ];
+    } else if (tierKey === 'core') {
+      const m1Min = Math.round(minUsd * 0.4);
+      const m1Max = Math.round(maxUsd * 0.4);
+      milestones = [
+        {
+          title: 'Milestone 1 — Architecture & Staging Proof (40%)',
+          percent: 40,
+          minUsd: m1Min,
+          maxUsd: m1Max,
+        },
+        {
+          title: 'Milestone 2 — Verified Production Handoff (60%)',
+          percent: 60,
+          minUsd: minUsd - m1Min,
+          maxUsd: maxUsd - m1Max,
+        },
+      ];
+    } else {
+      const m1Pct = track.id === 'eu-cra' ? 35 : 40;
+      const m2Pct = 40;
+      const m3Pct = 100 - m1Pct - m2Pct;
+      const m1Min = Math.round(minUsd * (m1Pct / 100));
+      const m1Max = Math.round(maxUsd * (m1Pct / 100));
+      const m2Min = Math.round(minUsd * (m2Pct / 100));
+      const m2Max = Math.round(maxUsd * (m2Pct / 100));
+      milestones = [
+        {
+          title: 'Milestone 1 — Core Ingestion & Ledger (' + m1Pct + '%)',
+          percent: m1Pct,
+          minUsd: m1Min,
+          maxUsd: m1Max,
+        },
+        {
+          title: 'Milestone 2 — Automation, UI & Guardrails (' + m2Pct + '%)',
+          percent: m2Pct,
+          minUsd: m2Min,
+          maxUsd: m2Max,
+        },
+        {
+          title: 'Milestone 3 — Adversarial Tests & Handoff (' + m3Pct + '%)',
+          percent: m3Pct,
+          minUsd: minUsd - m1Min - m2Min,
+          maxUsd: maxUsd - m1Max - m2Max,
+        },
+      ];
+    }
 
     const includeRetainer = addons.includes('retainer');
     const retainerMonthlyUsd = includeRetainer ? track.retainerMonthly : 0;
