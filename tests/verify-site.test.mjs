@@ -20,8 +20,8 @@ const ALL_DOCS_FILES = [...HTML_FILES, 'styles.css', 'app.js'];
 const EXPECTED_STRICT_CSP =
   "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none';";
 
-// All 4 live authorized Polar.sh checkout links for VeriStack Studio (ngrey9-studio):
-// 2 ReqMCP Studio tiers ($29 / $49/yr) + 2 MCPKit Pro v1.1.0 tiers ($79 Solo / $199 Agency, ZIP attached live).
+// All 8 live authorized Polar.sh checkout links for VeriStack Studio (ngrey9-studio):
+// ReqMCP Studio ($29 / $49/yr) + MCPKit Pro ($79 / $199) + CertCliff 2027 ($39 / $129) + DataExit Kit ($79 / $199).
 const POLAR_REQMCP_INDIE =
   'https://buy.polar.sh/polar_cl_h5maDK7K2JyWm8ktN55I0OWttdWpZ0AmDSzwc0XtGQt';
 const POLAR_REQMCP_TEAM =
@@ -30,18 +30,32 @@ const POLAR_MCPKIT_SOLO =
   'https://buy.polar.sh/polar_cl_0mHchsCblpdbS93PtJCSiXGApQB9sij3iiEE23Hc6Et';
 const POLAR_MCPKIT_AGENCY =
   'https://buy.polar.sh/polar_cl_xk6mV8sTK3shHiafTZmJAnRYEUAjFXegHNi6H2O7gVL';
+const POLAR_CERTCLIFF_INDIE =
+  'https://buy.polar.sh/polar_cl_MEMuHSn6WPp6FbUtZcr0HiwLJ9Tx3j2Ts3VmF4XzAHy';
+const POLAR_CERTCLIFF_TEAM =
+  'https://buy.polar.sh/polar_cl_6Gcbn4eWT1eNlTLQfqzgjVDH1lkpUSIHwB7PO0ttGcM';
+const POLAR_DATAEXIT_SOLO =
+  'https://buy.polar.sh/polar_cl_vV6KFNoYWvdGcXVqilNfCjnJLKrsZ8iwToqFd4Xbio5';
+const POLAR_DATAEXIT_ENTERPRISE =
+  'https://buy.polar.sh/polar_cl_OsI3n70CNoIne0ShKTEuTAY51c4GJRxbO7FWF4e6LQK';
 
 const ALLOWED_POLAR_CHECKOUT_URLS = new Set([
   POLAR_REQMCP_INDIE,
   POLAR_REQMCP_TEAM,
   POLAR_MCPKIT_SOLO,
   POLAR_MCPKIT_AGENCY,
+  POLAR_CERTCLIFF_INDIE,
+  POLAR_CERTCLIFF_TEAM,
+  POLAR_DATAEXIT_SOLO,
+  POLAR_DATAEXIT_ENTERPRISE,
 ]);
 
-const EXPECTED_18_PUBLIC_REPOS = [
+const EXPECTED_22_PUBLIC_REPOS = [
   'https://github.com/NGrey9/veristack-studio',
   'https://github.com/NGrey9/reqmcp-studio',
   'https://github.com/NGrey9/mcpkit-pro',
+  'https://github.com/NGrey9/certcliff-2027',
+  'https://github.com/NGrey9/dataexit-eu-act',
   'https://github.com/NGrey9/obsidian-vaultshield',
   'https://github.com/NGrey9/euflow-einvoice',
   'https://github.com/NGrey9/craguard',
@@ -54,15 +68,19 @@ const EXPECTED_18_PUBLIC_REPOS = [
   'https://github.com/NGrey9/n8n-nodes-compliance-guard',
   'https://github.com/NGrey9/askbridge',
   'https://github.com/NGrey9/layoutmail-figma',
+  'https://github.com/NGrey9/veilescrow-bnb',
+  'https://github.com/NGrey9/stylusclear-arbitrum',
   'https://github.com/NGrey9/skyline9-valorant',
   'https://github.com/NGrey9/carerelay-twilio',
   'https://github.com/NGrey9/idemgate-knolo',
 ];
 
-const EXPECTED_15_LIVE_PAGES = [
+const EXPECTED_19_LIVE_PAGES = [
   'https://ngrey9.github.io/veristack-studio/',
   'https://ngrey9.github.io/reqmcp-studio/',
   'https://ngrey9.github.io/mcpkit-pro/',
+  'https://ngrey9.github.io/certcliff-2027/',
+  'https://ngrey9.github.io/dataexit-eu-act/',
   'https://ngrey9.github.io/obsidian-vaultshield/',
   'https://ngrey9.github.io/euflow-einvoice/',
   'https://ngrey9.github.io/craguard/',
@@ -75,6 +93,8 @@ const EXPECTED_15_LIVE_PAGES = [
   'https://ngrey9.github.io/n8n-nodes-compliance-guard/',
   'https://ngrey9.github.io/askbridge/',
   'https://ngrey9.github.io/layoutmail-figma/',
+  'https://ngrey9.github.io/veilescrow-bnb/',
+  'https://ngrey9.github.io/stylusclear-arbitrum/',
 ];
 
 const VOID_TAGS = new Set([
@@ -219,7 +239,7 @@ test('All HTML pages enforce Strict CSP, balanced tags, zero broken links, and s
         if (u.hostname === 'buy.polar.sh') {
           assert.ok(
             ALLOWED_POLAR_CHECKOUT_URLS.has(value),
-            `docs/${file}: unauthorized Polar.sh checkout URL ${value} (must be one of the 4 verified ReqMCP/MCPKit Pro links)`
+            `docs/${file}: unauthorized Polar.sh checkout URL ${value} (must be one of the 8 verified VeriStack Studio links)`
           );
         }
         continue;
@@ -344,21 +364,21 @@ test('Zero placeholders, zero local workspace leaks, and zero fabricated claims'
   }
 });
 
-test('Studio Catalog v4 verifies all 18 Public Repos, 15 Live Pages, 6 Category Filters, Showcases, 4 Live Polar.sh Checkouts, and #services', () => {
+test('Studio Catalog v5 verifies all 22 Public Repos, 19 Live Pages, 6 Category Filters, Showcases, 8/8 Live Polar.sh Checkouts, and #services', () => {
   const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
   const readmeMd = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   const privacyHtml = fs.readFileSync(path.join(DOCS_DIR, 'privacy.html'), 'utf8');
   const termsHtml = fs.readFileSync(path.join(DOCS_DIR, 'terms.html'), 'utf8');
   const refundHtml = fs.readFileSync(path.join(DOCS_DIR, 'refund.html'), 'utf8');
 
-  // 1. All 18 public GitHub repos & all 15 live GitHub Pages URLs MUST be linked in docs/index.html
-  assert.equal(EXPECTED_18_PUBLIC_REPOS.length, 18);
-  assert.equal(EXPECTED_15_LIVE_PAGES.length, 15);
+  // 1. All 22 public GitHub repos & all 19 live GitHub Pages URLs MUST be linked in docs/index.html
+  assert.equal(EXPECTED_22_PUBLIC_REPOS.length, 22);
+  assert.equal(EXPECTED_19_LIVE_PAGES.length, 19);
 
-  for (const repoUrl of EXPECTED_18_PUBLIC_REPOS) {
+  for (const repoUrl of EXPECTED_22_PUBLIC_REPOS) {
     assert.ok(indexHtml.includes(`href="${repoUrl}"`), `docs/index.html missing public repo href="${repoUrl}"`);
   }
-  for (const pageUrl of EXPECTED_15_LIVE_PAGES) {
+  for (const pageUrl of EXPECTED_19_LIVE_PAGES) {
     assert.ok(indexHtml.includes(`href="${pageUrl}"`), `docs/index.html missing live GitHub Pages href="${pageUrl}"`);
   }
 
@@ -373,23 +393,28 @@ test('Studio Catalog v4 verifies all 18 Public Repos, 15 Live Pages, 6 Category 
     POLAR_REQMCP_TEAM,
     POLAR_MCPKIT_SOLO,
     POLAR_MCPKIT_AGENCY,
+    POLAR_CERTCLIFF_INDIE,
+    POLAR_CERTCLIFF_TEAM,
+    POLAR_DATAEXIT_SOLO,
+    POLAR_DATAEXIT_ENTERPRISE,
     'https://github.com/NGrey9',
     'https://www.upwork.com/freelancers/~01cf418859265ced48',
   ]) {
     assert.ok(indexHtml.includes(`href="${extraUrl}"`), `docs/index.html missing verified anchor href="${extraUrl}"`);
   }
 
-  // 2. Verify all 4 live Polar.sh checkout links (2 ReqMCP Studio + 2 MCPKit Pro) and zero unauthorized Polar links
+  // 2. Verify all 8/8 live Polar.sh checkout links and zero unauthorized Polar links
   const allPolarLinks = [...indexHtml.matchAll(/https:\/\/buy\.polar\.sh\/[^\s"']+/g)].map((m) => m[0]);
+  const uniquePolarLinks = new Set(allPolarLinks);
   assert.equal(
-    allPolarLinks.length,
-    4,
-    `Expected exactly 4 Polar.sh checkout links (2 ReqMCP Studio + 2 MCPKit Pro), found ${allPolarLinks.length}`
+    uniquePolarLinks.size,
+    8,
+    `Expected exactly 8 unique Polar.sh checkout links, found ${uniquePolarLinks.size}`
   );
   assert.deepEqual(
-    new Set(allPolarLinks),
+    uniquePolarLinks,
     ALLOWED_POLAR_CHECKOUT_URLS,
-    'Polar.sh checkout links on docs/index.html must match the exact 4 authorized URLs'
+    'Polar.sh checkout links on docs/index.html must match the exact 8 authorized URLs'
   );
   for (const polarUrl of ALLOWED_POLAR_CHECKOUT_URLS) {
     assert.ok(readmeMd.includes(polarUrl), `README.md missing live Polar.sh checkout URL ${polarUrl}`);
@@ -409,19 +434,34 @@ test('Studio Catalog v4 verifies all 18 Public Repos, 15 Live Pages, 6 Category 
     `#mcpkit-pro spotlight card missing live Agency $199 checkout link ${POLAR_MCPKIT_AGENCY}`
   );
 
-  // 3. Required Studio Catalog v4 real strings & #services B2B ladders + 60-second diagnostics
+  const certcliffSpotlightMatch = indexHtml.match(/<article class="spotlight-card" id="certcliff-2027">([\s\S]*?)<\/article>/);
+  assert.ok(certcliffSpotlightMatch, 'docs/index.html missing #certcliff-2027 spotlight card');
+  assert.ok(certcliffSpotlightMatch[1].includes(`href="${POLAR_CERTCLIFF_INDIE}"`), '#certcliff-2027 missing Indie $39 link');
+  assert.ok(certcliffSpotlightMatch[1].includes(`href="${POLAR_CERTCLIFF_TEAM}"`), '#certcliff-2027 missing Team $129 link');
+
+  const dataexitSpotlightMatch = indexHtml.match(/<article class="spotlight-card" id="dataexit-kit">([\s\S]*?)<\/article>/);
+  assert.ok(dataexitSpotlightMatch, 'docs/index.html missing #dataexit-kit spotlight card');
+  assert.ok(dataexitSpotlightMatch[1].includes(`href="${POLAR_DATAEXIT_SOLO}"`), '#dataexit-kit missing Solo $79 link');
+  assert.ok(dataexitSpotlightMatch[1].includes(`href="${POLAR_DATAEXIT_ENTERPRISE}"`), '#dataexit-kit missing Enterprise $199 link');
+
+  // 3. Required Studio Catalog v5 real strings & #services B2B ladders + 60-second diagnostics
   const requiredIndexStrings = [
     'VeriStack Studio',
     'ngrey9-studio',
-    'Studio Catalog v4',
-    'v1.4.0',
+    'Studio Catalog v5',
+    'v1.5.0',
     'nguyennhanqng123@gmail.com',
     'Polar.sh',
     '$0',
     '$29',
+    '$39',
     '$49',
-    '18 Live Repos',
-    '15 Live Pages',
+    '$79',
+    '$129',
+    '$199',
+    '22 Live Repos',
+    '19 Live Pages',
+    '8 Polar.sh USD',
     'Competition &amp; Open-Source Engineering Showcases',
     '60-Second Quantitative Diagnostics',
     'EN 16931',
@@ -443,9 +483,9 @@ test('Studio Catalog v4 verifies all 18 Public Repos, 15 Live Pages, 6 Category 
     assert.ok(indexHtml.includes(expected), `docs/index.html missing required content: ${expected}`);
   }
 
-  // 4. Verify all 18 Open-Source Proof rows inside #open-source (15 Pages repos + 3 Competition/OSS Showcases)
+  // 4. Verify all 22 Open-Source Proof rows inside #open-source (19 Pages repos + 3 Full-Stack Showcases)
   const ossRows = [...indexHtml.matchAll(/<article class="oss-row[^"]*">([\s\S]*?)<\/article>/g)];
-  assert.equal(ossRows.length, 18, `Expected 18 public repo rows in #open-source, found ${ossRows.length}`);
+  assert.equal(ossRows.length, 22, `Expected 22 public repo rows in #open-source, found ${ossRows.length}`);
 
   const expectedOssRows = [
     ['VeriStack Studio', ['https://ngrey9.github.io/veristack-studio/', 'https://github.com/NGrey9/veristack-studio']],
@@ -501,6 +541,10 @@ test('Studio Catalog v4 verifies all 18 Public Repos, 15 Live Pages, 6 Category 
     ],
     ['AskBridge', ['https://ngrey9.github.io/askbridge/', 'https://github.com/NGrey9/askbridge']],
     ['LayoutMail Figma', ['https://ngrey9.github.io/layoutmail-figma/', 'https://github.com/NGrey9/layoutmail-figma']],
+    ['CertCliff 2027', ['https://ngrey9.github.io/certcliff-2027/', 'https://github.com/NGrey9/certcliff-2027']],
+    ['DataExit Kit', ['https://ngrey9.github.io/dataexit-eu-act/', 'https://github.com/NGrey9/dataexit-eu-act']],
+    ['VeilEscrow', ['https://ngrey9.github.io/veilescrow-bnb/', 'https://github.com/NGrey9/veilescrow-bnb']],
+    ['StylusClear', ['https://ngrey9.github.io/stylusclear-arbitrum/', 'https://github.com/NGrey9/stylusclear-arbitrum']],
     ['Skyline9', ['https://github.com/NGrey9/skyline9-valorant']],
     ['CareRelay', ['https://github.com/NGrey9/carerelay-twilio']],
     ['IdemGate', ['https://github.com/NGrey9/idemgate-knolo']],
@@ -508,9 +552,7 @@ test('Studio Catalog v4 verifies all 18 Public Repos, 15 Live Pages, 6 Category 
   for (const [repoTitle, expectedHrefs] of expectedOssRows) {
     const matchedRow = ossRows.find(([, body]) => body.includes(`<h3>${repoTitle}</h3>`));
     assert.ok(matchedRow, `docs/index.html #open-source missing row for ${repoTitle}`);
-    if (repoTitle === 'MCPKit Pro') {
-      assert.doesNotMatch(matchedRow[1], /buy\.polar\.sh/i, 'MCPKit Pro #open-source row must not link to buy.polar.sh');
-    }
+    assert.doesNotMatch(matchedRow[1], /buy\.polar\.sh/i, `${repoTitle} #open-source row must not link directly to buy.polar.sh`);
     for (const expectedHref of expectedHrefs) {
       assert.ok(
         matchedRow[1].includes(`href="${expectedHref}"`),
@@ -519,13 +561,13 @@ test('Studio Catalog v4 verifies all 18 Public Repos, 15 Live Pages, 6 Category 
     }
   }
 
-  // 5. Verify exact 6 category filter buttons & all 17 system cards in #systems
+  // 5. Verify exact 6 category filter buttons & all 21 system cards in #systems
   const expectedFilters = ['all', 'mcp-ai', 'eu-compliance', 'devops-security', 'saas-productivity', 'showcase'];
   const filterMatches = [...indexHtml.matchAll(/class="filter-btn[^"]*"[^>]*data-filter="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(filterMatches, expectedFilters, `Expected exact 6 category filters ${expectedFilters.join(', ')}`);
 
   const cardBlocks = [...indexHtml.matchAll(/<article class="system-card" data-category="([^"]+)">([\s\S]*?)<\/article>/g)];
-  assert.equal(cardBlocks.length, 17, `Expected 17 catalog cards in #systems, found ${cardBlocks.length}`);
+  assert.equal(cardBlocks.length, 21, `Expected 21 catalog cards in #systems, found ${cardBlocks.length}`);
 
   const categoryCounts = new Map();
   for (const [, cat, body] of cardBlocks) {
@@ -536,11 +578,52 @@ test('Studio Catalog v4 verifies all 18 Public Repos, 15 Live Pages, 6 Category 
       assert.ok(body.includes('href="#mcpkit-pro"'), 'MCPKit Pro system card missing #mcpkit-pro purchase link');
     }
   }
-  for (const cat of expectedFilters.filter((f) => f !== 'all')) {
-    assert.ok((categoryCounts.get(cat) || 0) >= 3, `Expected at least 3 cards in category "${cat}"`);
-  }
+  assert.equal(categoryCounts.get('mcp-ai'), 4);
+  assert.equal(categoryCounts.get('eu-compliance'), 4);
+  assert.equal(categoryCounts.get('devops-security'), 4);
+  assert.equal(categoryCounts.get('saas-productivity'), 4);
+  assert.equal(categoryCounts.get('showcase'), 5);
 
-  // Verify Showcase cards specifically include Skyline9 v1.1.0 (51/51), CareRelay v1.1.0 (39/39), and IdemGate
+  // Verify the 4 new Catalog v5 cards specifically
+  const certcliffCard = cardBlocks.find(([, cat, body]) => cat === 'devops-security' && body.includes('<h3>CertCliff 2027</h3>'));
+  assert.ok(
+    certcliffCard &&
+      certcliffCard[2].includes(`href="${POLAR_CERTCLIFF_INDIE}"`) &&
+      certcliffCard[2].includes('Indie $39 ↗') &&
+      certcliffCard[2].includes(`href="${POLAR_CERTCLIFF_TEAM}"`) &&
+      certcliffCard[2].includes('Team $129 ↗'),
+    'CertCliff 2027 catalog card missing live Indie $39 / Team $129 Polar.sh buttons'
+  );
+
+  const dataexitCard = cardBlocks.find(([, cat, body]) => cat === 'eu-compliance' && body.includes('<h3>DataExit Kit</h3>'));
+  assert.ok(
+    dataexitCard &&
+      dataexitCard[2].includes(`href="${POLAR_DATAEXIT_SOLO}"`) &&
+      dataexitCard[2].includes('Solo $79 ↗') &&
+      dataexitCard[2].includes(`href="${POLAR_DATAEXIT_ENTERPRISE}"`) &&
+      dataexitCard[2].includes('Enterprise $199 ↗'),
+    'DataExit Kit catalog card missing live Solo $79 / Enterprise $199 Polar.sh buttons'
+  );
+
+  const veilEscrowCard = cardBlocks.find(([, cat, body]) => cat === 'showcase' && body.includes('<h3>VeilEscrow</h3>'));
+  assert.ok(
+    veilEscrowCard &&
+      veilEscrowCard[2].includes('Privacy') &&
+      veilEscrowCard[2].includes('https://ngrey9.github.io/veilescrow-bnb/') &&
+      veilEscrowCard[2].includes('https://github.com/NGrey9/veilescrow-bnb'),
+    'VeilEscrow Privacy showcase card missing required links'
+  );
+
+  const stylusClearCard = cardBlocks.find(([, cat, body]) => cat === 'showcase' && body.includes('<h3>StylusClear</h3>'));
+  assert.ok(
+    stylusClearCard &&
+      stylusClearCard[2].includes('DeFi') &&
+      stylusClearCard[2].includes('https://ngrey9.github.io/stylusclear-arbitrum/') &&
+      stylusClearCard[2].includes('https://github.com/NGrey9/stylusclear-arbitrum'),
+    'StylusClear DeFi showcase card missing required links'
+  );
+
+  // Verify existing Showcase cards (Skyline9, CareRelay, IdemGate)
   const skylineCard = cardBlocks.find(([, cat, body]) => cat === 'showcase' && body.includes('<h3>Skyline9</h3>'));
   assert.ok(skylineCard && skylineCard[2].includes('v1.1.0') && skylineCard[2].includes('51/51'), 'Skyline9 showcase missing v1.1.0 or 51/51');
   const careRelayCard = cardBlocks.find(([, cat, body]) => cat === 'showcase' && body.includes('<h3>CareRelay</h3>'));

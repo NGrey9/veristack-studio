@@ -1,10 +1,10 @@
-# VeriStack Studio (`ngrey9-studio`) — Official Commercial Portal (`v1.4.0` / Studio Catalog v4)
+# VeriStack Studio (`ngrey9-studio`) — Official Commercial Portal (`v1.5.0` / Studio Catalog v5)
 
-Official static commercial portal, live Polar.sh storefront (**ReqMCP Studio** & **MCPKit Pro `v1.1.0`** — 4 live USD checkouts), Obsidian security plugin (**VaultShield `1.0.0`**), complete **18 live public repositories & 15 live GitHub Pages interactive sites** proof ledger, 4 Enterprise B2B 2-Stage Consulting Ladders (`$950–$3,000` Blueprint → `$4,500–$18,000` Rollout) with 60-second quantitative browser diagnostics, interactive scope estimator, and compliance legal center for **VeriStack Studio (`ngrey9-studio`)** — an independent technical studio based in Vietnam (UTC+07:00).
+Official static commercial portal, live Polar.sh storefront (**8/8 live USD checkouts `$29–$199`** across **ReqMCP Studio**, **MCPKit Pro `v1.1.0`**, **CertCliff 2027**, and **DataExit Kit**), Obsidian security plugin (**VaultShield `1.0.0`**), complete **22 public GitHub repositories & 19 live GitHub Pages interactive sites** proof ledger, 4 Enterprise B2B 2-Stage Consulting Ladders (`$950–$3,000` Blueprint → `$4,500–$18,000` Rollout) with 60-second quantitative browser diagnostics, interactive scope estimator, and compliance legal center for **VeriStack Studio (`ngrey9-studio`)** — an independent technical studio based in Vietnam (UTC+07:00).
 
 - **GitHub Pages Live URL:** `https://ngrey9.github.io/veristack-studio/`
 - **Repository:** `https://github.com/NGrey9/veristack-studio`
-- **Release Version:** `v1.4.0` (Studio Catalog v4)
+- **Release Version:** `v1.5.0` (Studio Catalog v5)
 - **Publisher / Studio ID:** `VeriStack Studio (ngrey9-studio)`
 - **Direct Contact:** `nguyennhanqng123@gmail.com`
 - **GitHub Profile:** `https://github.com/NGrey9`
@@ -34,42 +34,62 @@ Designed as the official verified commercial domain for **Polar.sh**, **Enterpri
   - **Solo License — `$79` One-Time** (`https://buy.polar.sh/polar_cl_0mHchsCblpdbS93PtJCSiXGApQB9sij3iiEE23Hc6Et`)
   - **Agency Unlimited — `$199` One-Time** (`https://buy.polar.sh/polar_cl_xk6mV8sTK3shHiafTZmJAnRYEUAjFXegHNi6H2O7gVL`)
 
-### 3. VaultShield `1.0.0` — Local-First Obsidian API Key & PII Redactor
+### 3. CertCliff 2027 `v1.0.1` — 15/03/2027 TLS Dual-Cliff Scanner & Pro Migration Pack (Live Polar.sh)
+- **Live Browser Workbench & Docs:** `https://ngrey9.github.io/certcliff-2027/`
+- **GitHub Repository:** `https://github.com/NGrey9/certcliff-2027`
+- **Automated Verification:** `10/10 PASS` + Playwright Chromium Subpath Audit · `0` runtime dependencies · SC-081v3 (`100d`/`47d`) & Chrome 164+ `ECDSA P-256` CA distrust
+- **Pricing & Live Polar.sh Checkout Links (Instant License Key + `certcliff-2027-pro-v1.0.0.zip` `84,680 B` & `.sha256`):**
+  - **Indie Pro — `$39` One-Time** (`https://buy.polar.sh/polar_cl_MEMuHSn6WPp6FbUtZcr0HiwLJ9Tx3j2Ts3VmF4XzAHy`)
+  - **Team CI Pack — `$129` One-Time** (`https://buy.polar.sh/polar_cl_6Gcbn4eWT1eNlTLQfqzgjVDH1lkpUSIHwB7PO0ttGcM`)
+
+### 4. DataExit Kit `v1.0.1` — EU Data Act Art. 29 Zero-Egress Auditor & FinOps Pack (Live Polar.sh)
+- **Live Browser Workbench & Docs:** `https://ngrey9.github.io/dataexit-eu-act/`
+- **GitHub Repository:** `https://github.com/NGrey9/dataexit-eu-act`
+- **Automated Verification:** `14/14 PASS` + Playwright Chromium Subpath Audit · `BigInt` cent-exact Chapter VI (Art. 23–31) engine + CLI + Native MCP + n8n workflow
+- **Pricing & Live Polar.sh Checkout Links (Instant License Key + `dataexit-kit-pro-v1.0.0.zip` `88,415 B` & `.sha256`):**
+  - **Solo EU Data Act Kit — `$79` One-Time** (`https://buy.polar.sh/polar_cl_vV6KFNoYWvdGcXVqilNfCjnJLKrsZ8iwToqFd4Xbio5`)
+  - **Enterprise FinOps — `$199` One-Time** (`https://buy.polar.sh/polar_cl_OsI3n70CNoIne0ShKTEuTAY51c4GJRxbO7FWF4e6LQK`)
+
+### 5. VaultShield `1.0.0` — Local-First Obsidian API Key & PII Redactor
 - **Interactive Browser Redactor & Docs:** `https://ngrey9.github.io/obsidian-vaultshield/`
 - **GitHub Repository:** `https://github.com/NGrey9/obsidian-vaultshield` · Release `1.0.0` (`https://github.com/NGrey9/obsidian-vaultshield/releases/tag/1.0.0`)
 - **Capabilities:** Desktop + Mobile (`isDesktopOnly: false`), `0` telemetry, `0` runtime deps, algorithmic Luhn card / MOD-97 IBAN / JWT / PEM / DB URI detection, and companion `obsidian-git` pre-commit CLI (`SARIF 2.1.0`).
 
 ---
 
-## All 18 Public GitHub Repositories & 15 Live GitHub Pages Sites (`HTTP 200`)
+## All 22 Public GitHub Repositories & 19 Live GitHub Pages Sites (`HTTP 200`)
 
-### Flagship Portal & 14 Interactive Product Sites (15 Live Pages)
+### Flagship Portal & 18 Interactive Product & Simulator Sites (19 Live Pages)
 
-| # | Product / Repository | Version / License | Live GitHub Pages (`HTTP 200`) | Public GitHub Repository (`HTTP 200`) | Key Live Capability |
+| # | Product / Repository | Version / License | Live GitHub Pages | Public GitHub Repository | Key Live Capability |
 |---|---|---|---|---|---|
-| 1 | **VeriStack Studio** | `v1.4.0` · MIT | `https://ngrey9.github.io/veristack-studio/` | `https://github.com/NGrey9/veristack-studio` | Flagship Studio Portal, 6-Tab Catalog, Estimator & Legal Center |
+| 1 | **VeriStack Studio** | `v1.5.0` · MIT | `https://ngrey9.github.io/veristack-studio/` | `https://github.com/NGrey9/veristack-studio` | Flagship Studio Portal, 6-Tab Catalog (21 items), 8/8 Polar.sh USD Checkouts, Estimator & Legal Center |
 | 2 | **ReqMCP Studio** | `v1.0.0` · MIT + Polar.sh | `https://ngrey9.github.io/reqmcp-studio/` | `https://github.com/NGrey9/reqmcp-studio` | 3-Tab Live MCP Playground + BigInt ROI + Polar.sh `$29`/`$49/yr` (`35/35`) |
 | 3 | **MCPKit Pro** | `v1.1.0` · Polar.sh (`$79`/`$199`) | `https://ngrey9.github.io/mcpkit-pro/` | `https://github.com/NGrey9/mcpkit-pro` | OAuth 2.1 RFC 9728 + Dual-Server MCP Starter Kit + Live Polar.sh (`19/19`, `0` deps) |
-| 4 | **VaultShield** | `1.0.0` · MIT Core | `https://ngrey9.github.io/obsidian-vaultshield/` | `https://github.com/NGrey9/obsidian-vaultshield` | Local-First Obsidian Secret & PII Redactor (Desktop + Mobile, `0` telemetry) |
-| 5 | **EUFlow E-Invoice** | `v1.1.0` · MIT | `https://ngrey9.github.io/euflow-einvoice/` | `https://github.com/NGrey9/euflow-einvoice` | XRechnung 3.0.2 & UBL 2.1 Live Workbench + Auto-Fix Diff + Audit Export (`25/25`) |
-| 6 | **CRAGuard** | `v1.1.0` · MIT | `https://ngrey9.github.io/craguard/` | `https://github.com/NGrey9/craguard` | EU CRA Art. 14 SBOM Readiness & ENISA 24h Live Studio + 0-Crate Rust CLI (`31/31`) |
-| 7 | **RunnerFuse** | `v1.1.0` · MIT | `https://ngrey9.github.io/runnerfuse/` | `https://github.com/NGrey9/runnerfuse` | GitHub Actions Cost & Circuit-Breaker Analyzer + Auto-Hardening YAML Diff (`41/41`) |
-| 8 | **BugSnap MCP** | `v1.1.0` / Rel `v1.0.0` · MIT | `https://ngrey9.github.io/bugsnap-mcp/` | `https://github.com/NGrey9/bugsnap-mcp` | PII-Redacted Bug Bundle & MCP JSON-RPC Inspector + Chrome MV3 (`25/25` + E2E) |
-| 9 | **TagPulse** | `v1.1.0` · MIT | `https://ngrey9.github.io/tagpulse/` | `https://github.com/NGrey9/tagpulse` | GA4 Consent Mode v2 & Ecommerce Audit Workbench + CWS Privacy Policy (`34/34`) |
-| 10 | **FairReturn** | `v1.1.0` · MIT | `https://ngrey9.github.io/fairreturn/` | `https://github.com/NGrey9/fairreturn` | BigInt Shopify Return Abuse & Margin Recovery Simulator (`24/24`) |
-| 11 | **Jira Worklog Pulse** | `v1.1.0` · MIT | `https://ngrey9.github.io/jira-worklog-pulse/` | `https://github.com/NGrey9/jira-worklog-pulse` | Agency Billable Leakage & Retainer Burn Workbench + Forge Trust Docs (`28/28`) |
-| 12 | **AnchorPulse** | `v1.1.0` · MIT | `https://ngrey9.github.io/anchorpulse/` | `https://github.com/NGrey9/anchorpulse` | Solana Anchor IDL, 8/8 CWE Rust Patch Diff & Rent-Exempt Inspector (`29/29`) |
-| 13 | **n8n Compliance Guard** | `v1.0.0` · MIT | `https://ngrey9.github.io/n8n-nodes-compliance-guard/` | `https://github.com/NGrey9/n8n-nodes-compliance-guard` | Zero-Dep n8n CRA / PII / EN 16931 Community Nodes (`23/23`) |
-| 14 | **AskBridge** | `v1.0.0` · MIT | `https://ngrey9.github.io/askbridge/` | `https://github.com/NGrey9/askbridge` | Enterprise Helpdesk 2-Way Slack + Web Form → Linear Triage Bridge (`22/22`) |
-| 15 | **LayoutMail Figma** | `v1.0.0` · MIT | `https://ngrey9.github.io/layoutmail-figma/` | `https://github.com/NGrey9/layoutmail-figma` | Offline Responsive Email Compiler for Figma — HTML/MJML/TSX (`15/15`) |
+| 4 | **CertCliff 2027** | `v1.0.1` · MIT + Polar.sh (`$39`/`$129`) | `https://ngrey9.github.io/certcliff-2027/` | `https://github.com/NGrey9/certcliff-2027` | 15/03/2027 TLS SC-081v3 & Chrome 164+ P-256 CA Guard + GH Action + MCP (`10/10`) |
+| 5 | **DataExit Kit** | `v1.0.1` · MIT + Polar.sh (`$79`/`$199`) | `https://ngrey9.github.io/dataexit-eu-act/` | `https://github.com/NGrey9/dataexit-eu-act` | 12/01/2027 EU Data Act Art. 29 Zero-Egress BigInt Auditor + MCP + n8n (`14/14`) |
+| 6 | **VaultShield** | `1.0.0` · MIT Core | `https://ngrey9.github.io/obsidian-vaultshield/` | `https://github.com/NGrey9/obsidian-vaultshield` | Local-First Obsidian Secret & PII Redactor (Desktop + Mobile, `0` telemetry) |
+| 7 | **EUFlow E-Invoice** | `v1.1.0` · MIT | `https://ngrey9.github.io/euflow-einvoice/` | `https://github.com/NGrey9/euflow-einvoice` | XRechnung 3.0.2 & UBL 2.1 Live Workbench + Auto-Fix Diff + Audit Export (`25/25`) |
+| 8 | **CRAGuard** | `v1.1.0` · MIT | `https://ngrey9.github.io/craguard/` | `https://github.com/NGrey9/craguard` | EU CRA Art. 14 SBOM Readiness & ENISA 24h Live Studio + 0-Crate Rust CLI (`31/31`) |
+| 9 | **RunnerFuse** | `v1.1.0` · MIT | `https://ngrey9.github.io/runnerfuse/` | `https://github.com/NGrey9/runnerfuse` | GitHub Actions Cost & Circuit-Breaker Analyzer + Auto-Hardening YAML Diff (`41/41`) |
+| 10 | **BugSnap MCP** | `v1.1.0` / Rel `v1.0.0` · MIT | `https://ngrey9.github.io/bugsnap-mcp/` | `https://github.com/NGrey9/bugsnap-mcp` | PII-Redacted Bug Bundle & MCP JSON-RPC Inspector + Chrome MV3 (`25/25` + E2E) |
+| 11 | **TagPulse** | `v1.1.0` · MIT | `https://ngrey9.github.io/tagpulse/` | `https://github.com/NGrey9/tagpulse` | GA4 Consent Mode v2 & Ecommerce Audit Workbench + CWS Privacy Policy (`34/34`) |
+| 12 | **FairReturn** | `v1.1.0` · MIT | `https://ngrey9.github.io/fairreturn/` | `https://github.com/NGrey9/fairreturn` | BigInt Shopify Return Abuse & Margin Recovery Simulator (`24/24`) |
+| 13 | **Jira Worklog Pulse** | `v1.1.0` · MIT | `https://ngrey9.github.io/jira-worklog-pulse/` | `https://github.com/NGrey9/jira-worklog-pulse` | Agency Billable Leakage & Retainer Burn Workbench + Forge Trust Docs (`28/28`) |
+| 14 | **AnchorPulse** | `v1.1.0` · MIT | `https://ngrey9.github.io/anchorpulse/` | `https://github.com/NGrey9/anchorpulse` | Solana Anchor IDL, 8/8 CWE Rust Patch Diff & Rent-Exempt Inspector (`29/29`) |
+| 15 | **n8n Compliance Guard** | `v1.1.0` · MIT | `https://ngrey9.github.io/n8n-nodes-compliance-guard/` | `https://github.com/NGrey9/n8n-nodes-compliance-guard` | Zero-Dep n8n CRA / PII / EN 16931 Community Nodes (`23/23`) |
+| 16 | **AskBridge** | `v1.1.0` · MIT | `https://ngrey9.github.io/askbridge/` | `https://github.com/NGrey9/askbridge` | Enterprise Helpdesk 2-Way Slack + Web Form → Linear Triage Bridge (`22/22`) |
+| 17 | **LayoutMail Figma** | `v1.1.0` · MIT | `https://ngrey9.github.io/layoutmail-figma/` | `https://github.com/NGrey9/layoutmail-figma` | Offline Responsive Email Compiler for Figma — HTML/MJML/TSX (`15/15`) |
+| 18 | **VeilEscrow** | `v1.0.0` · MIT | `https://ngrey9.github.io/veilescrow-bnb/` | `https://github.com/NGrey9/veilescrow-bnb` | Privacy Showcase · Zama FHEVM Confidential Escrow + secp256k1 Pedersen + Privacy MCP (`18/18`) |
+| 19 | **StylusClear** | `v1.0.0` · MIT | `https://ngrey9.github.io/stylusclear-arbitrum/` | `https://github.com/NGrey9/stylusclear-arbitrum` | DeFi Showcase · Rust Stylus 0-Crate Netting Kernel + EIP-712 USDG Vault + Treasury MCP (`24/24`) |
 
-### Competition & Open-Source Engineering Showcases (3 Repositories)
+### Competition & Open-Source Engineering Showcases (3 Full-Stack Local-First Repositories)
 
-| # | Repository | Version / License | Public GitHub Repository (`HTTP 200`) | Automated Verification |
+| # | Repository | Version / License | Public GitHub Repository | Automated Verification |
 |---|---|---|---|---|
-| 16 | **Skyline9** | `v1.1.0` · MIT | `https://github.com/NGrey9/skyline9-valorant` | `51/51 PASS` + Playwright UI Audit |
-| 17 | **CareRelay** | `v1.1.0` · MIT | `https://github.com/NGrey9/carerelay-twilio` | `39/39 PASS` (Twilio ConversationRelay + Luhn PCI/PHI) |
-| 18 | **IdemGate** | `v1.0.0` · Apache-2.0 | `https://github.com/NGrey9/idemgate-knolo` | `6/6 PASS` (Knolo V5 `@knolo/mcp` Receipts) |
+| 20 | **Skyline9** | `v1.1.0` · MIT | `https://github.com/NGrey9/skyline9-valorant` | `51/51 PASS` + Playwright UI Audit |
+| 21 | **CareRelay** | `v1.1.0` · MIT | `https://github.com/NGrey9/carerelay-twilio` | `39/39 PASS` (Twilio ConversationRelay + Luhn PCI/PHI) |
+| 22 | **IdemGate** | `v1.0.0` · Apache-2.0 | `https://github.com/NGrey9/idemgate-knolo` | `6/6 PASS` (Knolo V5 `@knolo/mcp` Receipts) |
 
 ---
 
@@ -99,6 +119,7 @@ Requires Node.js `>= 20` (zero `npm install` dependencies required):
 
 ```bash
 node --test tests/verify-site.test.mjs
+python tests/playwright-subpath-audit.py
 ```
 
 ---
