@@ -1,10 +1,10 @@
-# VeriStack Studio (`ngrey9-studio`) — Official Commercial Portal (`v1.5.0` / Studio Catalog v5)
+# VeriStack Studio (`ngrey9-studio`) — Official Commercial Portal (`v1.6.0` / Studio Catalog v5)
 
-Official static commercial portal, live Polar.sh storefront (**8/8 live USD checkouts `$29–$199`** across **ReqMCP Studio**, **MCPKit Pro `v1.1.0`**, **CertCliff 2027**, and **DataExit Kit**), Obsidian security plugin (**VaultShield `1.0.0`**), complete **22 public GitHub repositories & 19 live GitHub Pages interactive sites** proof ledger, 4 Enterprise B2B 2-Stage Consulting Ladders (`$950–$3,000` Blueprint → `$4,500–$18,000` Rollout) with 60-second quantitative browser diagnostics, interactive scope estimator, and compliance legal center for **VeriStack Studio (`ngrey9-studio`)** — an independent technical studio based in Vietnam (UTC+07:00).
+Official static commercial portal, live Polar.sh storefront (**12/12 live USD checkouts `$29–$199`** across **ReqMCP Studio**, **MCPKit Pro `v1.1.0`**, **CertCliff 2027**, **DataExit Kit**, **CRAGuard `v1.1.1`**, and **EUFlow E-Invoice `v1.1.1`**), Obsidian security plugin (**VaultShield `1.0.0`**), complete **22 public GitHub repositories & 19 live GitHub Pages interactive sites** proof ledger, 4 Enterprise B2B 2-Stage Consulting Ladders (`$950–$3,000` Blueprint → `$4,500–$18,000` Rollout) with 60-second quantitative browser diagnostics, interactive scope estimator, and compliance legal center for **VeriStack Studio (`ngrey9-studio`)** — an independent technical studio based in Vietnam (UTC+07:00).
 
 - **GitHub Pages Live URL:** `https://ngrey9.github.io/veristack-studio/`
 - **Repository:** `https://github.com/NGrey9/veristack-studio`
-- **Release Version:** `v1.5.0` (Studio Catalog v5)
+- **Release Version:** `v1.6.0` (Studio Catalog v5 · 12/12 Polar.sh USD)
 - **Publisher / Studio ID:** `VeriStack Studio (ngrey9-studio)`
 - **Direct Contact:** `nguyennhanqng123@gmail.com`
 - **GitHub Profile:** `https://github.com/NGrey9`
@@ -50,7 +50,23 @@ Designed as the official verified commercial domain for **Polar.sh**, **Enterpri
   - **Solo EU Data Act Kit — `$79` One-Time** (`https://buy.polar.sh/polar_cl_vV6KFNoYWvdGcXVqilNfCjnJLKrsZ8iwToqFd4Xbio5`)
   - **Enterprise FinOps — `$199` One-Time** (`https://buy.polar.sh/polar_cl_OsI3n70CNoIne0ShKTEuTAY51c4GJRxbO7FWF4e6LQK`)
 
-### 5. VaultShield `1.0.0` — Local-First Obsidian API Key & PII Redactor
+### 5. CRAGuard `v1.1.1` — EU CRA Art. 14 SBOM Readiness & ENISA 24h Studio (Live Polar.sh)
+- **Live Browser Studio & Docs:** `https://ngrey9.github.io/craguard/`
+- **GitHub Repository:** `https://github.com/NGrey9/craguard`
+- **Automated Verification:** `32/32 PASS` (`14` Rust + `13` Hub + `5` Repo) + Playwright Chromium Subpath Audit · `0` external Rust crates · CycloneDX 1.6 / SPDX 2.3 / OpenVEX v0.2.0
+- **Pricing & Live Polar.sh Checkout Links (Instant License Key + `craguard-pro-v1.0.0.zip` `221,198 B` & `.sha256`):**
+  - **CRAGuard Indie Pro — `$49` One-Time** (`https://buy.polar.sh/polar_cl_rkZydixJXerDisAccHGmJJnWnSppFGsuSI5vt4eA1JU`)
+  - **CRAGuard Team CI — `$149` One-Time** (`https://buy.polar.sh/polar_cl_EspE4Y0w5jDkROFKunZtbQCoq6T9cqrluxIjs0kPsHI`)
+
+### 6. EUFlow E-Invoice `v1.1.1` — Germany 2027 XRechnung 3.0.2 & UBL 2.1 Workbench (Live Polar.sh)
+- **Live Browser Workbench & Docs:** `https://ngrey9.github.io/euflow-einvoice/`
+- **GitHub Repository:** `https://github.com/NGrey9/euflow-einvoice`
+- **Automated Verification:** `31/31 PASS` (`25` Vitest + `6` Repo) + Playwright Chromium Subpath Audit · ZUGFeRD 2.3 PDF/A-3B + GoBD WAL + DATEV EXTF v700
+- **Pricing & Live Polar.sh Checkout Links (Instant License Key + `euflow-einvoice-pro-v1.0.0.zip` `223,359 B` & `.sha256`):**
+  - **EUFlow Solo Pro — `$49` One-Time** (`https://buy.polar.sh/polar_cl_Ecg7jBMaMuCuO8c88FbUi8gv3fRfF7Ih168TK2LUhVG`)
+  - **EUFlow Team & ERP — `$149` One-Time** (`https://buy.polar.sh/polar_cl_hSkScguYzT1T7E9G771Du2MqtoK9DiWVBnffI1geyzY`)
+
+### 7. VaultShield `1.0.0` — Local-First Obsidian API Key & PII Redactor
 - **Interactive Browser Redactor & Docs:** `https://ngrey9.github.io/obsidian-vaultshield/`
 - **GitHub Repository:** `https://github.com/NGrey9/obsidian-vaultshield` · Release `1.0.0` (`https://github.com/NGrey9/obsidian-vaultshield/releases/tag/1.0.0`)
 - **Capabilities:** Desktop + Mobile (`isDesktopOnly: false`), `0` telemetry, `0` runtime deps, algorithmic Luhn card / MOD-97 IBAN / JWT / PEM / DB URI detection, and companion `obsidian-git` pre-commit CLI (`SARIF 2.1.0`).
@@ -63,14 +79,14 @@ Designed as the official verified commercial domain for **Polar.sh**, **Enterpri
 
 | # | Product / Repository | Version / License | Live GitHub Pages | Public GitHub Repository | Key Live Capability |
 |---|---|---|---|---|---|
-| 1 | **VeriStack Studio** | `v1.5.0` · MIT | `https://ngrey9.github.io/veristack-studio/` | `https://github.com/NGrey9/veristack-studio` | Flagship Studio Portal, 6-Tab Catalog (21 items), 8/8 Polar.sh USD Checkouts, Estimator & Legal Center |
+| 1 | **VeriStack Studio** | `v1.6.0` · MIT | `https://ngrey9.github.io/veristack-studio/` | `https://github.com/NGrey9/veristack-studio` | Flagship Studio Portal, 6-Tab Catalog (21 items), 12/12 Polar.sh USD Checkouts, Estimator & Legal Center |
 | 2 | **ReqMCP Studio** | `v1.0.0` · MIT + Polar.sh | `https://ngrey9.github.io/reqmcp-studio/` | `https://github.com/NGrey9/reqmcp-studio` | 3-Tab Live MCP Playground + BigInt ROI + Polar.sh `$29`/`$49/yr` (`35/35`) |
 | 3 | **MCPKit Pro** | `v1.1.0` · Polar.sh (`$79`/`$199`) | `https://ngrey9.github.io/mcpkit-pro/` | `https://github.com/NGrey9/mcpkit-pro` | OAuth 2.1 RFC 9728 + Dual-Server MCP Starter Kit + Live Polar.sh (`19/19`, `0` deps) |
 | 4 | **CertCliff 2027** | `v1.0.1` · MIT + Polar.sh (`$39`/`$129`) | `https://ngrey9.github.io/certcliff-2027/` | `https://github.com/NGrey9/certcliff-2027` | 15/03/2027 TLS SC-081v3 & Chrome 164+ P-256 CA Guard + GH Action + MCP (`10/10`) |
 | 5 | **DataExit Kit** | `v1.0.1` · MIT + Polar.sh (`$79`/`$199`) | `https://ngrey9.github.io/dataexit-eu-act/` | `https://github.com/NGrey9/dataexit-eu-act` | 12/01/2027 EU Data Act Art. 29 Zero-Egress BigInt Auditor + MCP + n8n (`14/14`) |
 | 6 | **VaultShield** | `1.0.0` · MIT Core | `https://ngrey9.github.io/obsidian-vaultshield/` | `https://github.com/NGrey9/obsidian-vaultshield` | Local-First Obsidian Secret & PII Redactor (Desktop + Mobile, `0` telemetry) |
-| 7 | **EUFlow E-Invoice** | `v1.1.0` · MIT | `https://ngrey9.github.io/euflow-einvoice/` | `https://github.com/NGrey9/euflow-einvoice` | XRechnung 3.0.2 & UBL 2.1 Live Workbench + Auto-Fix Diff + Audit Export (`25/25`) |
-| 8 | **CRAGuard** | `v1.1.0` · MIT | `https://ngrey9.github.io/craguard/` | `https://github.com/NGrey9/craguard` | EU CRA Art. 14 SBOM Readiness & ENISA 24h Live Studio + 0-Crate Rust CLI (`31/31`) |
+| 7 | **EUFlow E-Invoice** | `v1.1.1` · MIT + Polar.sh (`$49`/`$149`) | `https://ngrey9.github.io/euflow-einvoice/` | `https://github.com/NGrey9/euflow-einvoice` | XRechnung 3.0.2 & UBL 2.1 Live Workbench + Auto-Fix Diff + Pro Pack (`31/31`) |
+| 8 | **CRAGuard** | `v1.1.1` · MIT + Polar.sh (`$49`/`$149`) | `https://ngrey9.github.io/craguard/` | `https://github.com/NGrey9/craguard` | EU CRA Art. 14 SBOM Readiness & ENISA 24h Live Studio + 0-Crate Rust CLI + Pro Pack (`32/32`) |
 | 9 | **RunnerFuse** | `v1.1.0` · MIT | `https://ngrey9.github.io/runnerfuse/` | `https://github.com/NGrey9/runnerfuse` | GitHub Actions Cost & Circuit-Breaker Analyzer + Auto-Hardening YAML Diff (`41/41`) |
 | 10 | **BugSnap MCP** | `v1.1.0` / Rel `v1.0.0` · MIT | `https://ngrey9.github.io/bugsnap-mcp/` | `https://github.com/NGrey9/bugsnap-mcp` | PII-Redacted Bug Bundle & MCP JSON-RPC Inspector + Chrome MV3 (`25/25` + E2E) |
 | 11 | **TagPulse** | `v1.1.0` · MIT | `https://ngrey9.github.io/tagpulse/` | `https://github.com/NGrey9/tagpulse` | GA4 Consent Mode v2 & Ecommerce Audit Workbench + CWS Privacy Policy (`34/34`) |

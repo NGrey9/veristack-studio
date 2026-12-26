@@ -20,8 +20,9 @@ const ALL_DOCS_FILES = [...HTML_FILES, 'styles.css', 'app.js'];
 const EXPECTED_STRICT_CSP =
   "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none';";
 
-// All 8 live authorized Polar.sh checkout links for VeriStack Studio (ngrey9-studio):
-// ReqMCP Studio ($29 / $49/yr) + MCPKit Pro ($79 / $199) + CertCliff 2027 ($39 / $129) + DataExit Kit ($79 / $199).
+// All 12 live authorized Polar.sh checkout links for VeriStack Studio (ngrey9-studio):
+// ReqMCP ($29/$49/yr) + MCPKit Pro ($79/$199) + CertCliff 2027 ($39/$129) + DataExit Kit ($79/$199)
+// + CRAGuard ($49/$149) + EUFlow E-Invoice ($49/$149).
 const POLAR_REQMCP_INDIE =
   'https://buy.polar.sh/polar_cl_h5maDK7K2JyWm8ktN55I0OWttdWpZ0AmDSzwc0XtGQt';
 const POLAR_REQMCP_TEAM =
@@ -38,6 +39,14 @@ const POLAR_DATAEXIT_SOLO =
   'https://buy.polar.sh/polar_cl_vV6KFNoYWvdGcXVqilNfCjnJLKrsZ8iwToqFd4Xbio5';
 const POLAR_DATAEXIT_ENTERPRISE =
   'https://buy.polar.sh/polar_cl_OsI3n70CNoIne0ShKTEuTAY51c4GJRxbO7FWF4e6LQK';
+const POLAR_CRAGUARD_INDIE =
+  'https://buy.polar.sh/polar_cl_rkZydixJXerDisAccHGmJJnWnSppFGsuSI5vt4eA1JU';
+const POLAR_CRAGUARD_TEAM =
+  'https://buy.polar.sh/polar_cl_EspE4Y0w5jDkROFKunZtbQCoq6T9cqrluxIjs0kPsHI';
+const POLAR_EUFLOW_SOLO =
+  'https://buy.polar.sh/polar_cl_Ecg7jBMaMuCuO8c88FbUi8gv3fRfF7Ih168TK2LUhVG';
+const POLAR_EUFLOW_TEAM =
+  'https://buy.polar.sh/polar_cl_hSkScguYzT1T7E9G771Du2MqtoK9DiWVBnffI1geyzY';
 
 const ALLOWED_POLAR_CHECKOUT_URLS = new Set([
   POLAR_REQMCP_INDIE,
@@ -48,6 +57,10 @@ const ALLOWED_POLAR_CHECKOUT_URLS = new Set([
   POLAR_CERTCLIFF_TEAM,
   POLAR_DATAEXIT_SOLO,
   POLAR_DATAEXIT_ENTERPRISE,
+  POLAR_CRAGUARD_INDIE,
+  POLAR_CRAGUARD_TEAM,
+  POLAR_EUFLOW_SOLO,
+  POLAR_EUFLOW_TEAM,
 ]);
 
 const EXPECTED_22_PUBLIC_REPOS = [
@@ -239,7 +252,7 @@ test('All HTML pages enforce Strict CSP, balanced tags, zero broken links, and s
         if (u.hostname === 'buy.polar.sh') {
           assert.ok(
             ALLOWED_POLAR_CHECKOUT_URLS.has(value),
-            `docs/${file}: unauthorized Polar.sh checkout URL ${value} (must be one of the 8 verified VeriStack Studio links)`
+            `docs/${file}: unauthorized Polar.sh checkout URL ${value} (must be one of the 12 verified VeriStack Studio links)`
           );
         }
         continue;
@@ -364,7 +377,7 @@ test('Zero placeholders, zero local workspace leaks, and zero fabricated claims'
   }
 });
 
-test('Studio Catalog v5 verifies all 22 Public Repos, 19 Live Pages, 6 Category Filters, Showcases, 8/8 Live Polar.sh Checkouts, and #services', () => {
+test('Studio Catalog v5 (v1.6.0) verifies all 22 Public Repos, 19 Live Pages, 6 Category Filters, Showcases, 12/12 Live Polar.sh Checkouts, and #services', () => {
   const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
   const readmeMd = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   const privacyHtml = fs.readFileSync(path.join(DOCS_DIR, 'privacy.html'), 'utf8');
@@ -397,24 +410,28 @@ test('Studio Catalog v5 verifies all 22 Public Repos, 19 Live Pages, 6 Category 
     POLAR_CERTCLIFF_TEAM,
     POLAR_DATAEXIT_SOLO,
     POLAR_DATAEXIT_ENTERPRISE,
+    POLAR_CRAGUARD_INDIE,
+    POLAR_CRAGUARD_TEAM,
+    POLAR_EUFLOW_SOLO,
+    POLAR_EUFLOW_TEAM,
     'https://github.com/NGrey9',
     'https://www.upwork.com/freelancers/~01cf418859265ced48',
   ]) {
     assert.ok(indexHtml.includes(`href="${extraUrl}"`), `docs/index.html missing verified anchor href="${extraUrl}"`);
   }
 
-  // 2. Verify all 8/8 live Polar.sh checkout links and zero unauthorized Polar links
+  // 2. Verify all 12/12 live Polar.sh checkout links and zero unauthorized Polar links
   const allPolarLinks = [...indexHtml.matchAll(/https:\/\/buy\.polar\.sh\/[^\s"']+/g)].map((m) => m[0]);
   const uniquePolarLinks = new Set(allPolarLinks);
   assert.equal(
     uniquePolarLinks.size,
-    8,
-    `Expected exactly 8 unique Polar.sh checkout links, found ${uniquePolarLinks.size}`
+    12,
+    `Expected exactly 12 unique Polar.sh checkout links, found ${uniquePolarLinks.size}`
   );
   assert.deepEqual(
     uniquePolarLinks,
     ALLOWED_POLAR_CHECKOUT_URLS,
-    'Polar.sh checkout links on docs/index.html must match the exact 8 authorized URLs'
+    'Polar.sh checkout links on docs/index.html must match the exact 12 authorized URLs'
   );
   for (const polarUrl of ALLOWED_POLAR_CHECKOUT_URLS) {
     assert.ok(readmeMd.includes(polarUrl), `README.md missing live Polar.sh checkout URL ${polarUrl}`);
@@ -444,12 +461,22 @@ test('Studio Catalog v5 verifies all 22 Public Repos, 19 Live Pages, 6 Category 
   assert.ok(dataexitSpotlightMatch[1].includes(`href="${POLAR_DATAEXIT_SOLO}"`), '#dataexit-kit missing Solo $79 link');
   assert.ok(dataexitSpotlightMatch[1].includes(`href="${POLAR_DATAEXIT_ENTERPRISE}"`), '#dataexit-kit missing Enterprise $199 link');
 
-  // 3. Required Studio Catalog v5 real strings & #services B2B ladders + 60-second diagnostics
+  const craguardSpotlightMatch = indexHtml.match(/<article class="spotlight-card" id="craguard">([\s\S]*?)<\/article>/);
+  assert.ok(craguardSpotlightMatch, 'docs/index.html missing #craguard spotlight card');
+  assert.ok(craguardSpotlightMatch[1].includes(`href="${POLAR_CRAGUARD_INDIE}"`), '#craguard missing Indie $49 link');
+  assert.ok(craguardSpotlightMatch[1].includes(`href="${POLAR_CRAGUARD_TEAM}"`), '#craguard missing Team $149 link');
+
+  const euflowSpotlightMatch = indexHtml.match(/<article class="spotlight-card" id="euflow-einvoice">([\s\S]*?)<\/article>/);
+  assert.ok(euflowSpotlightMatch, 'docs/index.html missing #euflow-einvoice spotlight card');
+  assert.ok(euflowSpotlightMatch[1].includes(`href="${POLAR_EUFLOW_SOLO}"`), '#euflow-einvoice missing Solo $49 link');
+  assert.ok(euflowSpotlightMatch[1].includes(`href="${POLAR_EUFLOW_TEAM}"`), '#euflow-einvoice missing Team $149 link');
+
+  // 3. Required Studio Catalog v5 (v1.6.0) real strings & #services B2B ladders + 60-second diagnostics
   const requiredIndexStrings = [
     'VeriStack Studio',
     'ngrey9-studio',
     'Studio Catalog v5',
-    'v1.5.0',
+    'v1.6.0',
     'nguyennhanqng123@gmail.com',
     'Polar.sh',
     '$0',
@@ -458,10 +485,11 @@ test('Studio Catalog v5 verifies all 22 Public Repos, 19 Live Pages, 6 Category 
     '$49',
     '$79',
     '$129',
+    '$149',
     '$199',
     '22 Live Repos',
     '19 Live Pages',
-    '8 Polar.sh USD',
+    '12 Polar.sh USD',
     'Competition &amp; Open-Source Engineering Showcases',
     '60-Second Quantitative Diagnostics',
     'EN 16931',
@@ -603,6 +631,26 @@ test('Studio Catalog v5 verifies all 22 Public Repos, 19 Live Pages, 6 Category 
       dataexitCard[2].includes(`href="${POLAR_DATAEXIT_ENTERPRISE}"`) &&
       dataexitCard[2].includes('Enterprise $199 ↗'),
     'DataExit Kit catalog card missing live Solo $79 / Enterprise $199 Polar.sh buttons'
+  );
+
+  const craguardCard = cardBlocks.find(([, cat, body]) => cat === 'eu-compliance' && body.includes('<h3>CRAGuard</h3>'));
+  assert.ok(
+    craguardCard &&
+      craguardCard[2].includes(`href="${POLAR_CRAGUARD_INDIE}"`) &&
+      craguardCard[2].includes('Indie $49 ↗') &&
+      craguardCard[2].includes(`href="${POLAR_CRAGUARD_TEAM}"`) &&
+      craguardCard[2].includes('Team $149 ↗'),
+    'CRAGuard catalog card missing live Indie $49 / Team $149 Polar.sh buttons'
+  );
+
+  const euflowCard = cardBlocks.find(([, cat, body]) => cat === 'eu-compliance' && body.includes('<h3>EUFlow E-Invoice</h3>'));
+  assert.ok(
+    euflowCard &&
+      euflowCard[2].includes(`href="${POLAR_EUFLOW_SOLO}"`) &&
+      euflowCard[2].includes('Solo $49 ↗') &&
+      euflowCard[2].includes(`href="${POLAR_EUFLOW_TEAM}"`) &&
+      euflowCard[2].includes('Team $149 ↗'),
+    'EUFlow E-Invoice catalog card missing live Solo $49 / Team $149 Polar.sh buttons'
   );
 
   const veilEscrowCard = cardBlocks.find(([, cat, body]) => cat === 'showcase' && body.includes('<h3>VeilEscrow</h3>'));
