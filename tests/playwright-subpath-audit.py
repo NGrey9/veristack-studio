@@ -8,7 +8,8 @@ Mounts `docs/` at GitHub Pages subpath `/veristack-studio/` on 127.0.0.1 and ver
      0 failed responses (>=400), 0 external network requests, and 0px horizontal overflow.
   2. All 6 interactive catalog filter tabs (`all`, `mcp-ai`, `eu-compliance`, `devops-security`,
      `saas-productivity`, `showcase`) click cleanly and display exact expected card counts (21/4/4/4/4/5).
-  3. All 14/14 live Polar.sh checkout links resolve in the rendered DOM with 0 unauthorized links.
+  3. All 20/20 live Polar.sh checkout links resolve in the rendered DOM with 0 unauthorized links
+     and target="_blank" + rel="noopener noreferrer".
   4. Live XSS probe injected into the Scope Estimator `#project-note` field triggers zero script execution
      (`window.__xss === undefined`, 0 dialogs) and strips angle brackets in the generated scope brief.
 """
@@ -50,6 +51,12 @@ EXPECTED_POLAR_LINKS = {
     "https://buy.polar.sh/polar_cl_hSkScguYzT1T7E9G771Du2MqtoK9DiWVBnffI1geyzY",
     "https://buy.polar.sh/polar_cl_R03T6zzlREf8CQoz9aMsKToWfpHrIcNnqFak44UNwpH",
     "https://buy.polar.sh/polar_cl_soDAz1LrPLMdegwSv8tk5uU4MRdhrdRj1s2LY0YdeAe",
+    "https://buy.polar.sh/polar_cl_GgOPdjmB2jJVqeBFtTG6yPl75nRbScQDl8KXu2HGcKp",
+    "https://buy.polar.sh/polar_cl_mQYGjLkcAirzHpv16nnM7lzfBu2PnouGH9Xx44cfo2W",
+    "https://buy.polar.sh/polar_cl_R7ydcgNGEYVaz7Nscma25HeWdJer3rkWaJkJS46xwpr",
+    "https://buy.polar.sh/polar_cl_G49aQu90RoCFnpbTjUOqicAmTomKp1UQoyTC33DkfoQ",
+    "https://buy.polar.sh/polar_cl_yLtimau3JayAkoPGq2BPqwxjpGMI7pCitlBWC2eZezF",
+    "https://buy.polar.sh/polar_cl_PBHQyF7ZSez45sKAUj06dDtk0m89eWWzRX3ok1ukK6J",
 }
 
 EXPECTED_FILTER_COUNTS = [
@@ -181,16 +188,24 @@ def run_audit() -> dict:
                         assert metrics["xssType"] == "undefined"
 
                         if page_name == "index.html" and vp_name == "desktop-1440x900":
-                            # Verify all 14/14 Polar.sh checkout links rendered in DOM
-                            polar_hrefs = set(
-                                page.evaluate(
-                                    """() => Array.from(document.querySelectorAll('a[href^="https://buy.polar.sh/"]'))
-                                      .map((a) => a.getAttribute('href'))"""
-                                )
+                            # Verify all 20/20 Polar.sh checkout links rendered in DOM with safe rel/target
+                            polar_anchors = page.evaluate(
+                                """() => Array.from(document.querySelectorAll('a[href^="https://buy.polar.sh/"]'))
+                                  .map((a) => ({
+                                    href: a.getAttribute('href'),
+                                    rel: a.getAttribute('rel') || '',
+                                    target: a.getAttribute('target') || '',
+                                  }))"""
                             )
+                            polar_hrefs = {item["href"] for item in polar_anchors}
                             assert polar_hrefs == EXPECTED_POLAR_LINKS, (
                                 f"DOM Polar.sh link mismatch: got {len(polar_hrefs)} links ({polar_hrefs})"
                             )
+                            for item in polar_anchors:
+                                assert item["target"] == "_blank", f"Polar link missing target=_blank: {item}"
+                                assert "noopener" in item["rel"] and "noreferrer" in item["rel"], (
+                                    f"Polar link missing rel='noopener noreferrer': {item}"
+                                )
                             summary["polarLinksVerified"] = len(polar_hrefs)
 
                             # Click every single filter tab and assert exact visible counts

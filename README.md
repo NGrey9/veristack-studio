@@ -1,10 +1,10 @@
-# VeriStack Studio (`ngrey9-studio`) — Official Commercial Portal (`v1.7.0` / Studio Catalog v5)
+# VeriStack Studio (`ngrey9-studio`) — Official Commercial Portal (`v1.8.0` / Studio Catalog v5)
 
-Official static commercial portal, live Polar.sh storefront (**14/14 live USD checkouts `$24–$199`** across **ReqMCP Studio**, **MCPKit Pro `v1.1.0`**, **CertCliff 2027**, **DataExit Kit**, **CRAGuard `v1.1.1`**, **EUFlow E-Invoice `v1.1.1`**, and **VaultShield `1.0.0`**), complete **22 public GitHub repositories & 19 live GitHub Pages interactive sites** proof ledger, 4 Enterprise B2B 2-Stage Consulting Ladders (`$950–$3,000` Blueprint → `$4,500–$18,000` Rollout) with 60-second quantitative browser diagnostics, interactive scope estimator, and compliance legal center for **VeriStack Studio (`ngrey9-studio`)** — an independent technical studio based in Vietnam (UTC+07:00).
+Official static commercial portal, live Polar.sh storefront (**20/20 live USD checkouts `$24–$199`** across **10 live commercial product lines**: **ReqMCP Studio**, **MCPKit Pro `v1.1.0`**, **CertCliff 2027**, **DataExit Kit**, **CRAGuard `v1.1.1`**, **EUFlow E-Invoice `v1.1.1`**, **VaultShield `1.0.0`**, **RunnerFuse `v1.2.0`**, **BugSnap MCP `v1.2.0`**, and **TagPulse `v1.2.0`**), complete **22 public GitHub repositories & 19 live GitHub Pages interactive sites** proof ledger, 4 Enterprise B2B 2-Stage Consulting Ladders (`$950–$3,000` Blueprint → `$4,500–$18,000` Rollout) with 60-second quantitative browser diagnostics, interactive scope estimator, and compliance legal center for **VeriStack Studio (`ngrey9-studio`)** — an independent technical studio based in Vietnam (UTC+07:00).
 
 - **GitHub Pages Live URL:** `https://ngrey9.github.io/veristack-studio/`
 - **Repository:** `https://github.com/NGrey9/veristack-studio`
-- **Release Version:** `v1.7.0` (Studio Catalog v5 · 14/14 Polar.sh USD)
+- **Release Version:** `v1.8.0` (Studio Catalog v5 · 20/20 Polar.sh USD across 10 Commercial Lines)
 - **Publisher / Studio ID:** `VeriStack Studio (ngrey9-studio)`
 - **Direct Contact:** `nguyennhanqng123@gmail.com`
 - **GitHub Profile:** `https://github.com/NGrey9`
@@ -74,6 +74,30 @@ Designed as the official verified commercial domain for **Polar.sh**, **Enterpri
   - **VaultShield Pro Solo — `$24` One-Time (`VSHIELD-...`, 3 devices):** (`https://buy.polar.sh/polar_cl_R03T6zzlREf8CQoz9aMsKToWfpHrIcNnqFak44UNwpH`)
   - **VaultShield Pro Team — `$49` One-Time (`VSHIELD-TEAM-...`, 10 seats):** (`https://buy.polar.sh/polar_cl_soDAz1LrPLMdegwSv8tk5uU4MRdhrdRj1s2LY0YdeAe`)
 
+### 8. RunnerFuse `v1.2.0` — GitHub Actions CI FinOps & Circuit-Breaker Pro Pack (Live Polar.sh)
+- **Live Browser Analyzer & Docs:** `https://ngrey9.github.io/runnerfuse/`
+- **GitHub Repository:** `https://github.com/NGrey9/runnerfuse`
+- **Automated Verification:** `41/41 PASS` + Playwright Chromium Subpath Audit · Auto-Hardening YAML Diff, real-time AI-agent CI loop circuit breaker, BigInt micro-cent ledger & 0-dep Companion Action.
+- **Pricing & Live Polar.sh Checkout Links (Instant License Key + `runnerfuse-pro-v1.0.0.zip` `88,888 B`, SHA-256 `8350fad59b73526798cb0d2526c7a316a3c839362588af6c77c6b98300c2b9ae` & `.sha256`):**
+  - **RunnerFuse Pro Indie — `$39` One-Time (`RFUSE-...`, 3 activations):** (`https://buy.polar.sh/polar_cl_GgOPdjmB2jJVqeBFtTG6yPl75nRbScQDl8KXu2HGcKp`)
+  - **RunnerFuse Pro Team Org — `$129` One-Time (`RFUSE-TEAM-...`, 15 activations):** (`https://buy.polar.sh/polar_cl_mQYGjLkcAirzHpv16nnM7lzfBu2PnouGH9Xx44cfo2W`)
+
+### 9. BugSnap MCP `v1.2.0` — Zero-Leak Chrome MV3 + stdio MCP Pro Pack (Live Polar.sh)
+- **Live Browser Inspector & Docs:** `https://ngrey9.github.io/bugsnap-mcp/`
+- **GitHub Repository:** `https://github.com/NGrey9/bugsnap-mcp` · Release `v1.0.0` (`https://github.com/NGrey9/bugsnap-mcp/releases/tag/v1.0.0`)
+- **Automated Verification:** `25/25 PASS` + Chromium MV3 E2E + Playwright Subpath Audit · 3-layer Zero-Leak secret & PII redaction, minimal CWS MV3 permissions & 0-dep Node.js stdio MCP server.
+- **Pricing & Live Polar.sh Checkout Links (Instant License Key + `bugsnap-mcp-pro-v1.0.0.zip` `87,636 B`, SHA-256 `a9984e8b8256f6c390a5a6036307086390d772d6d52e0f56def4d7b113b4844f` & `.sha256`):**
+  - **BugSnap MCP Pro Indie — `$29` One-Time (`BUGSNAP-...`, 3 activations):** (`https://buy.polar.sh/polar_cl_R7ydcgNGEYVaz7Nscma25HeWdJer3rkWaJkJS46xwpr`)
+  - **BugSnap MCP Pro Team — `$99` One-Time (`BUGSNAP-TEAM-...`, 15 activations):** (`https://buy.polar.sh/polar_cl_G49aQu90RoCFnpbTjUOqicAmTomKp1UQoyTC33DkfoQ`)
+
+### 10. TagPulse `v1.2.0` — GA4 Consent Mode v2 & Ecommerce QA Pro Pack (Live Polar.sh)
+- **Live Audit Workbench & Docs:** `https://ngrey9.github.io/tagpulse/`
+- **GitHub Repository:** `https://github.com/NGrey9/tagpulse`
+- **Automated Verification:** `34/34 PASS` + Playwright Chromium Subpath Audit · Exact JS/Python Consent Mode v2 (`gcs`/`gcd`) parser parity, Zero-PII Chrome MV3 extension & SSRF-hardened Playwright monitor.
+- **Pricing & Live Polar.sh Checkout Links (Instant License Key + `tagpulse-pro-v1.0.0.zip` `94,648 B`, SHA-256 `72f20d65c34f1f5b6475893510ef3df58a4751819e720d6360880f6a6b5ea5ab` & `.sha256`):**
+  - **TagPulse Pro Indie — `$49` One-Time (`TAGPULSE-...`, 3 activations):** (`https://buy.polar.sh/polar_cl_yLtimau3JayAkoPGq2BPqwxjpGMI7pCitlBWC2eZezF`)
+  - **TagPulse Pro Agency — `$149` One-Time (`TAGPULSE-AGENCY-...`, 15 activations):** (`https://buy.polar.sh/polar_cl_PBHQyF7ZSez45sKAUj06dDtk0m89eWWzRX3ok1ukK6J`)
+
 ---
 
 ## All 22 Public GitHub Repositories & 19 Live GitHub Pages Sites (`HTTP 200`)
@@ -82,7 +106,7 @@ Designed as the official verified commercial domain for **Polar.sh**, **Enterpri
 
 | # | Product / Repository | Version / License | Live GitHub Pages | Public GitHub Repository | Key Live Capability |
 |---|---|---|---|---|---|
-| 1 | **VeriStack Studio** | `v1.7.0` · MIT | `https://ngrey9.github.io/veristack-studio/` | `https://github.com/NGrey9/veristack-studio` | Flagship Studio Portal, 6-Tab Catalog (21 items), 14/14 Polar.sh USD Checkouts, Estimator & Legal Center |
+| 1 | **VeriStack Studio** | `v1.8.0` · MIT | `https://ngrey9.github.io/veristack-studio/` | `https://github.com/NGrey9/veristack-studio` | Flagship Studio Portal, 6-Tab Catalog (21 items), 20/20 Polar.sh USD Checkouts, Estimator & Legal Center |
 | 2 | **ReqMCP Studio** | `v1.0.0` · MIT + Polar.sh | `https://ngrey9.github.io/reqmcp-studio/` | `https://github.com/NGrey9/reqmcp-studio` | 3-Tab Live MCP Playground + BigInt ROI + Polar.sh `$29`/`$49/yr` (`35/35`) |
 | 3 | **MCPKit Pro** | `v1.1.0` · Polar.sh (`$79`/`$199`) | `https://ngrey9.github.io/mcpkit-pro/` | `https://github.com/NGrey9/mcpkit-pro` | OAuth 2.1 RFC 9728 + Dual-Server MCP Starter Kit + Live Polar.sh (`19/19`, `0` deps) |
 | 4 | **CertCliff 2027** | `v1.0.1` · MIT + Polar.sh (`$39`/`$129`) | `https://ngrey9.github.io/certcliff-2027/` | `https://github.com/NGrey9/certcliff-2027` | 15/03/2027 TLS SC-081v3 & Chrome 164+ P-256 CA Guard + GH Action + MCP (`10/10`) |
@@ -90,9 +114,9 @@ Designed as the official verified commercial domain for **Polar.sh**, **Enterpri
 | 6 | **VaultShield** | `1.0.0` · MIT + Polar.sh (`$24`/`$49`) | `https://ngrey9.github.io/obsidian-vaultshield/` | `https://github.com/NGrey9/obsidian-vaultshield` | Local-First Obsidian Secret & PII Redactor + Pro License Key (Desktop + Mobile, `0` telemetry) |
 | 7 | **EUFlow E-Invoice** | `v1.1.1` · MIT + Polar.sh (`$49`/`$149`) | `https://ngrey9.github.io/euflow-einvoice/` | `https://github.com/NGrey9/euflow-einvoice` | XRechnung 3.0.2 & UBL 2.1 Live Workbench + Auto-Fix Diff + Pro Pack (`31/31`) |
 | 8 | **CRAGuard** | `v1.1.1` · MIT + Polar.sh (`$49`/`$149`) | `https://ngrey9.github.io/craguard/` | `https://github.com/NGrey9/craguard` | EU CRA Art. 14 SBOM Readiness & ENISA 24h Live Studio + 0-Crate Rust CLI + Pro Pack (`32/32`) |
-| 9 | **RunnerFuse** | `v1.1.0` · MIT | `https://ngrey9.github.io/runnerfuse/` | `https://github.com/NGrey9/runnerfuse` | GitHub Actions Cost & Circuit-Breaker Analyzer + Auto-Hardening YAML Diff (`41/41`) |
-| 10 | **BugSnap MCP** | `v1.1.0` / Rel `v1.0.0` · MIT | `https://ngrey9.github.io/bugsnap-mcp/` | `https://github.com/NGrey9/bugsnap-mcp` | PII-Redacted Bug Bundle & MCP JSON-RPC Inspector + Chrome MV3 (`25/25` + E2E) |
-| 11 | **TagPulse** | `v1.1.0` · MIT | `https://ngrey9.github.io/tagpulse/` | `https://github.com/NGrey9/tagpulse` | GA4 Consent Mode v2 & Ecommerce Audit Workbench + CWS Privacy Policy (`34/34`) |
+| 9 | **RunnerFuse** | `v1.2.0` · MIT + Polar.sh (`$39`/`$129`) | `https://ngrey9.github.io/runnerfuse/` | `https://github.com/NGrey9/runnerfuse` | GitHub Actions Cost & Circuit-Breaker Analyzer + Auto-Hardening YAML Diff + Pro Pack (`41/41`) |
+| 10 | **BugSnap MCP** | `v1.2.0` / Rel `v1.0.0` · MIT + Polar.sh (`$29`/`$99`) | `https://ngrey9.github.io/bugsnap-mcp/` | `https://github.com/NGrey9/bugsnap-mcp` | PII-Redacted Bug Bundle & MCP JSON-RPC Inspector + Chrome MV3 + Pro Pack (`25/25` + E2E) |
+| 11 | **TagPulse** | `v1.2.0` · MIT + Polar.sh (`$49`/`$149`) | `https://ngrey9.github.io/tagpulse/` | `https://github.com/NGrey9/tagpulse` | GA4 Consent Mode v2 & Ecommerce Audit Workbench + CWS Privacy Policy + Pro Pack (`34/34`) |
 | 12 | **FairReturn** | `v1.1.0` · MIT | `https://ngrey9.github.io/fairreturn/` | `https://github.com/NGrey9/fairreturn` | BigInt Shopify Return Abuse & Margin Recovery Simulator (`24/24`) |
 | 13 | **Jira Worklog Pulse** | `v1.1.0` · MIT | `https://ngrey9.github.io/jira-worklog-pulse/` | `https://github.com/NGrey9/jira-worklog-pulse` | Agency Billable Leakage & Retainer Burn Workbench + Forge Trust Docs (`28/28`) |
 | 14 | **AnchorPulse** | `v1.1.0` · MIT | `https://ngrey9.github.io/anchorpulse/` | `https://github.com/NGrey9/anchorpulse` | Solana Anchor IDL, 8/8 CWE Rust Patch Diff & Rent-Exempt Inspector (`29/29`) |

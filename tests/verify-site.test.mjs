@@ -20,9 +20,10 @@ const ALL_DOCS_FILES = [...HTML_FILES, 'styles.css', 'app.js'];
 const EXPECTED_STRICT_CSP =
   "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none';";
 
-// All 14 live authorized Polar.sh checkout links for VeriStack Studio (ngrey9-studio):
+// All 20 live authorized Polar.sh checkout links for VeriStack Studio (ngrey9-studio) across 10 commercial lines:
 // ReqMCP ($29/$49/yr) + MCPKit Pro ($79/$199) + CertCliff 2027 ($39/$129) + DataExit Kit ($79/$199)
-// + CRAGuard ($49/$149) + EUFlow E-Invoice ($49/$149) + VaultShield ($24/$49).
+// + CRAGuard ($49/$149) + EUFlow E-Invoice ($49/$149) + VaultShield ($24/$49)
+// + RunnerFuse ($39/$129) + BugSnap MCP ($29/$99) + TagPulse ($49/$149).
 const POLAR_REQMCP_INDIE =
   'https://buy.polar.sh/polar_cl_h5maDK7K2JyWm8ktN55I0OWttdWpZ0AmDSzwc0XtGQt';
 const POLAR_REQMCP_TEAM =
@@ -51,6 +52,18 @@ const POLAR_VAULTSHIELD_SOLO =
   'https://buy.polar.sh/polar_cl_R03T6zzlREf8CQoz9aMsKToWfpHrIcNnqFak44UNwpH';
 const POLAR_VAULTSHIELD_TEAM =
   'https://buy.polar.sh/polar_cl_soDAz1LrPLMdegwSv8tk5uU4MRdhrdRj1s2LY0YdeAe';
+const POLAR_RUNNERFUSE_INDIE =
+  'https://buy.polar.sh/polar_cl_GgOPdjmB2jJVqeBFtTG6yPl75nRbScQDl8KXu2HGcKp';
+const POLAR_RUNNERFUSE_TEAM =
+  'https://buy.polar.sh/polar_cl_mQYGjLkcAirzHpv16nnM7lzfBu2PnouGH9Xx44cfo2W';
+const POLAR_BUGSNAP_INDIE =
+  'https://buy.polar.sh/polar_cl_R7ydcgNGEYVaz7Nscma25HeWdJer3rkWaJkJS46xwpr';
+const POLAR_BUGSNAP_TEAM =
+  'https://buy.polar.sh/polar_cl_G49aQu90RoCFnpbTjUOqicAmTomKp1UQoyTC33DkfoQ';
+const POLAR_TAGPULSE_INDIE =
+  'https://buy.polar.sh/polar_cl_yLtimau3JayAkoPGq2BPqwxjpGMI7pCitlBWC2eZezF';
+const POLAR_TAGPULSE_AGENCY =
+  'https://buy.polar.sh/polar_cl_PBHQyF7ZSez45sKAUj06dDtk0m89eWWzRX3ok1ukK6J';
 
 const ALLOWED_POLAR_CHECKOUT_URLS = new Set([
   POLAR_REQMCP_INDIE,
@@ -67,6 +80,12 @@ const ALLOWED_POLAR_CHECKOUT_URLS = new Set([
   POLAR_EUFLOW_TEAM,
   POLAR_VAULTSHIELD_SOLO,
   POLAR_VAULTSHIELD_TEAM,
+  POLAR_RUNNERFUSE_INDIE,
+  POLAR_RUNNERFUSE_TEAM,
+  POLAR_BUGSNAP_INDIE,
+  POLAR_BUGSNAP_TEAM,
+  POLAR_TAGPULSE_INDIE,
+  POLAR_TAGPULSE_AGENCY,
 ]);
 
 const EXPECTED_22_PUBLIC_REPOS = [
@@ -258,7 +277,7 @@ test('All HTML pages enforce Strict CSP, balanced tags, zero broken links, and s
         if (u.hostname === 'buy.polar.sh') {
           assert.ok(
             ALLOWED_POLAR_CHECKOUT_URLS.has(value),
-            `docs/${file}: unauthorized Polar.sh checkout URL ${value} (must be one of the 14 verified VeriStack Studio links)`
+            `docs/${file}: unauthorized Polar.sh checkout URL ${value} (must be one of the 20 verified VeriStack Studio links)`
           );
         }
         continue;
@@ -383,7 +402,7 @@ test('Zero placeholders, zero local workspace leaks, and zero fabricated claims'
   }
 });
 
-test('Studio Catalog v5 (v1.7.0) verifies all 22 Public Repos, 19 Live Pages, 6 Category Filters, Showcases, 14/14 Live Polar.sh Checkouts, and #services', () => {
+test('Studio Catalog v5 (v1.8.0) verifies all 22 Public Repos, 19 Live Pages, 6 Category Filters, Showcases, 20/20 Live Polar.sh Checkouts, and #services', () => {
   const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
   const readmeMd = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   const privacyHtml = fs.readFileSync(path.join(DOCS_DIR, 'privacy.html'), 'utf8');
@@ -422,24 +441,30 @@ test('Studio Catalog v5 (v1.7.0) verifies all 22 Public Repos, 19 Live Pages, 6 
     POLAR_EUFLOW_TEAM,
     POLAR_VAULTSHIELD_SOLO,
     POLAR_VAULTSHIELD_TEAM,
+    POLAR_RUNNERFUSE_INDIE,
+    POLAR_RUNNERFUSE_TEAM,
+    POLAR_BUGSNAP_INDIE,
+    POLAR_BUGSNAP_TEAM,
+    POLAR_TAGPULSE_INDIE,
+    POLAR_TAGPULSE_AGENCY,
     'https://github.com/NGrey9',
     'https://www.upwork.com/freelancers/~01cf418859265ced48',
   ]) {
     assert.ok(indexHtml.includes(`href="${extraUrl}"`), `docs/index.html missing verified anchor href="${extraUrl}"`);
   }
 
-  // 2. Verify all 14/14 live Polar.sh checkout links and zero unauthorized Polar links
+  // 2. Verify all 20/20 live Polar.sh checkout links and zero unauthorized Polar links
   const allPolarLinks = [...indexHtml.matchAll(/https:\/\/buy\.polar\.sh\/[^\s"']+/g)].map((m) => m[0]);
   const uniquePolarLinks = new Set(allPolarLinks);
   assert.equal(
     uniquePolarLinks.size,
-    14,
-    `Expected exactly 14 unique Polar.sh checkout links, found ${uniquePolarLinks.size}`
+    20,
+    `Expected exactly 20 unique Polar.sh checkout links, found ${uniquePolarLinks.size}`
   );
   assert.deepEqual(
     uniquePolarLinks,
     ALLOWED_POLAR_CHECKOUT_URLS,
-    'Polar.sh checkout links on docs/index.html must match the exact 14 authorized URLs'
+    'Polar.sh checkout links on docs/index.html must match the exact 20 authorized URLs'
   );
   for (const polarUrl of ALLOWED_POLAR_CHECKOUT_URLS) {
     assert.ok(readmeMd.includes(polarUrl), `README.md missing live Polar.sh checkout URL ${polarUrl}`);
@@ -484,12 +509,27 @@ test('Studio Catalog v5 (v1.7.0) verifies all 22 Public Repos, 19 Live Pages, 6 
   assert.ok(vaultshieldSpotlightMatch[1].includes(`href="${POLAR_VAULTSHIELD_SOLO}"`), '#vaultshield missing Solo $24 link');
   assert.ok(vaultshieldSpotlightMatch[1].includes(`href="${POLAR_VAULTSHIELD_TEAM}"`), '#vaultshield missing Team $49 link');
 
-  // 3. Required Studio Catalog v5 (v1.7.0) real strings & #services B2B ladders + 60-second diagnostics
+  const runnerfuseSpotlightMatch = indexHtml.match(/<article class="spotlight-card" id="runnerfuse">([\s\S]*?)<\/article>/);
+  assert.ok(runnerfuseSpotlightMatch, 'docs/index.html missing #runnerfuse spotlight card');
+  assert.ok(runnerfuseSpotlightMatch[1].includes(`href="${POLAR_RUNNERFUSE_INDIE}"`), '#runnerfuse missing Indie $39 link');
+  assert.ok(runnerfuseSpotlightMatch[1].includes(`href="${POLAR_RUNNERFUSE_TEAM}"`), '#runnerfuse missing Team $129 link');
+
+  const bugsnapSpotlightMatch = indexHtml.match(/<article class="spotlight-card" id="bugsnap-mcp">([\s\S]*?)<\/article>/);
+  assert.ok(bugsnapSpotlightMatch, 'docs/index.html missing #bugsnap-mcp spotlight card');
+  assert.ok(bugsnapSpotlightMatch[1].includes(`href="${POLAR_BUGSNAP_INDIE}"`), '#bugsnap-mcp missing Indie $29 link');
+  assert.ok(bugsnapSpotlightMatch[1].includes(`href="${POLAR_BUGSNAP_TEAM}"`), '#bugsnap-mcp missing Team $99 link');
+
+  const tagpulseSpotlightMatch = indexHtml.match(/<article class="spotlight-card" id="tagpulse">([\s\S]*?)<\/article>/);
+  assert.ok(tagpulseSpotlightMatch, 'docs/index.html missing #tagpulse spotlight card');
+  assert.ok(tagpulseSpotlightMatch[1].includes(`href="${POLAR_TAGPULSE_INDIE}"`), '#tagpulse missing Indie $49 link');
+  assert.ok(tagpulseSpotlightMatch[1].includes(`href="${POLAR_TAGPULSE_AGENCY}"`), '#tagpulse missing Agency $149 link');
+
+  // 3. Required Studio Catalog v5 (v1.8.0) real strings & #services B2B ladders + 60-second diagnostics
   const requiredIndexStrings = [
     'VeriStack Studio',
     'ngrey9-studio',
     'Studio Catalog v5',
-    'v1.7.0',
+    'v1.8.0',
     'nguyennhanqng123@gmail.com',
     'Polar.sh',
     '$0',
@@ -498,12 +538,13 @@ test('Studio Catalog v5 (v1.7.0) verifies all 22 Public Repos, 19 Live Pages, 6 
     '$39',
     '$49',
     '$79',
+    '$99',
     '$129',
     '$149',
     '$199',
     '22 Live Repos',
     '19 Live Pages',
-    '14 Polar.sh USD',
+    '20 Polar.sh USD',
     'Competition &amp; Open-Source Engineering Showcases',
     '60-Second Quantitative Diagnostics',
     'EN 16931',
@@ -677,6 +718,36 @@ test('Studio Catalog v5 (v1.7.0) verifies all 22 Public Repos, 19 Live Pages, 6 
     'VaultShield catalog card missing live Solo $24 / Team $49 Polar.sh buttons'
   );
 
+  const runnerfuseCard = cardBlocks.find(([, cat, body]) => cat === 'devops-security' && body.includes('<h3>RunnerFuse</h3>'));
+  assert.ok(
+    runnerfuseCard &&
+      runnerfuseCard[2].includes(`href="${POLAR_RUNNERFUSE_INDIE}"`) &&
+      runnerfuseCard[2].includes('Indie $39 ↗') &&
+      runnerfuseCard[2].includes(`href="${POLAR_RUNNERFUSE_TEAM}"`) &&
+      runnerfuseCard[2].includes('Team $129 ↗'),
+    'RunnerFuse catalog card missing live Indie $39 / Team $129 Polar.sh buttons'
+  );
+
+  const bugsnapCard = cardBlocks.find(([, cat, body]) => cat === 'mcp-ai' && body.includes('<h3>BugSnap MCP</h3>'));
+  assert.ok(
+    bugsnapCard &&
+      bugsnapCard[2].includes(`href="${POLAR_BUGSNAP_INDIE}"`) &&
+      bugsnapCard[2].includes('Indie $29 ↗') &&
+      bugsnapCard[2].includes(`href="${POLAR_BUGSNAP_TEAM}"`) &&
+      bugsnapCard[2].includes('Team $99 ↗'),
+    'BugSnap MCP catalog card missing live Indie $29 / Team $99 Polar.sh buttons'
+  );
+
+  const tagpulseCard = cardBlocks.find(([, cat, body]) => cat === 'devops-security' && body.includes('<h3>TagPulse</h3>'));
+  assert.ok(
+    tagpulseCard &&
+      tagpulseCard[2].includes(`href="${POLAR_TAGPULSE_INDIE}"`) &&
+      tagpulseCard[2].includes('Indie $49 ↗') &&
+      tagpulseCard[2].includes(`href="${POLAR_TAGPULSE_AGENCY}"`) &&
+      tagpulseCard[2].includes('Agency $149 ↗'),
+    'TagPulse catalog card missing live Indie $49 / Agency $149 Polar.sh buttons'
+  );
+
   const veilEscrowCard = cardBlocks.find(([, cat, body]) => cat === 'showcase' && body.includes('<h3>VeilEscrow</h3>'));
   assert.ok(
     veilEscrowCard &&
@@ -719,8 +790,11 @@ test('Studio Catalog v5 (v1.7.0) verifies all 22 Public Repos, 19 Live Pages, 6 
     assert.ok(html.includes('nguyennhanqng123@gmail.com'), `docs/${label}: missing real email`);
     assert.ok(html.includes('Polar.sh'), `docs/${label}: missing Polar.sh Merchant of Record notice`);
     assert.ok(html.includes('VaultShield'), `docs/${label}: missing VaultShield product coverage`);
+    assert.ok(html.includes('RunnerFuse'), `docs/${label}: missing RunnerFuse product coverage`);
+    assert.ok(html.includes('BugSnap MCP'), `docs/${label}: missing BugSnap MCP product coverage`);
+    assert.ok(html.includes('TagPulse'), `docs/${label}: missing TagPulse product coverage`);
   }
-  assert.ok(termsHtml.includes('14 Live Products'), 'docs/terms.html: missing 14 Live Products heading');
+  assert.ok(termsHtml.includes('20 Live Products'), 'docs/terms.html: missing 20 Live Products heading');
   assert.ok(refundHtml.includes('14 calendar days'), 'docs/refund.html: missing 14 calendar days refund policy');
   assert.ok(refundHtml.includes('Merchant of Record'), 'docs/refund.html: missing Merchant of Record wording');
 });
