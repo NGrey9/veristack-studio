@@ -1,6 +1,6 @@
 # VeriStack Studio (`ngrey9-studio`) — Official Commercial Portal (`v1.4.0` / Studio Catalog v4)
 
-Official static commercial portal, live Polar.sh storefront (**ReqMCP Studio**), commercial starter-kit showcase (**MCPKit Pro `v1.1.0`**), Obsidian security plugin (**VaultShield `1.0.0`**), complete **18 live public repositories & 15 live GitHub Pages interactive sites** proof ledger, 4 Enterprise B2B 2-Stage Consulting Ladders (`$950–$3,000` Blueprint → `$4,500–$18,000` Rollout) with 60-second quantitative browser diagnostics, interactive scope estimator, and compliance legal center for **VeriStack Studio (`ngrey9-studio`)** — an independent technical studio based in Vietnam (UTC+07:00).
+Official static commercial portal, live Polar.sh storefront (**ReqMCP Studio** & **MCPKit Pro `v1.1.0`** — 4 live USD checkouts), Obsidian security plugin (**VaultShield `1.0.0`**), complete **18 live public repositories & 15 live GitHub Pages interactive sites** proof ledger, 4 Enterprise B2B 2-Stage Consulting Ladders (`$950–$3,000` Blueprint → `$4,500–$18,000` Rollout) with 60-second quantitative browser diagnostics, interactive scope estimator, and compliance legal center for **VeriStack Studio (`ngrey9-studio`)** — an independent technical studio based in Vietnam (UTC+07:00).
 
 - **GitHub Pages Live URL:** `https://ngrey9.github.io/veristack-studio/`
 - **Repository:** `https://github.com/NGrey9/veristack-studio`
@@ -26,11 +26,13 @@ Designed as the official verified commercial domain for **Polar.sh**, **Enterpri
   - **Team CI Pack — `$49/yr`** (`https://buy.polar.sh/polar_cl_TtNUjskS84qjLJT0QkDkOc2zecuk8UCSAyBel0FlSPy`)
 - **Merchant of Record & Guarantee:** Checkout, VAT/GST/Sales Tax compliance, and receipts are powered by **Polar.sh** with a **14-day money-back refund policy** (`docs/refund.html`).
 
-### 2. MCPKit Pro `v1.1.0` — Production OAuth 2.1 + Dual-Server MCP Starter Kit
+### 2. MCPKit Pro `v1.1.0` — Production OAuth 2.1 + Dual-Server MCP Starter Kit (Live Polar.sh)
 - **Commercial Portal & Benchmarks:** `https://ngrey9.github.io/mcpkit-pro/`
 - **Public Docs & SHA-256 Repo:** `https://github.com/NGrey9/mcpkit-pro`
 - **Automated Verification:** `19/19 PASS` · `0` runtime dependencies · `15/15` SSRF blocked · `10/10` SQL read-only attacks blocked · `p50 0.79 ms` / `1,167.7 req/s`
-- **Licensing:** Solo `$79` one-time · Agency Unlimited `$199` one-time (fulfilled via `https://ngrey9.github.io/mcpkit-pro/` and direct studio contact — zero unattached checkout links).
+- **Pricing & Live Polar.sh Checkout Links (Instant License Key + `mcpkit-pro-v1.1.0.zip` `125,267 B` & `.sha256` `88 B`):**
+  - **Solo License — `$79` One-Time** (`https://buy.polar.sh/polar_cl_0mHchsCblpdbS93PtJCSiXGApQB9sij3iiEE23Hc6Et`)
+  - **Agency Unlimited — `$199` One-Time** (`https://buy.polar.sh/polar_cl_xk6mV8sTK3shHiafTZmJAnRYEUAjFXegHNi6H2O7gVL`)
 
 ### 3. VaultShield `1.0.0` — Local-First Obsidian API Key & PII Redactor
 - **Interactive Browser Redactor & Docs:** `https://ngrey9.github.io/obsidian-vaultshield/`
@@ -47,7 +49,7 @@ Designed as the official verified commercial domain for **Polar.sh**, **Enterpri
 |---|---|---|---|---|---|
 | 1 | **VeriStack Studio** | `v1.4.0` · MIT | `https://ngrey9.github.io/veristack-studio/` | `https://github.com/NGrey9/veristack-studio` | Flagship Studio Portal, 6-Tab Catalog, Estimator & Legal Center |
 | 2 | **ReqMCP Studio** | `v1.0.0` · MIT + Polar.sh | `https://ngrey9.github.io/reqmcp-studio/` | `https://github.com/NGrey9/reqmcp-studio` | 3-Tab Live MCP Playground + BigInt ROI + Polar.sh `$29`/`$49/yr` (`35/35`) |
-| 3 | **MCPKit Pro** | `v1.1.0` · Commercial Kit | `https://ngrey9.github.io/mcpkit-pro/` | `https://github.com/NGrey9/mcpkit-pro` | OAuth 2.1 RFC 9728 + Dual-Server MCP Starter Kit (`19/19`, `0` deps) |
+| 3 | **MCPKit Pro** | `v1.1.0` · Polar.sh (`$79`/`$199`) | `https://ngrey9.github.io/mcpkit-pro/` | `https://github.com/NGrey9/mcpkit-pro` | OAuth 2.1 RFC 9728 + Dual-Server MCP Starter Kit + Live Polar.sh (`19/19`, `0` deps) |
 | 4 | **VaultShield** | `1.0.0` · MIT Core | `https://ngrey9.github.io/obsidian-vaultshield/` | `https://github.com/NGrey9/obsidian-vaultshield` | Local-First Obsidian Secret & PII Redactor (Desktop + Mobile, `0` telemetry) |
 | 5 | **EUFlow E-Invoice** | `v1.1.0` · MIT | `https://ngrey9.github.io/euflow-einvoice/` | `https://github.com/NGrey9/euflow-einvoice` | XRechnung 3.0.2 & UBL 2.1 Live Workbench + Auto-Fix Diff + Audit Export (`25/25`) |
 | 6 | **CRAGuard** | `v1.1.0` · MIT | `https://ngrey9.github.io/craguard/` | `https://github.com/NGrey9/craguard` | EU CRA Art. 14 SBOM Readiness & ENISA 24h Live Studio + 0-Crate Rust CLI (`31/31`) |

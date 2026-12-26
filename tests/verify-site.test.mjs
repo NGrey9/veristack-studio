@@ -20,11 +20,22 @@ const ALL_DOCS_FILES = [...HTML_FILES, 'styles.css', 'app.js'];
 const EXPECTED_STRICT_CSP =
   "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none';";
 
-// ONLY ReqMCP Studio checkout links are authorized on Polar.sh.
-// MCPKit Pro ($79/$199) MUST NOT attach any Polar checkout link until its ZIP is attached on Polar.
+// All 4 live authorized Polar.sh checkout links for VeriStack Studio (ngrey9-studio):
+// 2 ReqMCP Studio tiers ($29 / $49/yr) + 2 MCPKit Pro v1.1.0 tiers ($79 Solo / $199 Agency, ZIP attached live).
+const POLAR_REQMCP_INDIE =
+  'https://buy.polar.sh/polar_cl_h5maDK7K2JyWm8ktN55I0OWttdWpZ0AmDSzwc0XtGQt';
+const POLAR_REQMCP_TEAM =
+  'https://buy.polar.sh/polar_cl_TtNUjskS84qjLJT0QkDkOc2zecuk8UCSAyBel0FlSPy';
+const POLAR_MCPKIT_SOLO =
+  'https://buy.polar.sh/polar_cl_0mHchsCblpdbS93PtJCSiXGApQB9sij3iiEE23Hc6Et';
+const POLAR_MCPKIT_AGENCY =
+  'https://buy.polar.sh/polar_cl_xk6mV8sTK3shHiafTZmJAnRYEUAjFXegHNi6H2O7gVL';
+
 const ALLOWED_POLAR_CHECKOUT_URLS = new Set([
-  'https://buy.polar.sh/polar_cl_h5maDK7K2JyWm8ktN55I0OWttdWpZ0AmDSzwc0XtGQt',
-  'https://buy.polar.sh/polar_cl_TtNUjskS84qjLJT0QkDkOc2zecuk8UCSAyBel0FlSPy',
+  POLAR_REQMCP_INDIE,
+  POLAR_REQMCP_TEAM,
+  POLAR_MCPKIT_SOLO,
+  POLAR_MCPKIT_AGENCY,
 ]);
 
 const EXPECTED_18_PUBLIC_REPOS = [
@@ -208,7 +219,7 @@ test('All HTML pages enforce Strict CSP, balanced tags, zero broken links, and s
         if (u.hostname === 'buy.polar.sh') {
           assert.ok(
             ALLOWED_POLAR_CHECKOUT_URLS.has(value),
-            `docs/${file}: unauthorized Polar.sh checkout URL ${value} (only ReqMCP Studio Indie Pro & Team CI allowed)`
+            `docs/${file}: unauthorized Polar.sh checkout URL ${value} (must be one of the 4 verified ReqMCP/MCPKit Pro links)`
           );
         }
         continue;
@@ -333,8 +344,9 @@ test('Zero placeholders, zero local workspace leaks, and zero fabricated claims'
   }
 });
 
-test('Studio Catalog v4 verifies all 18 Public Repos, 15 Live Pages, 6 Category Filters, Showcases, MCPKit Pro Polar Guard, and #services', () => {
+test('Studio Catalog v4 verifies all 18 Public Repos, 15 Live Pages, 6 Category Filters, Showcases, 4 Live Polar.sh Checkouts, and #services', () => {
   const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
+  const readmeMd = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   const privacyHtml = fs.readFileSync(path.join(DOCS_DIR, 'privacy.html'), 'utf8');
   const termsHtml = fs.readFileSync(path.join(DOCS_DIR, 'terms.html'), 'utf8');
   const refundHtml = fs.readFileSync(path.join(DOCS_DIR, 'refund.html'), 'utf8');
@@ -357,19 +369,30 @@ test('Studio Catalog v4 verifies all 18 Public Repos, 15 Live Pages, 6 Category 
     'https://github.com/NGrey9/obsidian-vaultshield/releases/tag/1.0.0',
     'https://ngrey9.github.io/tagpulse/privacy.html',
     'https://ngrey9.github.io/jira-worklog-pulse/security.html',
-    'https://buy.polar.sh/polar_cl_h5maDK7K2JyWm8ktN55I0OWttdWpZ0AmDSzwc0XtGQt',
-    'https://buy.polar.sh/polar_cl_TtNUjskS84qjLJT0QkDkOc2zecuk8UCSAyBel0FlSPy',
+    POLAR_REQMCP_INDIE,
+    POLAR_REQMCP_TEAM,
+    POLAR_MCPKIT_SOLO,
+    POLAR_MCPKIT_AGENCY,
     'https://github.com/NGrey9',
     'https://www.upwork.com/freelancers/~01cf418859265ced48',
   ]) {
     assert.ok(indexHtml.includes(`href="${extraUrl}"`), `docs/index.html missing verified anchor href="${extraUrl}"`);
   }
 
-  // 2. Hard Guard: MCPKit Pro MUST point to https://ngrey9.github.io/mcpkit-pro/ and carry ZERO buy.polar.sh checkout URLs
+  // 2. Verify all 4 live Polar.sh checkout links (2 ReqMCP Studio + 2 MCPKit Pro) and zero unauthorized Polar links
   const allPolarLinks = [...indexHtml.matchAll(/https:\/\/buy\.polar\.sh\/[^\s"']+/g)].map((m) => m[0]);
-  assert.equal(allPolarLinks.length, 2, `Expected exactly 2 Polar.sh checkout links (ReqMCP Studio only), found ${allPolarLinks.length}`);
-  for (const polarLink of allPolarLinks) {
-    assert.ok(ALLOWED_POLAR_CHECKOUT_URLS.has(polarLink), `Unexpected Polar.sh checkout URL: ${polarLink}`);
+  assert.equal(
+    allPolarLinks.length,
+    4,
+    `Expected exactly 4 Polar.sh checkout links (2 ReqMCP Studio + 2 MCPKit Pro), found ${allPolarLinks.length}`
+  );
+  assert.deepEqual(
+    new Set(allPolarLinks),
+    ALLOWED_POLAR_CHECKOUT_URLS,
+    'Polar.sh checkout links on docs/index.html must match the exact 4 authorized URLs'
+  );
+  for (const polarUrl of ALLOWED_POLAR_CHECKOUT_URLS) {
+    assert.ok(readmeMd.includes(polarUrl), `README.md missing live Polar.sh checkout URL ${polarUrl}`);
   }
   const mcpkitSpotlightMatch = indexHtml.match(/<article class="spotlight-card" id="mcpkit-pro">([\s\S]*?)<\/article>/);
   assert.ok(mcpkitSpotlightMatch, 'docs/index.html missing #mcpkit-pro spotlight card');
@@ -377,10 +400,13 @@ test('Studio Catalog v4 verifies all 18 Public Repos, 15 Live Pages, 6 Category 
     mcpkitSpotlightMatch[1].includes('href="https://ngrey9.github.io/mcpkit-pro/"'),
     '#mcpkit-pro spotlight CTA must link to https://ngrey9.github.io/mcpkit-pro/'
   );
-  assert.doesNotMatch(
-    mcpkitSpotlightMatch[1],
-    /buy\.polar\.sh/i,
-    '#mcpkit-pro MUST NOT include any buy.polar.sh checkout link before ZIP attachment'
+  assert.ok(
+    mcpkitSpotlightMatch[1].includes(`href="${POLAR_MCPKIT_SOLO}"`),
+    `#mcpkit-pro spotlight card missing live Solo $79 checkout link ${POLAR_MCPKIT_SOLO}`
+  );
+  assert.ok(
+    mcpkitSpotlightMatch[1].includes(`href="${POLAR_MCPKIT_AGENCY}"`),
+    `#mcpkit-pro spotlight card missing live Agency $199 checkout link ${POLAR_MCPKIT_AGENCY}`
   );
 
   // 3. Required Studio Catalog v4 real strings & #services B2B ladders + 60-second diagnostics
@@ -506,8 +532,8 @@ test('Studio Catalog v4 verifies all 18 Public Repos, 15 Live Pages, 6 Category 
     assert.ok(expectedFilters.includes(cat) && cat !== 'all', `Invalid system card category: ${cat}`);
     categoryCounts.set(cat, (categoryCounts.get(cat) || 0) + 1);
     if (body.includes('<h3>MCPKit Pro</h3>')) {
-      assert.doesNotMatch(body, /buy\.polar\.sh/i, 'MCPKit Pro system card must not link to buy.polar.sh');
       assert.ok(body.includes('href="https://ngrey9.github.io/mcpkit-pro/"'), 'MCPKit Pro system card missing live portal CTA');
+      assert.ok(body.includes('href="#mcpkit-pro"'), 'MCPKit Pro system card missing #mcpkit-pro purchase link');
     }
   }
   for (const cat of expectedFilters.filter((f) => f !== 'all')) {
