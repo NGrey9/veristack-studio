@@ -233,7 +233,7 @@ test('Zero innerHTML, zero inline onclick/on* handlers, zero external CDNs, and 
   }
 });
 
-test('Zero placeholders, zero fabricated testimonials, and zero unpublished/disallowed URLs', () => {
+test('Zero placeholders, zero fabricated testimonials, and zero unverified private-only claims', () => {
   const forbiddenPlaceholders = [
     /\[INSERT/i,
     /\[YOUR_/i,
@@ -249,16 +249,6 @@ test('Zero placeholders, zero fabricated testimonials, and zero unpublished/disa
     /REPLACE_ME/i,
   ];
 
-  const forbiddenUnpublishedUrls = [
-    /ngrey9\.github\.io\/bugsnap-mcp/i,
-    /(github\.com\/NGrey9|ngrey9\.github\.io)\/tagpulse/i,
-    /(github\.com\/NGrey9|ngrey9\.github\.io)\/askbridge/i,
-    /(github\.com\/NGrey9|ngrey9\.github\.io)\/layoutmail/i,
-    /(github\.com\/NGrey9|ngrey9\.github\.io)\/euflow/i,
-    /(github\.com\/NGrey9|ngrey9\.github\.io)\/fairreturn/i,
-    /(github\.com\/NGrey9|ngrey9\.github\.io)\/worklog/i,
-  ];
-
   const filesToScan = [
     ...ALL_DOCS_FILES.map((f) => path.join('docs', f)),
     'README.md',
@@ -270,9 +260,6 @@ test('Zero placeholders, zero fabricated testimonials, and zero unpublished/disa
     for (const pattern of forbiddenPlaceholders) {
       assert.doesNotMatch(content, pattern, `${rel}: leftover placeholder matched ${pattern}`);
     }
-    for (const pattern of forbiddenUnpublishedUrls) {
-      assert.doesNotMatch(content, pattern, `${rel}: disallowed or unpublished URL matched ${pattern}`);
-    }
   }
 
   const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
@@ -283,31 +270,64 @@ test('Zero placeholders, zero fabricated testimonials, and zero unpublished/disa
     /as\s+seen\s+in\s+forbes/i,
     /5\.0\/5\s*from\s*\d+\s*reviews/i,
     /client\s+testimonials/i,
+    /remain\s+in\s+private\s+repositories/i,
   ]) {
-    assert.doesNotMatch(indexHtml, fakePattern, `docs/index.html: fabricated testimonial pattern ${fakePattern}`);
+    assert.doesNotMatch(indexHtml, fakePattern, `docs/index.html: fabricated or stale pattern ${fakePattern}`);
   }
 });
 
-test('Live HTTP 200 links, 7 Open-Source Proof rows, 12 Systems, 4 Enterprise Ladders, and Legal Center are present', () => {
+test('Live HTTP 200 links across all 15 Public Repos, 12 GitHub Pages, 14 Systems, 4 Enterprise Ladders, and Legal Center', () => {
   const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
   const privacyHtml = fs.readFileSync(path.join(DOCS_DIR, 'privacy.html'), 'utf8');
   const termsHtml = fs.readFileSync(path.join(DOCS_DIR, 'terms.html'), 'utf8');
   const refundHtml = fs.readFileSync(path.join(DOCS_DIR, 'refund.html'), 'utf8');
 
   const requiredLiveAnchors = [
+    // 1. ReqMCP Studio (Docs, Repo, Release v1.0.0, Polar.sh Indie Pro & Team CI)
     'https://ngrey9.github.io/reqmcp-studio/',
     'https://github.com/NGrey9/reqmcp-studio',
     'https://github.com/NGrey9/reqmcp-studio/releases/tag/v1.0.0',
     'https://buy.polar.sh/polar_cl_h5maDK7K2JyWm8ktN55I0OWttdWpZ0AmDSzwc0XtGQt',
     'https://buy.polar.sh/polar_cl_TtNUjskS84qjLJT0QkDkOc2zecuk8UCSAyBel0FlSPy',
+    // 2. CRAGuard
     'https://ngrey9.github.io/craguard/',
     'https://github.com/NGrey9/craguard',
+    // 3. RunnerFuse
     'https://ngrey9.github.io/runnerfuse/',
     'https://github.com/NGrey9/runnerfuse',
+    // 4. BugSnap MCP (Docs, Repo, Release v1.0.0)
+    'https://ngrey9.github.io/bugsnap-mcp/',
     'https://github.com/NGrey9/bugsnap-mcp',
-    'https://github.com/NGrey9/idemgate-knolo',
+    'https://github.com/NGrey9/bugsnap-mcp/releases/tag/v1.0.0',
+    // 5. EUFlow E-Invoice
+    'https://ngrey9.github.io/euflow-einvoice/',
+    'https://github.com/NGrey9/euflow-einvoice',
+    // 6. FairReturn
+    'https://ngrey9.github.io/fairreturn/',
+    'https://github.com/NGrey9/fairreturn',
+    // 7. TagPulse
+    'https://ngrey9.github.io/tagpulse/',
+    'https://github.com/NGrey9/tagpulse',
+    // 8. AskBridge
+    'https://ngrey9.github.io/askbridge/',
+    'https://github.com/NGrey9/askbridge',
+    // 9. LayoutMail
+    'https://ngrey9.github.io/layoutmail-figma/',
+    'https://github.com/NGrey9/layoutmail-figma',
+    // 10. Jira Worklog Pulse
+    'https://ngrey9.github.io/jira-worklog-pulse/',
+    'https://github.com/NGrey9/jira-worklog-pulse',
+    // 11. n8n Compliance Guard
+    'https://ngrey9.github.io/n8n-nodes-compliance-guard/',
+    'https://github.com/NGrey9/n8n-nodes-compliance-guard',
+    // 12. AnchorPulse
+    'https://ngrey9.github.io/anchorpulse/',
+    'https://github.com/NGrey9/anchorpulse',
+    // 13-15. Repo-only public OSS projects
     'https://github.com/NGrey9/skyline9-valorant',
     'https://github.com/NGrey9/carerelay-twilio',
+    'https://github.com/NGrey9/idemgate-knolo',
+    // Studio profiles
     'https://github.com/NGrey9',
     'https://www.upwork.com/freelancers/~01cf418859265ced48',
   ];
@@ -328,8 +348,10 @@ test('Live HTTP 200 links, 7 Open-Source Proof rows, 12 Systems, 4 Enterprise La
     '$29',
     '$49',
     'Open-Source Proof &amp; Live Repositories',
-    '344/344',
-    '196/196',
+    '15 Live Repos',
+    '12 Live Pages',
+    '396/396',
+    '361/361',
     '01/01/2027',
     '$2,000 – $3,000',
     '$6,000 – $18,000',
@@ -347,59 +369,122 @@ test('Live HTTP 200 links, 7 Open-Source Proof rows, 12 Systems, 4 Enterprise La
     assert.ok(indexHtml.includes(expected), `docs/index.html missing required real data: ${expected}`);
   }
 
-  // Verify 7 Open-Source Proof rows inside #open-source
+  // Verify all 15 Open-Source Proof rows inside #open-source (with every Repo, Docs & Release URL)
   const ossRows = [...indexHtml.matchAll(/<article class="oss-row[^"]*">([\s\S]*?)<\/article>/g)];
-  assert.equal(ossRows.length, 7, `Expected 7 public Open-Source Proof rows, found ${ossRows.length}`);
-  for (const [repoTitle, expectedHref] of [
-    ['ReqMCP Studio', 'https://github.com/NGrey9/reqmcp-studio/releases/tag/v1.0.0'],
-    ['CRAGuard', 'https://ngrey9.github.io/craguard/'],
-    ['RunnerFuse', 'https://ngrey9.github.io/runnerfuse/'],
-    ['BugSnap MCP', 'https://github.com/NGrey9/bugsnap-mcp'],
-    ['IdemGate', 'https://github.com/NGrey9/idemgate-knolo'],
-    ['Skyline9', 'https://github.com/NGrey9/skyline9-valorant'],
-    ['CareRelay', 'https://github.com/NGrey9/carerelay-twilio'],
-  ]) {
+  assert.equal(ossRows.length, 15, `Expected 15 public Open-Source Proof rows, found ${ossRows.length}`);
+  const expectedOssRows = [
+    [
+      'ReqMCP Studio',
+      [
+        'https://ngrey9.github.io/reqmcp-studio/',
+        'https://github.com/NGrey9/reqmcp-studio',
+        'https://github.com/NGrey9/reqmcp-studio/releases/tag/v1.0.0',
+      ],
+    ],
+    ['CRAGuard', ['https://ngrey9.github.io/craguard/', 'https://github.com/NGrey9/craguard']],
+    ['RunnerFuse', ['https://ngrey9.github.io/runnerfuse/', 'https://github.com/NGrey9/runnerfuse']],
+    [
+      'BugSnap MCP',
+      [
+        'https://ngrey9.github.io/bugsnap-mcp/',
+        'https://github.com/NGrey9/bugsnap-mcp',
+        'https://github.com/NGrey9/bugsnap-mcp/releases/tag/v1.0.0',
+      ],
+    ],
+    ['EUFlow E-Invoice', ['https://ngrey9.github.io/euflow-einvoice/', 'https://github.com/NGrey9/euflow-einvoice']],
+    ['FairReturn', ['https://ngrey9.github.io/fairreturn/', 'https://github.com/NGrey9/fairreturn']],
+    ['TagPulse', ['https://ngrey9.github.io/tagpulse/', 'https://github.com/NGrey9/tagpulse']],
+    ['AskBridge', ['https://ngrey9.github.io/askbridge/', 'https://github.com/NGrey9/askbridge']],
+    ['LayoutMail', ['https://ngrey9.github.io/layoutmail-figma/', 'https://github.com/NGrey9/layoutmail-figma']],
+    ['Jira Worklog Pulse', ['https://ngrey9.github.io/jira-worklog-pulse/', 'https://github.com/NGrey9/jira-worklog-pulse']],
+    [
+      'n8n Compliance Guard',
+      ['https://ngrey9.github.io/n8n-nodes-compliance-guard/', 'https://github.com/NGrey9/n8n-nodes-compliance-guard'],
+    ],
+    ['AnchorPulse', ['https://ngrey9.github.io/anchorpulse/', 'https://github.com/NGrey9/anchorpulse']],
+    ['Skyline9', ['https://github.com/NGrey9/skyline9-valorant']],
+    ['CareRelay', ['https://github.com/NGrey9/carerelay-twilio']],
+    ['IdemGate', ['https://github.com/NGrey9/idemgate-knolo']],
+  ];
+  for (const [repoTitle, expectedHrefs] of expectedOssRows) {
     const matchedRow = ossRows.find(([, body]) => body.includes(`<h3>${repoTitle}</h3>`));
     assert.ok(matchedRow, `docs/index.html #open-source missing row for ${repoTitle}`);
-    assert.ok(matchedRow[1].includes(`href="${expectedHref}"`), `#open-source row for ${repoTitle} missing ${expectedHref}`);
+    for (const expectedHref of expectedHrefs) {
+      assert.ok(
+        matchedRow[1].includes(`href="${expectedHref}"`),
+        `#open-source row for ${repoTitle} missing ${expectedHref}`
+      );
+    }
   }
 
   // Verify 4 Enterprise B2B 2-Stage Ladder cards inside #pricing
   const ladderCards = [...indexHtml.matchAll(/<article class="ladder-card[^"]*">([\s\S]*?)<\/article>/g)];
   assert.equal(ladderCards.length, 4, `Expected 4 Enterprise B2B 2-Stage Ladder cards, found ${ladderCards.length}`);
 
-  // Verify filter tabs and all 12 system cards stay strictly synchronized and paired with exact test counts
+  // Verify filter tabs and all 14 system cards stay strictly synchronized with exact test counts & live links
   const filterMatches = [...indexHtml.matchAll(/class="filter-btn[^"]*"[^>]*data-filter="([^"]+)"/g)].map((m) => m[1]);
   assert.ok(filterMatches.includes('all'), 'docs/index.html missing data-filter="all" button');
   const allowedCategories = new Set(filterMatches.filter((f) => f !== 'all'));
 
   const cardBlocks = [...indexHtml.matchAll(/<article class="system-card" data-category="([^"]+)">([\s\S]*?)<\/article>/g)];
-  assert.equal(cardBlocks.length, 12, `Expected 12 engineering system cards, found ${cardBlocks.length}`);
+  assert.equal(cardBlocks.length, 14, `Expected 14 engineering system cards, found ${cardBlocks.length}`);
   for (const [, cat] of cardBlocks) {
     assert.ok(allowedCategories.has(cat), `System card category "${cat}" has no matching filter button`);
   }
 
   const expectedSystems = [
-    ['EUFlow E-Invoice', '25/25 PASS'],
-    ['FairReturn', '24/24 PASS'],
-    ['CRAGuard Hub', '31/31 PASS'],
-    ['RunnerFuse', '41/41 PASS'],
-    ['BugSnap MCP', '25/25 PASS'],
-    ['IdemGate', '6/6 PASS'],
-    ['TagPulse', '34/34 PASS'],
-    ['Worklog &amp; SLA Pulse', '28/28 PASS'],
-    ['LayoutMail', '15/15 PASS'],
-    ['CareRelay', '22/22 PASS'],
-    ['Skyline9', '36/36 PASS'],
-    ['AskBridge', '22/22 PASS'],
+    [
+      'EUFlow E-Invoice',
+      '25/25 PASS',
+      ['https://ngrey9.github.io/euflow-einvoice/', 'https://github.com/NGrey9/euflow-einvoice'],
+    ],
+    ['FairReturn', '24/24 PASS', ['https://ngrey9.github.io/fairreturn/', 'https://github.com/NGrey9/fairreturn']],
+    ['CRAGuard Hub', '31/31 PASS', ['https://ngrey9.github.io/craguard/', 'https://github.com/NGrey9/craguard']],
+    [
+      'n8n Compliance Guard',
+      '23/23 PASS',
+      ['https://ngrey9.github.io/n8n-nodes-compliance-guard/', 'https://github.com/NGrey9/n8n-nodes-compliance-guard'],
+    ],
+    ['RunnerFuse', '41/41 PASS', ['https://ngrey9.github.io/runnerfuse/', 'https://github.com/NGrey9/runnerfuse']],
+    [
+      'BugSnap MCP',
+      '25/25 PASS',
+      [
+        'https://ngrey9.github.io/bugsnap-mcp/',
+        'https://github.com/NGrey9/bugsnap-mcp',
+        'https://github.com/NGrey9/bugsnap-mcp/releases/tag/v1.0.0',
+      ],
+    ],
+    ['AnchorPulse', '29/29 PASS', ['https://ngrey9.github.io/anchorpulse/', 'https://github.com/NGrey9/anchorpulse']],
+    ['IdemGate', '6/6 PASS', ['https://github.com/NGrey9/idemgate-knolo']],
+    ['TagPulse', '34/34 PASS', ['https://ngrey9.github.io/tagpulse/', 'https://github.com/NGrey9/tagpulse']],
+    [
+      'Jira Worklog Pulse',
+      '28/28 PASS',
+      ['https://ngrey9.github.io/jira-worklog-pulse/', 'https://github.com/NGrey9/jira-worklog-pulse'],
+    ],
+    [
+      'LayoutMail',
+      '15/15 PASS',
+      ['https://ngrey9.github.io/layoutmail-figma/', 'https://github.com/NGrey9/layoutmail-figma'],
+    ],
+    ['CareRelay', '22/22 PASS', ['https://github.com/NGrey9/carerelay-twilio']],
+    ['Skyline9', '36/36 PASS', ['https://github.com/NGrey9/skyline9-valorant']],
+    ['AskBridge', '22/22 PASS', ['https://ngrey9.github.io/askbridge/', 'https://github.com/NGrey9/askbridge']],
   ];
-  for (const [systemName, passCount] of expectedSystems) {
+  for (const [systemName, passCount, expectedHrefs] of expectedSystems) {
     const matchedCard = cardBlocks.find(([, , body]) => body.includes(`<h3>${systemName}</h3>`));
     assert.ok(matchedCard, `docs/index.html missing system card for ${systemName}`);
     assert.ok(
       matchedCard[2].includes(passCount),
       `docs/index.html card for ${systemName} missing exact test badge ${passCount}`
     );
+    for (const expectedHref of expectedHrefs) {
+      assert.ok(
+        matchedCard[2].includes(`href="${expectedHref}"`),
+        `docs/index.html card for ${systemName} missing live link ${expectedHref}`
+      );
+    }
   }
 
   // Verify all 3 legal pages carry real studio branding, email, and Polar.sh references
