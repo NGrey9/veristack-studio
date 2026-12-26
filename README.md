@@ -1,76 +1,99 @@
-# VeriStack Studio (`ngrey9-studio`) — Official Commercial Website
+# VeriStack Studio (`ngrey9-studio`) — Official Commercial Portal (`v1.4.0` / Studio Catalog v4)
 
-Official static commercial homepage, live Polar.sh product storefront, open-source proof ledger (**15 live public repositories & 12 live GitHub Pages product sites · `396/396 PASS`**), 4 Enterprise B2B 2-Stage Ladders (`$950–$3,000` Blueprint → `$4,500–$18,000` Rollout), interactive B2B scope estimator, and compliance legal center for **VeriStack Studio (`ngrey9-studio`)** — an independent technical studio based in Vietnam (UTC+07:00).
+Official static commercial portal, live Polar.sh storefront (**ReqMCP Studio**), commercial starter-kit showcase (**MCPKit Pro `v1.1.0`**), Obsidian security plugin (**VaultShield `1.0.0`**), complete **18 live public repositories & 15 live GitHub Pages interactive sites** proof ledger, 4 Enterprise B2B 2-Stage Consulting Ladders (`$950–$3,000` Blueprint → `$4,500–$18,000` Rollout) with 60-second quantitative browser diagnostics, interactive scope estimator, and compliance legal center for **VeriStack Studio (`ngrey9-studio`)** — an independent technical studio based in Vietnam (UTC+07:00).
 
-- **GitHub Pages Target URL:** `https://ngrey9.github.io/veristack-studio/`
+- **GitHub Pages Live URL:** `https://ngrey9.github.io/veristack-studio/`
 - **Repository:** `https://github.com/NGrey9/veristack-studio`
+- **Release Version:** `v1.4.0` (Studio Catalog v4)
 - **Publisher / Studio ID:** `VeriStack Studio (ngrey9-studio)`
 - **Direct Contact:** `nguyennhanqng123@gmail.com`
 - **GitHub Profile:** `https://github.com/NGrey9`
 - **Upwork Profile:** `https://www.upwork.com/freelancers/~01cf418859265ced48`
 
-Designed as the official verified commercial domain for **Polar.sh**, **Enterprise B2B technical due diligence**, **OpenSSF Alpha-Omega review**, **Upwork**, **Contra**, **VS Code Marketplace**, **Open VSX**, **Chrome Web Store**, **Figma Community**, **Shopify Partners**, **Atlassian Marketplace**, **n8n Verified Community Nodes**, and **Solana public-goods reviewers**.
+Designed as the official verified commercial domain for **Polar.sh**, **Enterprise B2B technical due diligence**, **OpenSSF review**, **Upwork**, **Contra**, **VS Code Marketplace**, **Open VSX**, **Obsidian Community Plugins**, **Chrome Web Store**, **Figma Community**, **Shopify Partners**, **Atlassian Marketplace**, **n8n Verified Community Nodes**, and **Solana public-goods reviewers**.
 
 ---
 
-## Live Commercial Product (Polar.sh Merchant of Record)
+## Flagship Commercial Products
 
-### ReqMCP Studio `v1.0.0` — Git-Native API, OpenAPI & Native MCP Inspector
-- **Product Docs:** `https://ngrey9.github.io/reqmcp-studio/`
-- **GitHub Repository:** `https://github.com/NGrey9/reqmcp-studio`
-- **GitHub Release (`v1.0.0`):** `https://github.com/NGrey9/reqmcp-studio/releases/tag/v1.0.0`
+### 1. ReqMCP Studio — Git-Native API, OpenAPI & Native MCP Inspector (Live Polar.sh)
+- **Live 3-Tab Playground & Docs:** `https://ngrey9.github.io/reqmcp-studio/` (Postman/Thunder Converter + Secret Leak Guard, MCP/OpenAPI 3.x Diff + SARIF 2.1.0, BigInt Team ROI Calculator)
+- **GitHub Repository:** `https://github.com/NGrey9/reqmcp-studio` · Release `v1.0.0` (`https://github.com/NGrey9/reqmcp-studio/releases/tag/v1.0.0`)
 - **Automated Verification:** `35/35 PASS`
-- **Pricing & Live Checkout Links:**
+- **Pricing & Live Polar.sh Checkout Links:**
   - **Free Core — `$0` Forever** (MIT Core · VS Code, Cursor, VSCodium, Windsurf, WSL & CLI)
   - **Indie Pro — `$29` One-Time** (`https://buy.polar.sh/polar_cl_h5maDK7K2JyWm8ktN55I0OWttdWpZ0AmDSzwc0XtGQt`)
   - **Team CI Pack — `$49/yr`** (`https://buy.polar.sh/polar_cl_TtNUjskS84qjLJT0QkDkOc2zecuk8UCSAyBel0FlSPy`)
 - **Merchant of Record & Guarantee:** Checkout, VAT/GST/Sales Tax compliance, and receipts are powered by **Polar.sh** with a **14-day money-back refund policy** (`docs/refund.html`).
 
+### 2. MCPKit Pro `v1.1.0` — Production OAuth 2.1 + Dual-Server MCP Starter Kit
+- **Commercial Portal & Benchmarks:** `https://ngrey9.github.io/mcpkit-pro/`
+- **Public Docs & SHA-256 Repo:** `https://github.com/NGrey9/mcpkit-pro`
+- **Automated Verification:** `19/19 PASS` · `0` runtime dependencies · `15/15` SSRF blocked · `10/10` SQL read-only attacks blocked · `p50 0.79 ms` / `1,167.7 req/s`
+- **Licensing:** Solo `$79` one-time · Agency Unlimited `$199` one-time (fulfilled via `https://ngrey9.github.io/mcpkit-pro/` and direct studio contact — zero unattached checkout links).
+
+### 3. VaultShield `1.0.0` — Local-First Obsidian API Key & PII Redactor
+- **Interactive Browser Redactor & Docs:** `https://ngrey9.github.io/obsidian-vaultshield/`
+- **GitHub Repository:** `https://github.com/NGrey9/obsidian-vaultshield` · Release `1.0.0` (`https://github.com/NGrey9/obsidian-vaultshield/releases/tag/1.0.0`)
+- **Capabilities:** Desktop + Mobile (`isDesktopOnly: false`), `0` telemetry, `0` runtime deps, algorithmic Luhn card / MOD-97 IBAN / JWT / PEM / DB URI detection, and companion `obsidian-git` pre-commit CLI (`SARIF 2.1.0`).
+
 ---
 
-## All 15 Live Public Repositories & 12 GitHub Pages Product Sites (`396/396 PASS`)
+## All 18 Public GitHub Repositories & 15 Live GitHub Pages Sites (`HTTP 200`)
 
-| # | Product / Repository | License | Live GitHub Pages / Interactive Demo (`HTTP 200`) | Public GitHub Repository (`HTTP 200`) | Automated Verification |
+### Flagship Portal & 14 Interactive Product Sites (15 Live Pages)
+
+| # | Product / Repository | Version / License | Live GitHub Pages (`HTTP 200`) | Public GitHub Repository (`HTTP 200`) | Key Live Capability |
 |---|---|---|---|---|---|
-| 1 | **ReqMCP Studio** | MIT Core + Polar.sh | `https://ngrey9.github.io/reqmcp-studio/` | `https://github.com/NGrey9/reqmcp-studio` · Release `v1.0.0` | `35/35 PASS` |
-| 2 | **CRAGuard** | MIT | `https://ngrey9.github.io/craguard/` | `https://github.com/NGrey9/craguard` | `31/31 PASS` (0 external Rust crates) |
-| 3 | **RunnerFuse** | MIT | `https://ngrey9.github.io/runnerfuse/` | `https://github.com/NGrey9/runnerfuse` | `41/41 PASS` |
-| 4 | **BugSnap MCP** | MIT | `https://ngrey9.github.io/bugsnap-mcp/` | `https://github.com/NGrey9/bugsnap-mcp` · Release `v1.0.0` | `25/25 PASS` + MV3 E2E |
-| 5 | **EUFlow E-Invoice** | MIT | `https://ngrey9.github.io/euflow-einvoice/` *(Interactive XRechnung Validator)* | `https://github.com/NGrey9/euflow-einvoice` | `25/25 PASS` |
-| 6 | **FairReturn** | MIT | `https://ngrey9.github.io/fairreturn/` *(Interactive BigInt Margin Calculator)* | `https://github.com/NGrey9/fairreturn` | `24/24 PASS` |
-| 7 | **TagPulse** | MIT | `https://ngrey9.github.io/tagpulse/` *(Interactive GA4 Consent v2 Decoder)* | `https://github.com/NGrey9/tagpulse` | `34/34 PASS` |
-| 8 | **AskBridge** | MIT | `https://ngrey9.github.io/askbridge/` | `https://github.com/NGrey9/askbridge` | `22/22 PASS` |
-| 9 | **LayoutMail** | MIT | `https://ngrey9.github.io/layoutmail-figma/` | `https://github.com/NGrey9/layoutmail-figma` | `15/15 PASS` |
-| 10 | **Jira Worklog Pulse** | MIT | `https://ngrey9.github.io/jira-worklog-pulse/` *(Runs on Atlassian Forge)* | `https://github.com/NGrey9/jira-worklog-pulse` | `28/28 PASS` |
-| 11 | **n8n Compliance Guard** | MIT | `https://ngrey9.github.io/n8n-nodes-compliance-guard/` *(3 n8n Nodes + Workflows)* | `https://github.com/NGrey9/n8n-nodes-compliance-guard` | `23/23 PASS` (0 runtime deps) |
-| 12 | **AnchorPulse** | MIT | `https://ngrey9.github.io/anchorpulse/` *(Interactive Solana IDL & Security Explorer)* | `https://github.com/NGrey9/anchorpulse` | `29/29 PASS` (0 runtime deps) |
-| 13 | **Skyline9** | MIT | — | `https://github.com/NGrey9/skyline9-valorant` | `36/36 PASS` + Playwright |
-| 14 | **CareRelay** | MIT | — | `https://github.com/NGrey9/carerelay-twilio` | `22/22 PASS` |
-| 15 | **IdemGate** | Apache-2.0 | — | `https://github.com/NGrey9/idemgate-knolo` | `6/6 PASS` |
+| 1 | **VeriStack Studio** | `v1.4.0` · MIT | `https://ngrey9.github.io/veristack-studio/` | `https://github.com/NGrey9/veristack-studio` | Flagship Studio Portal, 6-Tab Catalog, Estimator & Legal Center |
+| 2 | **ReqMCP Studio** | `v1.0.0` · MIT + Polar.sh | `https://ngrey9.github.io/reqmcp-studio/` | `https://github.com/NGrey9/reqmcp-studio` | 3-Tab Live MCP Playground + BigInt ROI + Polar.sh `$29`/`$49/yr` (`35/35`) |
+| 3 | **MCPKit Pro** | `v1.1.0` · Commercial Kit | `https://ngrey9.github.io/mcpkit-pro/` | `https://github.com/NGrey9/mcpkit-pro` | OAuth 2.1 RFC 9728 + Dual-Server MCP Starter Kit (`19/19`, `0` deps) |
+| 4 | **VaultShield** | `1.0.0` · MIT Core | `https://ngrey9.github.io/obsidian-vaultshield/` | `https://github.com/NGrey9/obsidian-vaultshield` | Local-First Obsidian Secret & PII Redactor (Desktop + Mobile, `0` telemetry) |
+| 5 | **EUFlow E-Invoice** | `v1.1.0` · MIT | `https://ngrey9.github.io/euflow-einvoice/` | `https://github.com/NGrey9/euflow-einvoice` | XRechnung 3.0.2 & UBL 2.1 Live Workbench + Auto-Fix Diff + Audit Export (`25/25`) |
+| 6 | **CRAGuard** | `v1.1.0` · MIT | `https://ngrey9.github.io/craguard/` | `https://github.com/NGrey9/craguard` | EU CRA Art. 14 SBOM Readiness & ENISA 24h Live Studio + 0-Crate Rust CLI (`31/31`) |
+| 7 | **RunnerFuse** | `v1.1.0` · MIT | `https://ngrey9.github.io/runnerfuse/` | `https://github.com/NGrey9/runnerfuse` | GitHub Actions Cost & Circuit-Breaker Analyzer + Auto-Hardening YAML Diff (`41/41`) |
+| 8 | **BugSnap MCP** | `v1.1.0` / Rel `v1.0.0` · MIT | `https://ngrey9.github.io/bugsnap-mcp/` | `https://github.com/NGrey9/bugsnap-mcp` | PII-Redacted Bug Bundle & MCP JSON-RPC Inspector + Chrome MV3 (`25/25` + E2E) |
+| 9 | **TagPulse** | `v1.1.0` · MIT | `https://ngrey9.github.io/tagpulse/` | `https://github.com/NGrey9/tagpulse` | GA4 Consent Mode v2 & Ecommerce Audit Workbench + CWS Privacy Policy (`34/34`) |
+| 10 | **FairReturn** | `v1.1.0` · MIT | `https://ngrey9.github.io/fairreturn/` | `https://github.com/NGrey9/fairreturn` | BigInt Shopify Return Abuse & Margin Recovery Simulator (`24/24`) |
+| 11 | **Jira Worklog Pulse** | `v1.1.0` · MIT | `https://ngrey9.github.io/jira-worklog-pulse/` | `https://github.com/NGrey9/jira-worklog-pulse` | Agency Billable Leakage & Retainer Burn Workbench + Forge Trust Docs (`28/28`) |
+| 12 | **AnchorPulse** | `v1.1.0` · MIT | `https://ngrey9.github.io/anchorpulse/` | `https://github.com/NGrey9/anchorpulse` | Solana Anchor IDL, 8/8 CWE Rust Patch Diff & Rent-Exempt Inspector (`29/29`) |
+| 13 | **n8n Compliance Guard** | `v1.0.0` · MIT | `https://ngrey9.github.io/n8n-nodes-compliance-guard/` | `https://github.com/NGrey9/n8n-nodes-compliance-guard` | Zero-Dep n8n CRA / PII / EN 16931 Community Nodes (`23/23`) |
+| 14 | **AskBridge** | `v1.0.0` · MIT | `https://ngrey9.github.io/askbridge/` | `https://github.com/NGrey9/askbridge` | Enterprise Helpdesk 2-Way Slack + Web Form → Linear Triage Bridge (`22/22`) |
+| 15 | **LayoutMail Figma** | `v1.0.0` · MIT | `https://ngrey9.github.io/layoutmail-figma/` | `https://github.com/NGrey9/layoutmail-figma` | Offline Responsive Email Compiler for Figma — HTML/MJML/TSX (`15/15`) |
+
+### Competition & Open-Source Engineering Showcases (3 Repositories)
+
+| # | Repository | Version / License | Public GitHub Repository (`HTTP 200`) | Automated Verification |
+|---|---|---|---|---|
+| 16 | **Skyline9** | `v1.1.0` · MIT | `https://github.com/NGrey9/skyline9-valorant` | `51/51 PASS` + Playwright UI Audit |
+| 17 | **CareRelay** | `v1.1.0` · MIT | `https://github.com/NGrey9/carerelay-twilio` | `39/39 PASS` (Twilio ConversationRelay + Luhn PCI/PHI) |
+| 18 | **IdemGate** | `v1.0.0` · Apache-2.0 | `https://github.com/NGrey9/idemgate-knolo` | `6/6 PASS` (Knolo V5 `@knolo/mcp` Receipts) |
 
 ---
 
-## 4 Enterprise B2B 2-Stage Fixed-Price Ladders
+## 4 Enterprise B2B 2-Stage Consulting Ladders (`#services`)
 
-1. **EU CRA Article 14 SBOM / OpenVEX Pipeline (`CRAGuard` + `n8n Compliance Guard`):** Stage 1 Blueprint `$2,000–$3,000` (5 days) → Stage 2 Rollout `$6,000–$18,000` (3–5 weeks) + optional `$750–$1,500/mo` SLA.
-2. **Germany EN 16931 / Shopify & ERP E-Rechnung (`01/01/2027` Mandate · `EUFlow` + `IdemGate`):** Stage 1 Blueprint `$950–$1,500` (5 days) → Stage 2 Rollout `$4,500–$12,000` (2–4 weeks) + optional `$500–$900/mo` SLA.
-3. **Enterprise Custom MCP Server + GitHub Actions CI FinOps (`ReqMCP` + `RunnerFuse` + `BugSnap MCP` + `AnchorPulse`):** Stage 1 Blueprint `$1,500–$2,500` (5 days) → Stage 2 Rollout `$5,500–$15,000` (2–4 weeks) + optional `$600–$1,200/mo` SLA.
-4. **Multilingual Twilio ConversationRelay Voice AI + Playwright E2E / Consent v2 QA (`CareRelay` + `TagPulse`):** Stage 1 Prototype `$950–$1,500` (standalone Playwright QA entry from `$600`) → Stage 2 Rollout `$4,500–$10,000` (2–4 weeks) + optional `$450–$900/mo` SLA.
+Backed by 60-second client-side quantitative diagnostics (**EN 16931**, **EU CRA Art. 14**, **MCP Security & FinOps**):
+
+1. **EU CRA Article 14 SBOM / OpenVEX Pipeline (`CRAGuard v1.1.0` + `n8n Compliance Guard`):** Stage 1 Blueprint `$2,000–$3,000` (5 days) → Stage 2 Rollout `$6,000–$18,000` (3–5 weeks) + optional `$750–$1,500/mo` SLA.
+2. **Germany EN 16931 / Shopify & ERP E-Rechnung (`01/01/2027` Mandate · `EUFlow v1.1.0` + `IdemGate`):** Stage 1 Blueprint `$950–$1,500` (5 days) → Stage 2 Rollout `$4,500–$12,000` (2–4 weeks) + optional `$500–$900/mo` SLA.
+3. **Enterprise Custom MCP Server + GitHub Actions CI FinOps (`MCPKit Pro v1.1.0` + `ReqMCP` + `RunnerFuse v1.1.0` + `BugSnap MCP`):** Stage 1 Blueprint `$1,500–$2,500` (5 days) → Stage 2 Rollout `$5,500–$15,000` (2–4 weeks) + optional `$600–$1,200/mo` SLA.
+4. **Multilingual Twilio ConversationRelay Voice AI + Playwright E2E / Consent v2 QA (`CareRelay v1.1.0` + `TagPulse v1.1.0`):** Stage 1 Prototype `$950–$1,500` (standalone Playwright QA entry from `$600`) → Stage 2 Rollout `$4,500–$10,000` (2–4 weeks) + optional `$450–$900/mo` SLA.
 
 ---
 
 ## Security & Static Architecture Guarantees
 
+- **Strict CSP on Every HTML Page:** `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none';`
 - **Zero External CDNs / Zero Trackers:** 100% self-contained static HTML, CSS, and vanilla JavaScript — zero third-party fonts, zero cookies, zero analytics pixels.
-- **Zero XSS Sinks:** Strictly `0 innerHTML`, `0 outerHTML`, `0 insertAdjacentHTML`, `0 eval`, and `0 inline onclick` / `on*` handlers across the entire site.
-- **Subpath-Safe Relative Paths:** All internal asset and page links use `./` relative references (`./styles.css`, `./app.js`, `./privacy.html`, `./terms.html`, `./refund.html`) so the site deploys cleanly under `https://ngrey9.github.io/veristack-studio/` and opens cleanly offline.
-- **Complete Legal Center:** Includes `docs/privacy.html`, `docs/terms.html`, and `docs/refund.html` (14-day Polar.sh refund guarantee).
+- **Zero XSS Sinks:** Strictly `0` raw HTML DOM-injection sinks, `0` dynamic code evaluation, `0` inline `on*` handlers, and `0` inline `style=` attributes across all pages.
+- **Subpath-Safe Relative Paths:** All internal asset and page links use `./` relative references (`./styles.css`, `./app.js`, `./privacy.html`, `./terms.html`, `./refund.html`) for clean GitHub Pages subpath deployment (`/veristack-studio/`).
 
 ---
 
 ## Local Verification
 
-Requires Node.js `>= 20` (tested on Node.js `v24.11.1`, zero `npm install` dependencies required):
+Requires Node.js `>= 20` (zero `npm install` dependencies required):
 
 ```bash
 node --test tests/verify-site.test.mjs

@@ -521,24 +521,71 @@
       });
     }
 
-    // Engineering systems catalog filtering
+    // Engineering systems catalog filtering (100% safe DOM classList + textContent)
     const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
     const systemCards = Array.from(document.querySelectorAll('#systems-grid .system-card'));
-    filterButtons.forEach(function (btn) {
+    const catalogStatus = document.getElementById('catalog-filter-status');
+
+    function applyCategoryFilter(btn) {
+      const filter = btn.getAttribute('data-filter') || 'all';
+      const labelText = (btn.getAttribute('data-filter-label') || btn.textContent || 'All').trim();
+      filterButtons.forEach(function (b) {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+        b.setAttribute('tabindex', active ? '0' : '-1');
+      });
+      let visibleCount = 0;
+      systemCards.forEach(function (card) {
+        const cat = card.getAttribute('data-category');
+        const visible = filter === 'all' || cat === filter;
+        card.classList.toggle('is-hidden', !visible);
+        card.hidden = !visible;
+        if (visible) {
+          visibleCount += 1;
+        }
+      });
+      if (catalogStatus) {
+        catalogStatus.textContent =
+          filter === 'all'
+            ? 'Showing all ' + visibleCount + ' live products, workbenches & showcases'
+            : 'Showing ' + visibleCount + ' of ' + systemCards.length + ' in ' + labelText;
+      }
+    }
+
+    filterButtons.forEach(function (btn, index) {
       btn.addEventListener('click', function () {
-        const filter = btn.getAttribute('data-filter') || 'all';
-        filterButtons.forEach(function (b) {
-          const active = b === btn;
-          b.classList.toggle('is-active', active);
-          b.setAttribute('aria-selected', String(active));
-        });
-        systemCards.forEach(function (card) {
-          const cat = card.getAttribute('data-category');
-          const visible = filter === 'all' || cat === filter;
-          card.classList.toggle('is-hidden', !visible);
-        });
+        applyCategoryFilter(btn);
+      });
+      btn.addEventListener('keydown', function (evt) {
+        if (!filterButtons.length) {
+          return;
+        }
+        let nextIndex = -1;
+        if (evt.key === 'ArrowRight') {
+          nextIndex = (index + 1) % filterButtons.length;
+        } else if (evt.key === 'ArrowLeft') {
+          nextIndex = (index - 1 + filterButtons.length) % filterButtons.length;
+        } else if (evt.key === 'Home') {
+          nextIndex = 0;
+        } else if (evt.key === 'End') {
+          nextIndex = filterButtons.length - 1;
+        }
+        if (nextIndex >= 0) {
+          evt.preventDefault();
+          const targetBtn = filterButtons[nextIndex];
+          applyCategoryFilter(targetBtn);
+          targetBtn.focus();
+        }
       });
     });
+
+    const initialActiveFilter = filterButtons.find(function (b) {
+      return b.classList.contains('is-active');
+    });
+    if (initialActiveFilter) {
+      applyCategoryFilter(initialActiveFilter);
+    }
 
     // Estimator DOM bindings
     const form = document.getElementById('estimator-form');

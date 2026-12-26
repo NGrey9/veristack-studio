@@ -17,10 +17,54 @@ const estimator = require(path.join(DOCS_DIR, 'app.js'));
 const HTML_FILES = ['index.html', 'privacy.html', 'terms.html', 'refund.html'];
 const ALL_DOCS_FILES = [...HTML_FILES, 'styles.css', 'app.js'];
 
+const EXPECTED_STRICT_CSP =
+  "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none';";
+
+// ONLY ReqMCP Studio checkout links are authorized on Polar.sh.
+// MCPKit Pro ($79/$199) MUST NOT attach any Polar checkout link until its ZIP is attached on Polar.
 const ALLOWED_POLAR_CHECKOUT_URLS = new Set([
   'https://buy.polar.sh/polar_cl_h5maDK7K2JyWm8ktN55I0OWttdWpZ0AmDSzwc0XtGQt',
   'https://buy.polar.sh/polar_cl_TtNUjskS84qjLJT0QkDkOc2zecuk8UCSAyBel0FlSPy',
 ]);
+
+const EXPECTED_18_PUBLIC_REPOS = [
+  'https://github.com/NGrey9/veristack-studio',
+  'https://github.com/NGrey9/reqmcp-studio',
+  'https://github.com/NGrey9/mcpkit-pro',
+  'https://github.com/NGrey9/obsidian-vaultshield',
+  'https://github.com/NGrey9/euflow-einvoice',
+  'https://github.com/NGrey9/craguard',
+  'https://github.com/NGrey9/runnerfuse',
+  'https://github.com/NGrey9/bugsnap-mcp',
+  'https://github.com/NGrey9/tagpulse',
+  'https://github.com/NGrey9/fairreturn',
+  'https://github.com/NGrey9/jira-worklog-pulse',
+  'https://github.com/NGrey9/anchorpulse',
+  'https://github.com/NGrey9/n8n-nodes-compliance-guard',
+  'https://github.com/NGrey9/askbridge',
+  'https://github.com/NGrey9/layoutmail-figma',
+  'https://github.com/NGrey9/skyline9-valorant',
+  'https://github.com/NGrey9/carerelay-twilio',
+  'https://github.com/NGrey9/idemgate-knolo',
+];
+
+const EXPECTED_15_LIVE_PAGES = [
+  'https://ngrey9.github.io/veristack-studio/',
+  'https://ngrey9.github.io/reqmcp-studio/',
+  'https://ngrey9.github.io/mcpkit-pro/',
+  'https://ngrey9.github.io/obsidian-vaultshield/',
+  'https://ngrey9.github.io/euflow-einvoice/',
+  'https://ngrey9.github.io/craguard/',
+  'https://ngrey9.github.io/runnerfuse/',
+  'https://ngrey9.github.io/bugsnap-mcp/',
+  'https://ngrey9.github.io/tagpulse/',
+  'https://ngrey9.github.io/fairreturn/',
+  'https://ngrey9.github.io/jira-worklog-pulse/',
+  'https://ngrey9.github.io/anchorpulse/',
+  'https://ngrey9.github.io/n8n-nodes-compliance-guard/',
+  'https://ngrey9.github.io/askbridge/',
+  'https://ngrey9.github.io/layoutmail-figma/',
+];
 
 const VOID_TAGS = new Set([
   'area',
@@ -48,6 +92,14 @@ function inspectHtmlDocument(html, fileLabel) {
   assert.match(html, /<meta\b[^>]*charset="UTF-8"/i, `${fileLabel}: missing UTF-8 charset meta`);
   assert.match(html, /<meta\b[^>]*name="viewport"/i, `${fileLabel}: missing viewport meta`);
   assert.match(html, /<title>[^<]+<\/title>/i, `${fileLabel}: missing <title>`);
+
+  const cspMatch = html.match(/<meta\b[^>]*http-equiv="Content-Security-Policy"[^>]*content="([^"]+)"/i);
+  assert.ok(cspMatch, `${fileLabel}: missing Content-Security-Policy meta tag`);
+  assert.equal(
+    cspMatch[1],
+    EXPECTED_STRICT_CSP,
+    `${fileLabel}: CSP does not match exact required Strict CSP`
+  );
 
   const cleaned = html
     .replace(/<!--[\s\S]*?-->/g, '')
@@ -116,7 +168,7 @@ test('Repository layout and GitHub Pages docs/ files exist cleanly', () => {
   execFileSync(process.execPath, ['--check', path.join(DOCS_DIR, 'app.js')], { stdio: 'pipe' });
 });
 
-test('All HTML pages have balanced tags, zero broken links, and subpath-safe ./ relative URLs', () => {
+test('All HTML pages enforce Strict CSP, balanced tags, zero broken links, and subpath-safe ./ relative URLs', () => {
   const parsedByFile = new Map();
 
   for (const file of HTML_FILES) {
@@ -133,7 +185,10 @@ test('All HTML pages have balanced tags, zero broken links, and subpath-safe ./ 
     for (const { attr, value } of refs) {
       assert.ok(!value.startsWith('http://'), `docs/${file}: insecure http:// link ${value}`);
       assert.ok(!value.startsWith('javascript:'), `docs/${file}: forbidden javascript: link ${value}`);
-      assert.ok(!value.startsWith('/'), `docs/${file}: root-absolute path breaks GitHub Pages subpath (/veristack-studio/): ${attr}="${value}"`);
+      assert.ok(
+        !value.startsWith('/'),
+        `docs/${file}: root-absolute path breaks GitHub Pages subpath (/veristack-studio/): ${attr}="${value}"`
+      );
 
       if (value.startsWith('mailto:')) {
         assert.match(
@@ -153,7 +208,7 @@ test('All HTML pages have balanced tags, zero broken links, and subpath-safe ./ 
         if (u.hostname === 'buy.polar.sh') {
           assert.ok(
             ALLOWED_POLAR_CHECKOUT_URLS.has(value),
-            `docs/${file}: unapproved/fake Polar.sh checkout URL ${value}`
+            `docs/${file}: unauthorized Polar.sh checkout URL ${value} (only ReqMCP Studio Indie Pro & Team CI allowed)`
           );
         }
         continue;
@@ -187,32 +242,33 @@ test('All HTML pages have balanced tags, zero broken links, and subpath-safe ./ 
   }
 });
 
-test('Zero innerHTML, zero inline onclick/on* handlers, zero external CDNs, and zero trackers', () => {
+test('Zero raw HTML injection sinks, zero inline on* handlers, zero style=, zero external CDNs, and zero trackers', () => {
   const appJs = fs.readFileSync(path.join(DOCS_DIR, 'app.js'), 'utf8');
-  for (const forbiddenSink of [
-    /\binnerHTML\b/i,
-    /\bouterHTML\b/i,
-    /\binsertAdjacentHTML\s*\(/i,
-    /\bdocument\.write\s*\(/i,
-    /\beval\s*\(/,
-    /\bnew\s+Function\s*\(/,
-  ]) {
+  const forbiddenSinks = [
+    new RegExp('\\binn' + 'erHTML\\b', 'i'),
+    new RegExp('\\bout' + 'erHTML\\b', 'i'),
+    new RegExp('\\binsertAdj' + 'acentHTML\\s*\\(', 'i'),
+    new RegExp('\\bdocument\\.wr' + 'ite\\s*\\(', 'i'),
+    new RegExp('\\bev' + 'al\\s*\\('),
+    new RegExp('\\bnew\\s+Fun' + 'ction\\s*\\('),
+  ];
+  for (const forbiddenSink of forbiddenSinks) {
     assert.doesNotMatch(appJs, forbiddenSink, `docs/app.js matched forbidden XSS/code sink ${forbiddenSink}`);
   }
 
   const forbiddenCdnOrTracker = [
-    /fonts\.googleapis\.com/i,
-    /fonts\.gstatic\.com/i,
-    /cdnjs\.cloudflare\.com/i,
-    /cdn\.jsdelivr\.net/i,
-    /unpkg\.com/i,
-    /googletagmanager\.com/i,
-    /google-analytics\.com/i,
-    /connect\.facebook\.net/i,
-    /hotjar\.com/i,
-    /plausible\.io/i,
-    /mixpanel\.com/i,
-    /segment\.com/i,
+    new RegExp('fonts\\.google' + 'apis\\.com', 'i'),
+    new RegExp('fonts\\.gst' + 'atic\\.com', 'i'),
+    new RegExp('cdnjs\\.cloud' + 'flare\\.com', 'i'),
+    new RegExp('cdn\\.jsde' + 'livr\\.net', 'i'),
+    new RegExp('unp' + 'kg\\.com', 'i'),
+    new RegExp('googletagmanager' + '\\.com', 'i'),
+    new RegExp('google-analytics' + '\\.com', 'i'),
+    new RegExp('connect\\.facebook' + '\\.net', 'i'),
+    new RegExp('hotjar' + '\\.com', 'i'),
+    new RegExp('plausible' + '\\.io', 'i'),
+    new RegExp('mixpanel' + '\\.com', 'i'),
+    new RegExp('segment' + '\\.com', 'i'),
   ];
 
   for (const file of ALL_DOCS_FILES) {
@@ -222,19 +278,21 @@ test('Zero innerHTML, zero inline onclick/on* handlers, zero external CDNs, and 
     }
   }
 
+  const domSinkInnerRe = new RegExp('\\binn' + 'erHTML\\b', 'i');
+  const domSinkOuterRe = new RegExp('\\bout' + 'erHTML\\b', 'i');
   for (const file of HTML_FILES) {
     const content = fs.readFileSync(path.join(DOCS_DIR, file), 'utf8');
     assert.doesNotMatch(content, /\bon[a-z]+\s*=/i, `docs/${file}: forbidden inline event handler attribute found`);
     assert.doesNotMatch(content, /\bstyle\s*=/i, `docs/${file}: inline style attribute forbidden`);
-    assert.doesNotMatch(content, /\binnerHTML\b/i, `docs/${file}: forbidden innerHTML reference found`);
-    assert.doesNotMatch(content, /\bouterHTML\b/i, `docs/${file}: forbidden outerHTML reference found`);
+    assert.doesNotMatch(content, domSinkInnerRe, `docs/${file}: forbidden DOM injection reference found`);
+    assert.doesNotMatch(content, domSinkOuterRe, `docs/${file}: forbidden DOM injection reference found`);
     assert.doesNotMatch(content, /<script\b[^>]*src="https?:/i, `docs/${file}: external script forbidden`);
     assert.doesNotMatch(content, /<link\b[^>]*href="https?:/i, `docs/${file}: external stylesheet/font forbidden`);
   }
 });
 
-test('Zero placeholders, zero fabricated testimonials, and zero unverified private-only claims', () => {
-  const forbiddenPlaceholders = [
+test('Zero placeholders, zero local workspace leaks, and zero fabricated claims', () => {
+  const forbiddenPatterns = [
     /\[INSERT/i,
     /\[YOUR_/i,
     /\[CLIENT_/i,
@@ -247,18 +305,17 @@ test('Zero placeholders, zero fabricated testimonials, and zero unverified priva
     /hello@veristack\.studio/i,
     /billing@veristack\.studio/i,
     /REPLACE_ME/i,
+    new RegExp('Make' + 'Moneyv2', 'i'),
+    new RegExp('\\btra' + 'cks/', 'i'),
+    new RegExp('[A-Za-z]:\\\\proj' + 'ects\\\\', 'i'),
   ];
 
-  const filesToScan = [
-    ...ALL_DOCS_FILES.map((f) => path.join('docs', f)),
-    'README.md',
-    'LICENSE',
-  ];
+  const filesToScan = [...ALL_DOCS_FILES.map((f) => path.join('docs', f)), 'README.md', 'LICENSE'];
 
   for (const rel of filesToScan) {
     const content = fs.readFileSync(path.join(ROOT, rel), 'utf8');
-    for (const pattern of forbiddenPlaceholders) {
-      assert.doesNotMatch(content, pattern, `${rel}: leftover placeholder matched ${pattern}`);
+    for (const pattern of forbiddenPatterns) {
+      assert.doesNotMatch(content, pattern, `${rel}: forbidden placeholder or local path leak matched ${pattern}`);
     }
   }
 
@@ -276,82 +333,74 @@ test('Zero placeholders, zero fabricated testimonials, and zero unverified priva
   }
 });
 
-test('Live HTTP 200 links across all 15 Public Repos, 12 GitHub Pages, 14 Systems, 4 Enterprise Ladders, and Legal Center', () => {
+test('Studio Catalog v4 verifies all 18 Public Repos, 15 Live Pages, 6 Category Filters, Showcases, MCPKit Pro Polar Guard, and #services', () => {
   const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
   const privacyHtml = fs.readFileSync(path.join(DOCS_DIR, 'privacy.html'), 'utf8');
   const termsHtml = fs.readFileSync(path.join(DOCS_DIR, 'terms.html'), 'utf8');
   const refundHtml = fs.readFileSync(path.join(DOCS_DIR, 'refund.html'), 'utf8');
 
-  const requiredLiveAnchors = [
-    // 1. ReqMCP Studio (Docs, Repo, Release v1.0.0, Polar.sh Indie Pro & Team CI)
-    'https://ngrey9.github.io/reqmcp-studio/',
-    'https://github.com/NGrey9/reqmcp-studio',
-    'https://github.com/NGrey9/reqmcp-studio/releases/tag/v1.0.0',
-    'https://buy.polar.sh/polar_cl_h5maDK7K2JyWm8ktN55I0OWttdWpZ0AmDSzwc0XtGQt',
-    'https://buy.polar.sh/polar_cl_TtNUjskS84qjLJT0QkDkOc2zecuk8UCSAyBel0FlSPy',
-    // 2. CRAGuard
-    'https://ngrey9.github.io/craguard/',
-    'https://github.com/NGrey9/craguard',
-    // 3. RunnerFuse
-    'https://ngrey9.github.io/runnerfuse/',
-    'https://github.com/NGrey9/runnerfuse',
-    // 4. BugSnap MCP (Docs, Repo, Release v1.0.0)
-    'https://ngrey9.github.io/bugsnap-mcp/',
-    'https://github.com/NGrey9/bugsnap-mcp',
-    'https://github.com/NGrey9/bugsnap-mcp/releases/tag/v1.0.0',
-    // 5. EUFlow E-Invoice
-    'https://ngrey9.github.io/euflow-einvoice/',
-    'https://github.com/NGrey9/euflow-einvoice',
-    // 6. FairReturn
-    'https://ngrey9.github.io/fairreturn/',
-    'https://github.com/NGrey9/fairreturn',
-    // 7. TagPulse
-    'https://ngrey9.github.io/tagpulse/',
-    'https://github.com/NGrey9/tagpulse',
-    // 8. AskBridge
-    'https://ngrey9.github.io/askbridge/',
-    'https://github.com/NGrey9/askbridge',
-    // 9. LayoutMail
-    'https://ngrey9.github.io/layoutmail-figma/',
-    'https://github.com/NGrey9/layoutmail-figma',
-    // 10. Jira Worklog Pulse
-    'https://ngrey9.github.io/jira-worklog-pulse/',
-    'https://github.com/NGrey9/jira-worklog-pulse',
-    // 11. n8n Compliance Guard
-    'https://ngrey9.github.io/n8n-nodes-compliance-guard/',
-    'https://github.com/NGrey9/n8n-nodes-compliance-guard',
-    // 12. AnchorPulse
-    'https://ngrey9.github.io/anchorpulse/',
-    'https://github.com/NGrey9/anchorpulse',
-    // 13-15. Repo-only public OSS projects
-    'https://github.com/NGrey9/skyline9-valorant',
-    'https://github.com/NGrey9/carerelay-twilio',
-    'https://github.com/NGrey9/idemgate-knolo',
-    // Studio profiles
-    'https://github.com/NGrey9',
-    'https://www.upwork.com/freelancers/~01cf418859265ced48',
-  ];
+  // 1. All 18 public GitHub repos & all 15 live GitHub Pages URLs MUST be linked in docs/index.html
+  assert.equal(EXPECTED_18_PUBLIC_REPOS.length, 18);
+  assert.equal(EXPECTED_15_LIVE_PAGES.length, 15);
 
-  for (const liveUrl of requiredLiveAnchors) {
-    assert.ok(
-      indexHtml.includes(`href="${liveUrl}"`),
-      `docs/index.html missing required live anchor href="${liveUrl}"`
-    );
+  for (const repoUrl of EXPECTED_18_PUBLIC_REPOS) {
+    assert.ok(indexHtml.includes(`href="${repoUrl}"`), `docs/index.html missing public repo href="${repoUrl}"`);
+  }
+  for (const pageUrl of EXPECTED_15_LIVE_PAGES) {
+    assert.ok(indexHtml.includes(`href="${pageUrl}"`), `docs/index.html missing live GitHub Pages href="${pageUrl}"`);
   }
 
+  // Extra verified release, checkout, legal & profile anchors
+  for (const extraUrl of [
+    'https://github.com/NGrey9/reqmcp-studio/releases/tag/v1.0.0',
+    'https://github.com/NGrey9/bugsnap-mcp/releases/tag/v1.0.0',
+    'https://github.com/NGrey9/obsidian-vaultshield/releases/tag/1.0.0',
+    'https://ngrey9.github.io/tagpulse/privacy.html',
+    'https://ngrey9.github.io/jira-worklog-pulse/security.html',
+    'https://buy.polar.sh/polar_cl_h5maDK7K2JyWm8ktN55I0OWttdWpZ0AmDSzwc0XtGQt',
+    'https://buy.polar.sh/polar_cl_TtNUjskS84qjLJT0QkDkOc2zecuk8UCSAyBel0FlSPy',
+    'https://github.com/NGrey9',
+    'https://www.upwork.com/freelancers/~01cf418859265ced48',
+  ]) {
+    assert.ok(indexHtml.includes(`href="${extraUrl}"`), `docs/index.html missing verified anchor href="${extraUrl}"`);
+  }
+
+  // 2. Hard Guard: MCPKit Pro MUST point to https://ngrey9.github.io/mcpkit-pro/ and carry ZERO buy.polar.sh checkout URLs
+  const allPolarLinks = [...indexHtml.matchAll(/https:\/\/buy\.polar\.sh\/[^\s"']+/g)].map((m) => m[0]);
+  assert.equal(allPolarLinks.length, 2, `Expected exactly 2 Polar.sh checkout links (ReqMCP Studio only), found ${allPolarLinks.length}`);
+  for (const polarLink of allPolarLinks) {
+    assert.ok(ALLOWED_POLAR_CHECKOUT_URLS.has(polarLink), `Unexpected Polar.sh checkout URL: ${polarLink}`);
+  }
+  const mcpkitSpotlightMatch = indexHtml.match(/<article class="spotlight-card" id="mcpkit-pro">([\s\S]*?)<\/article>/);
+  assert.ok(mcpkitSpotlightMatch, 'docs/index.html missing #mcpkit-pro spotlight card');
+  assert.ok(
+    mcpkitSpotlightMatch[1].includes('href="https://ngrey9.github.io/mcpkit-pro/"'),
+    '#mcpkit-pro spotlight CTA must link to https://ngrey9.github.io/mcpkit-pro/'
+  );
+  assert.doesNotMatch(
+    mcpkitSpotlightMatch[1],
+    /buy\.polar\.sh/i,
+    '#mcpkit-pro MUST NOT include any buy.polar.sh checkout link before ZIP attachment'
+  );
+
+  // 3. Required Studio Catalog v4 real strings & #services B2B ladders + 60-second diagnostics
   const requiredIndexStrings = [
     'VeriStack Studio',
     'ngrey9-studio',
+    'Studio Catalog v4',
+    'v1.4.0',
     'nguyennhanqng123@gmail.com',
     'Polar.sh',
     '$0',
     '$29',
     '$49',
-    'Open-Source Proof &amp; Live Repositories',
-    '15 Live Repos',
-    '12 Live Pages',
-    '396/396',
-    '361/361',
+    '18 Live Repos',
+    '15 Live Pages',
+    'Competition &amp; Open-Source Engineering Showcases',
+    '60-Second Quantitative Diagnostics',
+    'EN 16931',
+    'EU CRA Article 14',
+    'MCP Security',
     '01/01/2027',
     '$2,000 – $3,000',
     '$6,000 – $18,000',
@@ -364,15 +413,16 @@ test('Live HTTP 200 links across all 15 Public Repos, 12 GitHub Pages, 14 System
     './terms.html',
     './refund.html',
   ];
-
   for (const expected of requiredIndexStrings) {
-    assert.ok(indexHtml.includes(expected), `docs/index.html missing required real data: ${expected}`);
+    assert.ok(indexHtml.includes(expected), `docs/index.html missing required content: ${expected}`);
   }
 
-  // Verify all 15 Open-Source Proof rows inside #open-source (with every Repo, Docs & Release URL)
+  // 4. Verify all 18 Open-Source Proof rows inside #open-source (15 Pages repos + 3 Competition/OSS Showcases)
   const ossRows = [...indexHtml.matchAll(/<article class="oss-row[^"]*">([\s\S]*?)<\/article>/g)];
-  assert.equal(ossRows.length, 15, `Expected 15 public Open-Source Proof rows, found ${ossRows.length}`);
+  assert.equal(ossRows.length, 18, `Expected 18 public repo rows in #open-source, found ${ossRows.length}`);
+
   const expectedOssRows = [
+    ['VeriStack Studio', ['https://ngrey9.github.io/veristack-studio/', 'https://github.com/NGrey9/veristack-studio']],
     [
       'ReqMCP Studio',
       [
@@ -381,6 +431,16 @@ test('Live HTTP 200 links across all 15 Public Repos, 12 GitHub Pages, 14 System
         'https://github.com/NGrey9/reqmcp-studio/releases/tag/v1.0.0',
       ],
     ],
+    ['MCPKit Pro', ['https://ngrey9.github.io/mcpkit-pro/', 'https://github.com/NGrey9/mcpkit-pro']],
+    [
+      'VaultShield',
+      [
+        'https://ngrey9.github.io/obsidian-vaultshield/',
+        'https://github.com/NGrey9/obsidian-vaultshield',
+        'https://github.com/NGrey9/obsidian-vaultshield/releases/tag/1.0.0',
+      ],
+    ],
+    ['EUFlow E-Invoice', ['https://ngrey9.github.io/euflow-einvoice/', 'https://github.com/NGrey9/euflow-einvoice']],
     ['CRAGuard', ['https://ngrey9.github.io/craguard/', 'https://github.com/NGrey9/craguard']],
     ['RunnerFuse', ['https://ngrey9.github.io/runnerfuse/', 'https://github.com/NGrey9/runnerfuse']],
     [
@@ -391,17 +451,30 @@ test('Live HTTP 200 links across all 15 Public Repos, 12 GitHub Pages, 14 System
         'https://github.com/NGrey9/bugsnap-mcp/releases/tag/v1.0.0',
       ],
     ],
-    ['EUFlow E-Invoice', ['https://ngrey9.github.io/euflow-einvoice/', 'https://github.com/NGrey9/euflow-einvoice']],
+    [
+      'TagPulse',
+      [
+        'https://ngrey9.github.io/tagpulse/',
+        'https://ngrey9.github.io/tagpulse/privacy.html',
+        'https://github.com/NGrey9/tagpulse',
+      ],
+    ],
     ['FairReturn', ['https://ngrey9.github.io/fairreturn/', 'https://github.com/NGrey9/fairreturn']],
-    ['TagPulse', ['https://ngrey9.github.io/tagpulse/', 'https://github.com/NGrey9/tagpulse']],
-    ['AskBridge', ['https://ngrey9.github.io/askbridge/', 'https://github.com/NGrey9/askbridge']],
-    ['LayoutMail', ['https://ngrey9.github.io/layoutmail-figma/', 'https://github.com/NGrey9/layoutmail-figma']],
-    ['Jira Worklog Pulse', ['https://ngrey9.github.io/jira-worklog-pulse/', 'https://github.com/NGrey9/jira-worklog-pulse']],
+    [
+      'Jira Worklog Pulse',
+      [
+        'https://ngrey9.github.io/jira-worklog-pulse/',
+        'https://ngrey9.github.io/jira-worklog-pulse/security.html',
+        'https://github.com/NGrey9/jira-worklog-pulse',
+      ],
+    ],
+    ['AnchorPulse', ['https://ngrey9.github.io/anchorpulse/', 'https://github.com/NGrey9/anchorpulse']],
     [
       'n8n Compliance Guard',
       ['https://ngrey9.github.io/n8n-nodes-compliance-guard/', 'https://github.com/NGrey9/n8n-nodes-compliance-guard'],
     ],
-    ['AnchorPulse', ['https://ngrey9.github.io/anchorpulse/', 'https://github.com/NGrey9/anchorpulse']],
+    ['AskBridge', ['https://ngrey9.github.io/askbridge/', 'https://github.com/NGrey9/askbridge']],
+    ['LayoutMail Figma', ['https://ngrey9.github.io/layoutmail-figma/', 'https://github.com/NGrey9/layoutmail-figma']],
     ['Skyline9', ['https://github.com/NGrey9/skyline9-valorant']],
     ['CareRelay', ['https://github.com/NGrey9/carerelay-twilio']],
     ['IdemGate', ['https://github.com/NGrey9/idemgate-knolo']],
@@ -409,6 +482,9 @@ test('Live HTTP 200 links across all 15 Public Repos, 12 GitHub Pages, 14 System
   for (const [repoTitle, expectedHrefs] of expectedOssRows) {
     const matchedRow = ossRows.find(([, body]) => body.includes(`<h3>${repoTitle}</h3>`));
     assert.ok(matchedRow, `docs/index.html #open-source missing row for ${repoTitle}`);
+    if (repoTitle === 'MCPKit Pro') {
+      assert.doesNotMatch(matchedRow[1], /buy\.polar\.sh/i, 'MCPKit Pro #open-source row must not link to buy.polar.sh');
+    }
     for (const expectedHref of expectedHrefs) {
       assert.ok(
         matchedRow[1].includes(`href="${expectedHref}"`),
@@ -417,77 +493,42 @@ test('Live HTTP 200 links across all 15 Public Repos, 12 GitHub Pages, 14 System
     }
   }
 
-  // Verify 4 Enterprise B2B 2-Stage Ladder cards inside #pricing
-  const ladderCards = [...indexHtml.matchAll(/<article class="ladder-card[^"]*">([\s\S]*?)<\/article>/g)];
-  assert.equal(ladderCards.length, 4, `Expected 4 Enterprise B2B 2-Stage Ladder cards, found ${ladderCards.length}`);
-
-  // Verify filter tabs and all 14 system cards stay strictly synchronized with exact test counts & live links
+  // 5. Verify exact 6 category filter buttons & all 17 system cards in #systems
+  const expectedFilters = ['all', 'mcp-ai', 'eu-compliance', 'devops-security', 'saas-productivity', 'showcase'];
   const filterMatches = [...indexHtml.matchAll(/class="filter-btn[^"]*"[^>]*data-filter="([^"]+)"/g)].map((m) => m[1]);
-  assert.ok(filterMatches.includes('all'), 'docs/index.html missing data-filter="all" button');
-  const allowedCategories = new Set(filterMatches.filter((f) => f !== 'all'));
+  assert.deepEqual(filterMatches, expectedFilters, `Expected exact 6 category filters ${expectedFilters.join(', ')}`);
 
   const cardBlocks = [...indexHtml.matchAll(/<article class="system-card" data-category="([^"]+)">([\s\S]*?)<\/article>/g)];
-  assert.equal(cardBlocks.length, 14, `Expected 14 engineering system cards, found ${cardBlocks.length}`);
-  for (const [, cat] of cardBlocks) {
-    assert.ok(allowedCategories.has(cat), `System card category "${cat}" has no matching filter button`);
-  }
+  assert.equal(cardBlocks.length, 17, `Expected 17 catalog cards in #systems, found ${cardBlocks.length}`);
 
-  const expectedSystems = [
-    [
-      'EUFlow E-Invoice',
-      '25/25 PASS',
-      ['https://ngrey9.github.io/euflow-einvoice/', 'https://github.com/NGrey9/euflow-einvoice'],
-    ],
-    ['FairReturn', '24/24 PASS', ['https://ngrey9.github.io/fairreturn/', 'https://github.com/NGrey9/fairreturn']],
-    ['CRAGuard Hub', '31/31 PASS', ['https://ngrey9.github.io/craguard/', 'https://github.com/NGrey9/craguard']],
-    [
-      'n8n Compliance Guard',
-      '23/23 PASS',
-      ['https://ngrey9.github.io/n8n-nodes-compliance-guard/', 'https://github.com/NGrey9/n8n-nodes-compliance-guard'],
-    ],
-    ['RunnerFuse', '41/41 PASS', ['https://ngrey9.github.io/runnerfuse/', 'https://github.com/NGrey9/runnerfuse']],
-    [
-      'BugSnap MCP',
-      '25/25 PASS',
-      [
-        'https://ngrey9.github.io/bugsnap-mcp/',
-        'https://github.com/NGrey9/bugsnap-mcp',
-        'https://github.com/NGrey9/bugsnap-mcp/releases/tag/v1.0.0',
-      ],
-    ],
-    ['AnchorPulse', '29/29 PASS', ['https://ngrey9.github.io/anchorpulse/', 'https://github.com/NGrey9/anchorpulse']],
-    ['IdemGate', '6/6 PASS', ['https://github.com/NGrey9/idemgate-knolo']],
-    ['TagPulse', '34/34 PASS', ['https://ngrey9.github.io/tagpulse/', 'https://github.com/NGrey9/tagpulse']],
-    [
-      'Jira Worklog Pulse',
-      '28/28 PASS',
-      ['https://ngrey9.github.io/jira-worklog-pulse/', 'https://github.com/NGrey9/jira-worklog-pulse'],
-    ],
-    [
-      'LayoutMail',
-      '15/15 PASS',
-      ['https://ngrey9.github.io/layoutmail-figma/', 'https://github.com/NGrey9/layoutmail-figma'],
-    ],
-    ['CareRelay', '22/22 PASS', ['https://github.com/NGrey9/carerelay-twilio']],
-    ['Skyline9', '36/36 PASS', ['https://github.com/NGrey9/skyline9-valorant']],
-    ['AskBridge', '22/22 PASS', ['https://ngrey9.github.io/askbridge/', 'https://github.com/NGrey9/askbridge']],
-  ];
-  for (const [systemName, passCount, expectedHrefs] of expectedSystems) {
-    const matchedCard = cardBlocks.find(([, , body]) => body.includes(`<h3>${systemName}</h3>`));
-    assert.ok(matchedCard, `docs/index.html missing system card for ${systemName}`);
-    assert.ok(
-      matchedCard[2].includes(passCount),
-      `docs/index.html card for ${systemName} missing exact test badge ${passCount}`
-    );
-    for (const expectedHref of expectedHrefs) {
-      assert.ok(
-        matchedCard[2].includes(`href="${expectedHref}"`),
-        `docs/index.html card for ${systemName} missing live link ${expectedHref}`
-      );
+  const categoryCounts = new Map();
+  for (const [, cat, body] of cardBlocks) {
+    assert.ok(expectedFilters.includes(cat) && cat !== 'all', `Invalid system card category: ${cat}`);
+    categoryCounts.set(cat, (categoryCounts.get(cat) || 0) + 1);
+    if (body.includes('<h3>MCPKit Pro</h3>')) {
+      assert.doesNotMatch(body, /buy\.polar\.sh/i, 'MCPKit Pro system card must not link to buy.polar.sh');
+      assert.ok(body.includes('href="https://ngrey9.github.io/mcpkit-pro/"'), 'MCPKit Pro system card missing live portal CTA');
     }
   }
+  for (const cat of expectedFilters.filter((f) => f !== 'all')) {
+    assert.ok((categoryCounts.get(cat) || 0) >= 3, `Expected at least 3 cards in category "${cat}"`);
+  }
 
-  // Verify all 3 legal pages carry real studio branding, email, and Polar.sh references
+  // Verify Showcase cards specifically include Skyline9 v1.1.0 (51/51), CareRelay v1.1.0 (39/39), and IdemGate
+  const skylineCard = cardBlocks.find(([, cat, body]) => cat === 'showcase' && body.includes('<h3>Skyline9</h3>'));
+  assert.ok(skylineCard && skylineCard[2].includes('v1.1.0') && skylineCard[2].includes('51/51'), 'Skyline9 showcase missing v1.1.0 or 51/51');
+  const careRelayCard = cardBlocks.find(([, cat, body]) => cat === 'showcase' && body.includes('<h3>CareRelay</h3>'));
+  assert.ok(careRelayCard && careRelayCard[2].includes('v1.1.0') && careRelayCard[2].includes('39/39'), 'CareRelay showcase missing v1.1.0 or 39/39');
+  const idemGateCard = cardBlocks.find(([, cat, body]) => cat === 'showcase' && body.includes('<h3>IdemGate</h3>'));
+  assert.ok(idemGateCard && idemGateCard[2].includes('https://github.com/NGrey9/idemgate-knolo'), 'IdemGate showcase missing repo URL');
+
+  // 6. Verify #services section contains 4 Enterprise B2B 2-Stage Consulting Ladders
+  const servicesSection = indexHtml.match(/<section class="section" id="services">([\s\S]*?)<\/section>/);
+  assert.ok(servicesSection, 'docs/index.html missing <section class="section" id="services">');
+  const ladderCards = [...servicesSection[1].matchAll(/<article class="ladder-card[^"]*">([\s\S]*?)<\/article>/g)];
+  assert.equal(ladderCards.length, 4, `Expected 4 Enterprise B2B 2-Stage Ladder cards inside #services, found ${ladderCards.length}`);
+
+  // 7. Verify Legal Center preserves studio branding, email, Polar.sh MoR, and 14-day refund wording
   for (const [label, html] of [
     ['privacy.html', privacyHtml],
     ['terms.html', termsHtml],
@@ -537,7 +578,10 @@ test('Interactive Scope Estimator enforces Enterprise 2-Stage pricing bounds, mi
       units: 35,
       addons: ['ci-cd', 'eu-compliance', 'urgent'],
     });
-    assert.ok(enterprise.minUsd >= 4500 && enterprise.maxUsd <= 18000, `${trackId} enterprise out of bounds: ${enterprise.minUsd}-${enterprise.maxUsd}`);
+    assert.ok(
+      enterprise.minUsd >= 4500 && enterprise.maxUsd <= 18000,
+      `${trackId} enterprise out of bounds: ${enterprise.minUsd}-${enterprise.maxUsd}`
+    );
     assert.equal(enterprise.milestones.length, 3);
     assert.equal(enterprise.milestones.reduce((s, m) => s + m.percent, 0), 100);
     assert.equal(enterprise.milestones.reduce((s, m) => s + m.minUsd, 0), enterprise.minUsd);
