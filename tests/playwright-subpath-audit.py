@@ -8,8 +8,9 @@ Mounts `docs/` at GitHub Pages subpath `/veristack-studio/` on 127.0.0.1 and ver
      0 failed responses (>=400), 0 external network requests, and 0px horizontal overflow.
   2. All 6 interactive catalog filter tabs (`all`, `mcp-ai`, `eu-compliance`, `devops-security`,
      `saas-productivity`, `showcase`) click cleanly and display exact expected card counts (21/4/4/4/4/5).
-  3. All 20/20 live Polar.sh checkout links resolve in the rendered DOM with 0 unauthorized links
-     and target="_blank" + rel="noopener noreferrer".
+  3. All 20/20 live Polar.sh checkout links, all 10/10 Dev.to Engineering Deep-Dive links (+ Bonus #11
+     AI Verification Playbook), CloudExit Radar showcase links under #dataexit-kit, and all 4/4 Upwork
+     links resolve in the rendered DOM with target="_blank" + rel="noopener noreferrer".
   4. Live XSS probe injected into the Scope Estimator `#project-note` field triggers zero script execution
      (`window.__xss === undefined`, 0 dialogs) and strips angle brackets in the generated scope brief.
 """
@@ -31,6 +32,7 @@ SUBPATH = "/veristack-studio"
 
 VIEWPORTS = [
     ("desktop-1440x900", {"width": 1440, "height": 900}),
+    ("tablet-1024x768", {"width": 1024, "height": 768}),
     ("mobile-390x844", {"width": 390, "height": 844}),
 ]
 
@@ -58,6 +60,27 @@ EXPECTED_POLAR_LINKS = {
     "https://buy.polar.sh/polar_cl_yLtimau3JayAkoPGq2BPqwxjpGMI7pCitlBWC2eZezF",
     "https://buy.polar.sh/polar_cl_PBHQyF7ZSez45sKAUj06dDtk0m89eWWzRX3ok1ukK6J",
 }
+
+EXPECTED_DEVTO_LINKS = {
+    "https://dev.to/nhan_cua_chung_ta/why-ieee-754-floats-break-germanys-jan-1-2027-xrechnung-302-mandate-br-co-15-br-de-15--i69",
+    "https://dev.to/nhan_cua_chung_ta/how-an-unattended-ai-coding-agent-loop-can-burn-4000-on-github-actions-overnight-bigint-circuit-3b5h",
+    "https://dev.to/nhan_cua_chung_ta/why-prototype-mcp-servers-fail-enterprise-appsec-oauth-21-rfc-9728-15-vector-ssrf-defense--78f",
+    "https://dev.to/nhan_cua_chung_ta/16-days-to-eu-data-act-article-29-jan-12-2027-auditing-awsgcpazure-egress-fees-with-bigint-1len",
+    "https://dev.to/nhan_cua_chung_ta/eu-cra-article-14-is-live-engineering-a-zero-dep-rust-cyclonedx-16-openvex-v020-24-hour-13pd",
+    "https://dev.to/nhan_cua_chung_ta/preparing-for-the-100-day-tls-cliff-cab-sc-081v3-chrome-164-ca-distrust-offline-asn1-der-21le",
+    "https://dev.to/nhan_cua_chung_ta/auditing-ga4-consent-mode-v2-gcsgcd-silent-roas-double-fires-cookie-banner-race-conditions-in-3kgb",
+    "https://dev.to/nhan_cua_chung_ta/zero-leak-browser-debugging-for-ai-coding-agents-local-stdio-mcp-3-layer-secret-redaction-in-3lh1",
+    "https://dev.to/nhan_cua_chung_ta/client-side-secret-pii-dlp-for-obsidian-vaults-context-aware-markdown-parsing-algorithmic-2f72",
+    "https://dev.to/nhan_cua_chung_ta/deterministic-local-testing-protocol-inspection-for-stdio-and-streamable-http-mcp-servers-inside-1g16",
+    "https://dev.to/nhan_cua_chung_ta/deterministic-ai-engineering-local-stdio-mcp-grounding-adversarial-verifier-loops-zero-leak-n6b",
+}
+
+EXPECTED_CLOUDEXIT_LINKS = {
+    "https://github.com/NGrey9/cloudexit-radar-amplify",
+    "https://ngrey9.github.io/cloudexit-radar-amplify/",
+}
+
+EXPECTED_UPWORK_URL = "https://www.upwork.com/freelancers/~01cf418859265ced48"
 
 EXPECTED_FILTER_COUNTS = [
     ("all", 21),
@@ -118,7 +141,17 @@ def start_subpath_server():
 def run_audit() -> dict:
     httpd, port = start_subpath_server()
     base_url = f"http://127.0.0.1:{port}{SUBPATH}"
-    summary: dict = {"subpathBaseUrl": base_url, "pagesChecked": [], "filtersVerified": {}, "polarLinksVerified": 0, "xssProbePassed": False}
+    summary: dict = {
+        "subpathBaseUrl": base_url,
+        "pagesChecked": [],
+        "filtersVerified": {},
+        "polarLinksVerified": 0,
+        "devtoLinksVerified": 0,
+        "deepDiveStripCards": 0,
+        "cloudExitLinksVerified": 0,
+        "upworkLinksVerified": 0,
+        "xssProbePassed": False,
+    }
 
     try:
         with sync_playwright() as p:
@@ -207,6 +240,76 @@ def run_audit() -> dict:
                                     f"Polar link missing rel='noopener noreferrer': {item}"
                                 )
                             summary["polarLinksVerified"] = len(polar_hrefs)
+
+                            # Verify all 10 Dev.to Deep-Dive links + Bonus #11 Playbook rendered in DOM with safe rel/target
+                            devto_anchors = page.evaluate(
+                                """() => Array.from(document.querySelectorAll('a[href^="https://dev.to/"]'))
+                                  .map((a) => ({
+                                    href: a.getAttribute('href'),
+                                    rel: a.getAttribute('rel') || '',
+                                    target: a.getAttribute('target') || '',
+                                  }))"""
+                            )
+                            devto_hrefs = {item["href"] for item in devto_anchors}
+                            assert devto_hrefs == EXPECTED_DEVTO_LINKS, (
+                                f"DOM Dev.to link mismatch: got {len(devto_hrefs)} links ({devto_hrefs})"
+                            )
+                            for item in devto_anchors:
+                                assert item["target"] == "_blank", f"Dev.to link missing target=_blank: {item}"
+                                assert "noopener" in item["rel"] and "noreferrer" in item["rel"], (
+                                    f"Dev.to link missing rel='noopener noreferrer': {item}"
+                                )
+                            summary["devtoLinksVerified"] = len(devto_hrefs)
+
+                            deep_dive_card_count = page.evaluate(
+                                """() => document.querySelectorAll('#deep-dives .deep-dive-item').length"""
+                            )
+                            assert deep_dive_card_count == 10, (
+                                f"Expected 10 cards in #deep-dives proof strip, got {deep_dive_card_count}"
+                            )
+                            summary["deepDiveStripCards"] = deep_dive_card_count
+
+                            # Verify CloudExit Radar showcase links under #dataexit-kit
+                            cloudexit_anchors = page.evaluate(
+                                """() => Array.from(document.querySelectorAll('#dataexit-kit a[href*="cloudexit-radar-amplify"]'))
+                                  .map((a) => ({
+                                    href: a.getAttribute('href'),
+                                    rel: a.getAttribute('rel') || '',
+                                    target: a.getAttribute('target') || '',
+                                  }))"""
+                            )
+                            cloudexit_hrefs = {item["href"] for item in cloudexit_anchors}
+                            assert cloudexit_hrefs == EXPECTED_CLOUDEXIT_LINKS, (
+                                f"#dataexit-kit CloudExit Radar link mismatch: {cloudexit_hrefs}"
+                            )
+                            for item in cloudexit_anchors:
+                                assert item["target"] == "_blank", f"CloudExit link missing target=_blank: {item}"
+                                assert "noopener" in item["rel"] and "noreferrer" in item["rel"], (
+                                    f"CloudExit link missing rel='noopener noreferrer': {item}"
+                                )
+                            summary["cloudExitLinksVerified"] = len(cloudexit_hrefs)
+
+                            # Verify 3 Upwork links on index.html (+ 1 on privacy.html checked below)
+                            upwork_anchors = page.evaluate(
+                                """() => Array.from(document.querySelectorAll('a[href*="upwork.com"]'))
+                                  .map((a) => a.getAttribute('href'))"""
+                            )
+                            assert len(upwork_anchors) == 3 and all(u == EXPECTED_UPWORK_URL for u in upwork_anchors), (
+                                f"index.html Upwork links mismatch: {upwork_anchors}"
+                            )
+                            summary["upworkLinksVerified"] += len(upwork_anchors)
+
+                        if page_name == "privacy.html" and vp_name == "desktop-1440x900":
+                            priv_upwork = page.evaluate(
+                                """() => Array.from(document.querySelectorAll('a[href*="upwork.com"]'))
+                                  .map((a) => a.getAttribute('href'))"""
+                            )
+                            assert priv_upwork == [EXPECTED_UPWORK_URL], (
+                                f"privacy.html Upwork link mismatch: {priv_upwork}"
+                            )
+                            summary["upworkLinksVerified"] += len(priv_upwork)
+
+                        if page_name == "index.html" and vp_name == "desktop-1440x900":
 
                             # Click every single filter tab and assert exact visible counts
                             for filter_key, expected_count in EXPECTED_FILTER_COUNTS:

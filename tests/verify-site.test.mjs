@@ -88,6 +88,43 @@ const ALLOWED_POLAR_CHECKOUT_URLS = new Set([
   POLAR_TAGPULSE_AGENCY,
 ]);
 
+const EXPECTED_UPWORK_URL = 'https://www.upwork.com/freelancers/~01cf418859265ced48';
+
+// All 10 live code-verified Dev.to Engineering Deep-Dive URLs (+ Bonus #11 AI Verification Playbook)
+const EXPECTED_10_DEVTO_DEEP_DIVES = Object.freeze({
+  'euflow-einvoice':
+    'https://dev.to/nhan_cua_chung_ta/why-ieee-754-floats-break-germanys-jan-1-2027-xrechnung-302-mandate-br-co-15-br-de-15--i69',
+  runnerfuse:
+    'https://dev.to/nhan_cua_chung_ta/how-an-unattended-ai-coding-agent-loop-can-burn-4000-on-github-actions-overnight-bigint-circuit-3b5h',
+  'mcpkit-pro':
+    'https://dev.to/nhan_cua_chung_ta/why-prototype-mcp-servers-fail-enterprise-appsec-oauth-21-rfc-9728-15-vector-ssrf-defense--78f',
+  'dataexit-kit':
+    'https://dev.to/nhan_cua_chung_ta/16-days-to-eu-data-act-article-29-jan-12-2027-auditing-awsgcpazure-egress-fees-with-bigint-1len',
+  craguard:
+    'https://dev.to/nhan_cua_chung_ta/eu-cra-article-14-is-live-engineering-a-zero-dep-rust-cyclonedx-16-openvex-v020-24-hour-13pd',
+  'certcliff-2027':
+    'https://dev.to/nhan_cua_chung_ta/preparing-for-the-100-day-tls-cliff-cab-sc-081v3-chrome-164-ca-distrust-offline-asn1-der-21le',
+  tagpulse:
+    'https://dev.to/nhan_cua_chung_ta/auditing-ga4-consent-mode-v2-gcsgcd-silent-roas-double-fires-cookie-banner-race-conditions-in-3kgb',
+  'bugsnap-mcp':
+    'https://dev.to/nhan_cua_chung_ta/zero-leak-browser-debugging-for-ai-coding-agents-local-stdio-mcp-3-layer-secret-redaction-in-3lh1',
+  vaultshield:
+    'https://dev.to/nhan_cua_chung_ta/client-side-secret-pii-dlp-for-obsidian-vaults-context-aware-markdown-parsing-algorithmic-2f72',
+  'reqmcp-studio':
+    'https://dev.to/nhan_cua_chung_ta/deterministic-local-testing-protocol-inspection-for-stdio-and-streamable-http-mcp-servers-inside-1g16',
+});
+
+const BONUS_AI_VERIFICATION_PLAYBOOK_URL =
+  'https://dev.to/nhan_cua_chung_ta/deterministic-ai-engineering-local-stdio-mcp-grounding-adversarial-verifier-loops-zero-leak-n6b';
+
+const ALLOWED_DEVTO_URLS = new Set([
+  ...Object.values(EXPECTED_10_DEVTO_DEEP_DIVES),
+  BONUS_AI_VERIFICATION_PLAYBOOK_URL,
+]);
+
+const CLOUDEXIT_RADAR_REPO_URL = 'https://github.com/NGrey9/cloudexit-radar-amplify';
+const CLOUDEXIT_RADAR_PAGES_URL = 'https://ngrey9.github.io/cloudexit-radar-amplify/';
+
 const EXPECTED_22_PUBLIC_REPOS = [
   'https://github.com/NGrey9/veristack-studio',
   'https://github.com/NGrey9/reqmcp-studio',
@@ -402,7 +439,7 @@ test('Zero placeholders, zero local workspace leaks, and zero fabricated claims'
   }
 });
 
-test('Studio Catalog v5 (v1.8.0) verifies all 22 Public Repos, 19 Live Pages, 6 Category Filters, Showcases, 20/20 Live Polar.sh Checkouts, and #services', () => {
+test('Studio Catalog v5 (v1.9.0) verifies all 22 Public Repos, 19 Live Pages, 6 Category Filters, Showcases, 20/20 Live Polar.sh Checkouts, 10 Dev.to Deep-Dives, CloudExit Radar Showcase, and #services', () => {
   const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
   const readmeMd = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   const privacyHtml = fs.readFileSync(path.join(DOCS_DIR, 'privacy.html'), 'utf8');
@@ -447,10 +484,24 @@ test('Studio Catalog v5 (v1.8.0) verifies all 22 Public Repos, 19 Live Pages, 6 
     POLAR_BUGSNAP_TEAM,
     POLAR_TAGPULSE_INDIE,
     POLAR_TAGPULSE_AGENCY,
+    ...Object.values(EXPECTED_10_DEVTO_DEEP_DIVES),
+    BONUS_AI_VERIFICATION_PLAYBOOK_URL,
+    CLOUDEXIT_RADAR_REPO_URL,
+    CLOUDEXIT_RADAR_PAGES_URL,
     'https://github.com/NGrey9',
-    'https://www.upwork.com/freelancers/~01cf418859265ced48',
+    EXPECTED_UPWORK_URL,
   ]) {
     assert.ok(indexHtml.includes(`href="${extraUrl}"`), `docs/index.html missing verified anchor href="${extraUrl}"`);
+  }
+
+  // Verify all 4 Upwork links across docs/ remain 100% byte-identical
+  const docsUpworkLinks = [...HTML_FILES].flatMap((file) => {
+    const content = fs.readFileSync(path.join(DOCS_DIR, file), 'utf8');
+    return [...content.matchAll(/href="(https:\/\/www\.upwork\.com\/[^"]+)"/g)].map((m) => m[1]);
+  });
+  assert.equal(docsUpworkLinks.length, 4, `Expected exactly 4 Upwork links across docs/, found ${docsUpworkLinks.length}`);
+  for (const upworkHref of docsUpworkLinks) {
+    assert.equal(upworkHref, EXPECTED_UPWORK_URL, `Upwork URL drift detected: ${upworkHref}`);
   }
 
   // 2. Verify all 20/20 live Polar.sh checkout links and zero unauthorized Polar links
@@ -524,12 +575,85 @@ test('Studio Catalog v5 (v1.8.0) verifies all 22 Public Repos, 19 Live Pages, 6 
   assert.ok(tagpulseSpotlightMatch[1].includes(`href="${POLAR_TAGPULSE_INDIE}"`), '#tagpulse missing Indie $49 link');
   assert.ok(tagpulseSpotlightMatch[1].includes(`href="${POLAR_TAGPULSE_AGENCY}"`), '#tagpulse missing Agency $149 link');
 
-  // 3. Required Studio Catalog v5 (v1.8.0) real strings & #services B2B ladders + 60-second diagnostics
+  // 2B. Verify all 10 live Dev.to Engineering Deep-Dive links + Bonus #11 AI Verification Playbook + CloudExit Radar Showcase
+  const allDevtoLinks = [...indexHtml.matchAll(/https:\/\/dev\.to\/[^\s"']+/g)].map((m) => m[0]);
+  const uniqueDevtoLinks = new Set(allDevtoLinks);
+  assert.equal(
+    uniqueDevtoLinks.size,
+    11,
+    `Expected exactly 11 unique Dev.to URLs (10 product deep-dives + Bonus #11 playbook), found ${uniqueDevtoLinks.size}`
+  );
+  assert.deepEqual(
+    uniqueDevtoLinks,
+    ALLOWED_DEVTO_URLS,
+    'Dev.to links on docs/index.html must match the exact 10 product deep-dives + Bonus #11 playbook'
+  );
+  for (const devtoUrl of ALLOWED_DEVTO_URLS) {
+    assert.ok(readmeMd.includes(devtoUrl), `README.md missing live Dev.to URL ${devtoUrl}`);
+  }
+  assert.ok(readmeMd.includes(CLOUDEXIT_RADAR_REPO_URL), 'README.md missing CloudExit Radar repo URL');
+  assert.ok(readmeMd.includes(CLOUDEXIT_RADAR_PAGES_URL), 'README.md missing CloudExit Radar live Pages URL');
+
+  // Verify ReqMCP Studio banner & all 9 spotlight cards carry their exact matching Dev.to deep-dive link
+  const reqmcpBannerMatch = indexHtml.match(/<div class="product-banner" id="reqmcp-studio">([\s\S]*?)<div class="pricing-grid"/);
+  assert.ok(reqmcpBannerMatch, 'docs/index.html missing #reqmcp-studio product banner');
+  assert.ok(
+    reqmcpBannerMatch[1].includes(`href="${EXPECTED_10_DEVTO_DEEP_DIVES['reqmcp-studio']}"`) &&
+      reqmcpBannerMatch[1].includes('Read Technical Deep-Dive →'),
+    '#reqmcp-studio banner missing matched Dev.to deep-dive link'
+  );
+
+  const spotlightCardMatches = {
+    'mcpkit-pro': mcpkitSpotlightMatch,
+    'certcliff-2027': certcliffSpotlightMatch,
+    'dataexit-kit': dataexitSpotlightMatch,
+    craguard: craguardSpotlightMatch,
+    'euflow-einvoice': euflowSpotlightMatch,
+    vaultshield: vaultshieldSpotlightMatch,
+    runnerfuse: runnerfuseSpotlightMatch,
+    'bugsnap-mcp': bugsnapSpotlightMatch,
+    tagpulse: tagpulseSpotlightMatch,
+  };
+  for (const [cardId, match] of Object.entries(spotlightCardMatches)) {
+    const expectedUrl = EXPECTED_10_DEVTO_DEEP_DIVES[cardId];
+    assert.ok(
+      match[1].includes(`href="${expectedUrl}"`) && match[1].includes('Read Technical Deep-Dive →'),
+      `#${cardId} spotlight card missing matched Dev.to deep-dive link ${expectedUrl}`
+    );
+  }
+
+  // Verify CloudExit Radar (NGrey9/cloudexit-radar-amplify) showcase links under #dataexit-kit
+  assert.ok(
+    dataexitSpotlightMatch[1].includes(`href="${CLOUDEXIT_RADAR_REPO_URL}"`) &&
+      dataexitSpotlightMatch[1].includes(`href="${CLOUDEXIT_RADAR_PAGES_URL}"`),
+    '#dataexit-kit spotlight card missing CloudExit Radar showcase links'
+  );
+
+  // Verify compact #deep-dives Verified Engineering Deep-Dives proof strip
+  const deepDivesSection = indexHtml.match(/<section class="section section-compact" id="deep-dives"[^>]*>([\s\S]*?)<\/section>/);
+  assert.ok(deepDivesSection, 'docs/index.html missing #deep-dives proof strip section');
+  const deepDiveItems = [...deepDivesSection[1].matchAll(/<div class="deep-dive-item">([\s\S]*?)<\/div>\s*<\/div>/g)];
+  assert.equal(deepDiveItems.length, 10, `Expected 10 items in #deep-dives proof strip, found ${deepDiveItems.length}`);
+  for (const [productKey, devtoUrl] of Object.entries(EXPECTED_10_DEVTO_DEEP_DIVES)) {
+    assert.ok(
+      deepDivesSection[1].includes(`href="${devtoUrl}"`),
+      `#deep-dives proof strip missing deep-dive URL for ${productKey}: ${devtoUrl}`
+    );
+  }
+  assert.ok(
+    deepDivesSection[1].includes(`href="${BONUS_AI_VERIFICATION_PLAYBOOK_URL}"`),
+    '#deep-dives proof strip missing Bonus #11 AI Verification Playbook link'
+  );
+
+  // 3. Required Studio Catalog v5 (v1.9.0) real strings & #services B2B ladders + 60-second diagnostics
   const requiredIndexStrings = [
     'VeriStack Studio',
     'ngrey9-studio',
     'Studio Catalog v5',
-    'v1.8.0',
+    'v1.9.0',
+    'Verified Engineering Deep-Dives',
+    'Read Technical Deep-Dive →',
+    'CloudExit Radar',
     'nguyennhanqng123@gmail.com',
     'Polar.sh',
     '$0',
@@ -746,6 +870,36 @@ test('Studio Catalog v5 (v1.8.0) verifies all 22 Public Repos, 19 Live Pages, 6 
       tagpulseCard[2].includes(`href="${POLAR_TAGPULSE_AGENCY}"`) &&
       tagpulseCard[2].includes('Agency $149 ↗'),
     'TagPulse catalog card missing live Indie $49 / Agency $149 Polar.sh buttons'
+  );
+
+  // Verify all 10 commercial catalog cards in #systems carry their exact matched Dev.to deep-dive link
+  const systemCardDeepDiveMap = [
+    ['ReqMCP Studio', 'mcp-ai', EXPECTED_10_DEVTO_DEEP_DIVES['reqmcp-studio']],
+    ['MCPKit Pro', 'mcp-ai', EXPECTED_10_DEVTO_DEEP_DIVES['mcpkit-pro']],
+    ['BugSnap MCP', 'mcp-ai', EXPECTED_10_DEVTO_DEEP_DIVES['bugsnap-mcp']],
+    ['EUFlow E-Invoice', 'eu-compliance', EXPECTED_10_DEVTO_DEEP_DIVES['euflow-einvoice']],
+    ['CRAGuard', 'eu-compliance', EXPECTED_10_DEVTO_DEEP_DIVES.craguard],
+    ['DataExit Kit', 'eu-compliance', EXPECTED_10_DEVTO_DEEP_DIVES['dataexit-kit']],
+    ['VaultShield', 'devops-security', EXPECTED_10_DEVTO_DEEP_DIVES.vaultshield],
+    ['RunnerFuse', 'devops-security', EXPECTED_10_DEVTO_DEEP_DIVES.runnerfuse],
+    ['TagPulse', 'devops-security', EXPECTED_10_DEVTO_DEEP_DIVES.tagpulse],
+    ['CertCliff 2027', 'devops-security', EXPECTED_10_DEVTO_DEEP_DIVES['certcliff-2027']],
+  ];
+  for (const [cardHeading, expectedCat, expectedDevtoUrl] of systemCardDeepDiveMap) {
+    const matchedCard = cardBlocks.find(
+      ([, cat, body]) => cat === expectedCat && body.includes(`<h3>${cardHeading}</h3>`)
+    );
+    assert.ok(
+      matchedCard &&
+        matchedCard[2].includes(`href="${expectedDevtoUrl}"`) &&
+        matchedCard[2].includes('Read Technical Deep-Dive →'),
+      `#systems card for ${cardHeading} missing matched Dev.to deep-dive link ${expectedDevtoUrl}`
+    );
+  }
+  assert.ok(
+    dataexitCard[2].includes(`href="${CLOUDEXIT_RADAR_REPO_URL}"`) &&
+      dataexitCard[2].includes(`href="${CLOUDEXIT_RADAR_PAGES_URL}"`),
+    'DataExit Kit catalog card missing CloudExit Radar showcase links'
   );
 
   const veilEscrowCard = cardBlocks.find(([, cat, body]) => cat === 'showcase' && body.includes('<h3>VeilEscrow</h3>'));
