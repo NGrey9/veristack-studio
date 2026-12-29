@@ -20,10 +20,12 @@ const ALL_DOCS_FILES = [...HTML_FILES, 'styles.css', 'app.js'];
 const EXPECTED_STRICT_CSP =
   "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none';";
 
-// All 27 live authorized Polar.sh checkout links for VeriStack Studio (ngrey9-studio) across 12 commercial lines:
-// PinFence ($9/$19/$39) + BurnClamp ($9/$19/$39) + ReqMCP ($29/$49/yr) + MCPKit Pro ($79/$199) + CertCliff 2027 ($39/$129)
+// All 28 live authorized Polar.sh checkout links for VeriStack Studio (ngrey9-studio) across 12 commercial lines + $49 All-in-One Bundle:
+// All-in-One Bundle ($49) + PinFence ($9/$19/$39) + BurnClamp ($9/$19/$39) + ReqMCP ($29/$49/yr) + MCPKit Pro ($79/$199) + CertCliff 2027 ($39/$129)
 // + DataExit Kit ($19/$79/$199) + CRAGuard ($49/$149) + EUFlow E-Invoice ($49/$149) + VaultShield ($24/$49)
 // + RunnerFuse ($39/$129) + BugSnap MCP ($29/$99) + TagPulse ($49/$149).
+const POLAR_MCP_BUNDLE =
+  'https://buy.polar.sh/polar_cl_TrhWQPsqLPKw417NECe9P3SpXUyCEUv7LlsAE1LO8fC';
 const POLAR_PINFENCE_SOLO =
   'https://buy.polar.sh/polar_cl_6ZsPAeTxdSxqlsDZQqka8SQj1VO5V72cKOlgd416v9F';
 const POLAR_PINFENCE_AGENCY =
@@ -80,6 +82,7 @@ const POLAR_TAGPULSE_AGENCY =
   'https://buy.polar.sh/polar_cl_PBHQyF7ZSez45sKAUj06dDtk0m89eWWzRX3ok1ukK6J';
 
 const ALLOWED_POLAR_CHECKOUT_URLS = new Set([
+  POLAR_MCP_BUNDLE,
   POLAR_PINFENCE_SOLO,
   POLAR_PINFENCE_AGENCY,
   POLAR_PINFENCE_SECOPS,
@@ -465,7 +468,7 @@ test('Zero placeholders, zero local workspace leaks, and zero fabricated claims'
   }
 });
 
-test('Studio Catalog v5 (v1.11.0) verifies all 24 Public Repos, 21 Live Pages, 6 Category Filters, Showcases, 27/27 Live Polar.sh Checkouts, 10 Dev.to Deep-Dives, CloudExit Radar Showcase, and #services', () => {
+test('Studio Catalog v5 (v1.11.0) verifies all 24 Public Repos, 21 Live Pages, 6 Category Filters, Showcases, 28/28 Live Polar.sh Checkouts, 10 Dev.to Deep-Dives, CloudExit Radar Showcase, and #services', () => {
   const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
   const readmeMd = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   const privacyHtml = fs.readFileSync(path.join(DOCS_DIR, 'privacy.html'), 'utf8');
@@ -539,22 +542,26 @@ test('Studio Catalog v5 (v1.11.0) verifies all 24 Public Repos, 21 Live Pages, 6
     assert.equal(upworkHref, EXPECTED_UPWORK_URL, `Upwork URL drift detected: ${upworkHref}`);
   }
 
-  // 2. Verify all 27/27 live Polar.sh checkout links and zero unauthorized Polar links
+  // 2. Verify all 28/28 live Polar.sh checkout links and zero unauthorized Polar links
   const allPolarLinks = [...indexHtml.matchAll(/https:\/\/buy\.polar\.sh\/[^\s"']+/g)].map((m) => m[0]);
   const uniquePolarLinks = new Set(allPolarLinks);
   assert.equal(
     uniquePolarLinks.size,
-    27,
-    `Expected exactly 27 unique Polar.sh checkout links, found ${uniquePolarLinks.size}`
+    28,
+    `Expected exactly 28 unique Polar.sh checkout links, found ${uniquePolarLinks.size}`
   );
   assert.deepEqual(
     uniquePolarLinks,
     ALLOWED_POLAR_CHECKOUT_URLS,
-    'Polar.sh checkout links on docs/index.html must match the exact 27 authorized URLs'
+    'Polar.sh checkout links on docs/index.html must match the exact 28 authorized URLs'
   );
   for (const polarUrl of ALLOWED_POLAR_CHECKOUT_URLS) {
     assert.ok(readmeMd.includes(polarUrl), `README.md missing live Polar.sh checkout URL ${polarUrl}`);
   }
+
+  const bundleBannerMatch = indexHtml.match(/<div class="product-banner bundle-banner" id="mcp-bundle">([\s\S]*?)<div class="spotlight-grid"/);
+  assert.ok(bundleBannerMatch, 'docs/index.html missing #mcp-bundle All-in-One Bundle CTA banner');
+  assert.ok(bundleBannerMatch[1].includes(`href="${POLAR_MCP_BUNDLE}"`), '#mcp-bundle missing live $49 All-in-One Bundle checkout link');
 
   const pinfenceSpotlightMatch = indexHtml.match(/<article class="spotlight-card" id="pinfence">([\s\S]*?)<\/article>/);
   assert.ok(pinfenceSpotlightMatch, 'docs/index.html missing #pinfence spotlight card');
@@ -722,7 +729,7 @@ test('Studio Catalog v5 (v1.11.0) verifies all 24 Public Repos, 21 Live Pages, 6
     '$199',
     '24 Live Repos',
     '21 Live Pages',
-    '27 Polar.sh USD',
+    '28 Polar.sh USD',
     'Competition &amp; Open-Source Engineering Showcases',
     '60-Second Quantitative Diagnostics',
     'EN 16931',
@@ -1046,7 +1053,7 @@ test('Studio Catalog v5 (v1.11.0) verifies all 24 Public Repos, 21 Live Pages, 6
     assert.ok(html.includes('BugSnap MCP'), `docs/${label}: missing BugSnap MCP product coverage`);
     assert.ok(html.includes('TagPulse'), `docs/${label}: missing TagPulse product coverage`);
   }
-  assert.ok(termsHtml.includes('27 Live Products'), 'docs/terms.html: missing 27 Live Products heading');
+  assert.ok(termsHtml.includes('28 Live Products'), 'docs/terms.html: missing 28 Live Products heading');
   assert.ok(refundHtml.includes('14 calendar days'), 'docs/refund.html: missing 14 calendar days refund policy');
   assert.ok(refundHtml.includes('Merchant of Record'), 'docs/refund.html: missing Merchant of Record wording');
 });

@@ -744,6 +744,12 @@ code {
   align-items: center;
 }
 
+.bundle-banner {
+  margin-top: 1.4rem;
+  margin-bottom: 0;
+  border-color: rgba(245, 158, 11, 0.52);
+}
+
 .product-badges {
   display: flex;
   flex-wrap: wrap;
