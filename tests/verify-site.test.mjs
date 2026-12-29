@@ -1185,6 +1185,16 @@ test('AI Catalog discovery manifest (docs/.well-known/ai-catalog.json) conforms 
       assert.equal(entry.data.packages[0].identifier, 'ghcr.io/ngrey9/bugsnap-mcp:v1.0.0');
       assert.deepEqual(entry.data.packages[0].transport, { type: 'stdio' });
     }
+    if (slug === 'certcliff-2027') {
+      assert.equal(entry.data.packages[0].registryType, 'oci');
+      assert.equal(entry.data.packages[0].identifier, 'ghcr.io/ngrey9/certcliff-2027:v1.0.1');
+      assert.deepEqual(entry.data.packages[0].transport, { type: 'stdio' });
+    }
+    if (slug === 'anchorpulse') {
+      assert.equal(entry.data.packages[0].registryType, 'oci');
+      assert.equal(entry.data.packages[0].identifier, 'ghcr.io/ngrey9/anchorpulse:v1.1.0');
+      assert.deepEqual(entry.data.packages[0].transport, { type: 'stdio' });
+    }
   }
 
   assert.deepEqual(matchedSlugs, new Set(expectedRepos.keys()), 'AI Catalog missing one or more expected MCP entries');

@@ -219,7 +219,7 @@
         "displayName": "VeriStack Studio",
         "identityType": "url"
       },
-      "updatedAt": "2026-12-29T12:00:00Z",
+      "updatedAt": "2026-12-29T12:20:00Z",
       "data": {
         "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
         "name": "io.github.NGrey9/certcliff-2027",
@@ -231,7 +231,17 @@
           "url": "https://github.com/NGrey9/certcliff-2027",
           "source": "github",
           "id": "1512457626"
-        }
+        },
+        "packages": [
+          {
+            "registryType": "oci",
+            "identifier": "ghcr.io/ngrey9/certcliff-2027:v1.0.1",
+            "runtimeHint": "docker",
+            "transport": {
+              "type": "stdio"
+            }
+          }
+        ]
       },
       "extensions": {
         "https://ai-catalog.org/extensions/policy-urls": {
@@ -272,7 +282,7 @@
         "displayName": "VeriStack Studio",
         "identityType": "url"
       },
-      "updatedAt": "2026-12-29T12:00:00Z",
+      "updatedAt": "2026-12-29T12:20:00Z",
       "data": {
         "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
         "name": "io.github.NGrey9/anchorpulse",
@@ -284,7 +294,17 @@
           "url": "https://github.com/NGrey9/anchorpulse",
           "source": "github",
           "id": "1512256777"
-        }
+        },
+        "packages": [
+          {
+            "registryType": "oci",
+            "identifier": "ghcr.io/ngrey9/anchorpulse:v1.1.0",
+            "runtimeHint": "docker",
+            "transport": {
+              "type": "stdio"
+            }
+          }
+        ]
       },
       "extensions": {
         "https://ai-catalog.org/extensions/policy-urls": {
