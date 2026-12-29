@@ -39,12 +39,16 @@ VIEWPORTS = [
 PAGES = ["index.html", "privacy.html", "terms.html", "refund.html"]
 
 EXPECTED_POLAR_LINKS = {
+    "https://buy.polar.sh/polar_cl_pU3ngu6wN1TKhyR8FjNNkXLnlZWBPOpqKQ74B48V3yM",
+    "https://buy.polar.sh/polar_cl_Q3N77m9KDWeIUmbHWWhPd9IZoivWlhNEWR94H0sZx3h",
+    "https://buy.polar.sh/polar_cl_ip6Q4liImTa6AukpEtmfyLCRT2JBkiQ6raHj50oRIyj",
     "https://buy.polar.sh/polar_cl_h5maDK7K2JyWm8ktN55I0OWttdWpZ0AmDSzwc0XtGQt",
     "https://buy.polar.sh/polar_cl_TtNUjskS84qjLJT0QkDkOc2zecuk8UCSAyBel0FlSPy",
     "https://buy.polar.sh/polar_cl_0mHchsCblpdbS93PtJCSiXGApQB9sij3iiEE23Hc6Et",
     "https://buy.polar.sh/polar_cl_xk6mV8sTK3shHiafTZmJAnRYEUAjFXegHNi6H2O7gVL",
     "https://buy.polar.sh/polar_cl_MEMuHSn6WPp6FbUtZcr0HiwLJ9Tx3j2Ts3VmF4XzAHy",
     "https://buy.polar.sh/polar_cl_6Gcbn4eWT1eNlTLQfqzgjVDH1lkpUSIHwB7PO0ttGcM",
+    "https://buy.polar.sh/polar_cl_RVO7fN4waq024PEGisT6WznCNQ334u5aE7qwk3HGJdU",
     "https://buy.polar.sh/polar_cl_vV6KFNoYWvdGcXVqilNfCjnJLKrsZ8iwToqFd4Xbio5",
     "https://buy.polar.sh/polar_cl_OsI3n70CNoIne0ShKTEuTAY51c4GJRxbO7FWF4e6LQK",
     "https://buy.polar.sh/polar_cl_rkZydixJXerDisAccHGmJJnWnSppFGsuSI5vt4eA1JU",
@@ -83,8 +87,8 @@ EXPECTED_CLOUDEXIT_LINKS = {
 EXPECTED_UPWORK_URL = "https://www.upwork.com/freelancers/~01cf418859265ced48"
 
 EXPECTED_FILTER_COUNTS = [
-    ("all", 21),
-    ("mcp-ai", 4),
+    ("all", 22),
+    ("mcp-ai", 5),
     ("eu-compliance", 4),
     ("devops-security", 4),
     ("saas-productivity", 4),
