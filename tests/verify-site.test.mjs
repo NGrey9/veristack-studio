@@ -1169,10 +1169,20 @@ test('AI Catalog discovery manifest (docs/.well-known/ai-catalog.json) conforms 
     assert.match(policyUrls.privacyPolicyUrl, /^https:\/\/ngrey9\.github\.io\/.+\/privacy\.html$/);
     assert.match(policyUrls.termsOfServiceUrl, /^https:\/\/ngrey9\.github\.io\/.+\/terms\.html$/);
 
+    assert.equal(entry.data.name, `io.github.NGrey9/${slug}`, `${entry.identifier}: data.name must match Official MCP Registry case-sensitive namespace`);
     if (slug === 'burnclamp') {
-      assert.equal(entry.data.name, 'io.github.ngrey9/burnclamp');
       assert.equal(entry.data.packages[0].registryType, 'oci');
       assert.equal(entry.data.packages[0].identifier, 'ghcr.io/ngrey9/burnclamp:v1.0.0');
+      assert.deepEqual(entry.data.packages[0].transport, { type: 'stdio' });
+    }
+    if (slug === 'dataexit-eu-act') {
+      assert.equal(entry.data.packages[0].registryType, 'oci');
+      assert.equal(entry.data.packages[0].identifier, 'ghcr.io/ngrey9/dataexit-eu-act:v1.0.1');
+      assert.deepEqual(entry.data.packages[0].transport, { type: 'stdio' });
+    }
+    if (slug === 'bugsnap-mcp') {
+      assert.equal(entry.data.packages[0].registryType, 'oci');
+      assert.equal(entry.data.packages[0].identifier, 'ghcr.io/ngrey9/bugsnap-mcp:v1.0.0');
       assert.deepEqual(entry.data.packages[0].transport, { type: 'stdio' });
     }
   }
