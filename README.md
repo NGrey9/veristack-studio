@@ -1,10 +1,10 @@
-# VeriStack Studio (`ngrey9-studio`) — Official Commercial Portal (`v1.10.0` / Studio Catalog v5)
+# VeriStack Studio (`ngrey9-studio`) — Official Commercial Portal (`v1.11.0` / Studio Catalog v5)
 
-Official static commercial portal, live Polar.sh storefront (**24/24 live USD checkouts `$9–$199`** across **11 live commercial product lines**: **ReqMCP Studio**, **MCPKit Pro `v1.1.0`**, **BurnClamp `v1.0.0`**, **CertCliff 2027**, **DataExit Kit**, **CRAGuard `v1.1.1`**, **EUFlow E-Invoice `v1.1.1`**, **VaultShield `1.0.0`**, **RunnerFuse `v1.2.0`**, **BugSnap MCP `v1.2.0`**, and **TagPulse `v1.2.0`**), **10 code-verified Dev.to Engineering Deep-Dives** (+ Bonus AI Verification Playbook), **CloudExit Radar** (`NGrey9/cloudexit-radar-amplify`) AWS Amplify Gen 2 showcase, complete **23 public GitHub repositories & 20 live GitHub Pages interactive sites** proof ledger, 4 Enterprise B2B 2-Stage Consulting Ladders (`$950–$3,000` Blueprint → `$4,500–$18,000` Rollout) with 60-second quantitative browser diagnostics, interactive scope estimator, and compliance legal center for **VeriStack Studio (`ngrey9-studio`)** — an independent technical studio based in Vietnam (UTC+07:00).
+Official static commercial portal, live Polar.sh storefront (**27/27 live USD checkouts `$9–$199`** across **12 live commercial product lines**: **PinFence `v1.0.0`**, **BurnClamp `v1.0.0`**, **ReqMCP Studio**, **MCPKit Pro `v1.1.0`**, **CertCliff 2027**, **DataExit Kit**, **CRAGuard `v1.1.1`**, **EUFlow E-Invoice `v1.1.1`**, **VaultShield `1.0.0`**, **RunnerFuse `v1.2.0`**, **BugSnap MCP `v1.2.0`**, and **TagPulse `v1.2.0`**), **6 active Official MCP Registry servers** (`io.github.NGrey9/*`), **10 code-verified Dev.to Engineering Deep-Dives** (+ Bonus AI Verification Playbook), **CloudExit Radar** (`NGrey9/cloudexit-radar-amplify`) AWS Amplify Gen 2 showcase, complete **24 public GitHub repositories & 21 live GitHub Pages interactive sites** proof ledger, 4 Enterprise B2B 2-Stage Consulting Ladders (`$950–$3,000` Blueprint → `$4,500–$18,000` Rollout) with 60-second quantitative browser diagnostics, interactive scope estimator, and compliance legal center for **VeriStack Studio (`ngrey9-studio`)** — an independent technical studio based in Vietnam (UTC+07:00).
 
 - **GitHub Pages Live URL:** `https://ngrey9.github.io/veristack-studio/`
 - **Repository:** `https://github.com/NGrey9/veristack-studio`
-- **Release Version:** `v1.10.0` (Studio Catalog v5 · 24/24 Polar.sh USD across 11 Commercial Lines + 10 Code-Verified Dev.to Engineering Deep-Dives)
+- **Release Version:** `v1.11.0` (Studio Catalog v5 · 27/27 Polar.sh USD across 12 Commercial Lines · 6 Active Official MCP Registry Servers + 10 Code-Verified Dev.to Engineering Deep-Dives)
 - **Publisher / Studio ID:** `VeriStack Studio (ngrey9-studio)`
 - **Direct Contact:** `nguyennhanqng123@gmail.com`
 - **GitHub Profile:** `https://github.com/NGrey9`
@@ -119,6 +119,15 @@ Designed as the official verified commercial domain for **Polar.sh**, **Enterpri
   - **BurnClamp Agency Chargeback — `$19` One-Time (`BCLAMP-AGENCY-`, 10 activations · `burnclamp-agency-v1.0.0.zip` `85,772 B`):** (`https://buy.polar.sh/polar_cl_Q3N77m9KDWeIUmbHWWhPd9IZoivWlhNEWR94H0sZx3h`)
   - **BurnClamp Startup FinOps & Compliance — `$39` One-Time (`BCLAMP-TEAM-`, 50 activations · `burnclamp-team-v1.0.0.zip` `90,428 B`):** (`https://buy.polar.sh/polar_cl_ip6Q4liImTa6AukpEtmfyLCRT2JBkiQ6raHj50oRIyj`)
 
+### 12. PinFence `v1.0.0` — Local-First MCP Tool-Poisoning Scanner & Cryptographic `mcp.lock.json` Verifier (Live Polar.sh)
+- **Live 4-Tab Offline Workbench & Docs:** `https://ngrey9.github.io/pinfence/` (Tool-Poisoning & Stealth-Unicode Tag-Block X-Ray, SHA-256 `mcp.lock.json` Rug-Pull Diff Simulator, 4-Profile Posture Customizer, Pro Pack Previewer)
+- **GitHub Repository:** `https://github.com/NGrey9/pinfence` · Release `v1.0.0` (`https://github.com/NGrey9/pinfence/releases/tag/v1.0.0`) · Official MCP Registry: `io.github.NGrey9/pinfence` (`ghcr.io/ngrey9/pinfence:v1.0.0`)
+- **Automated Verification:** `14/14 PASS` + Playwright Chromium Subpath Audit · `0` runtime dependencies (`Node 24`) · linear-time Unicode Tag-Block (`U+E0000..U+E007F`) & BiDi Trojan-Source decoder · SARIF 2.1.0 & CWE-1236 CSV · native `stdio` MCP server + non-root Alpine Docker.
+- **Pricing & Live Polar.sh Checkout Links (MIT Core `$0` Forever · Instant License Key + Reproducible `.zip` & `.sha256`):**
+  - **PinFence Solo Dev Pack — `$9` One-Time (`PINFENCE-SOLO-`, 3 activations · `pinfence-solo-v1.0.0.zip` `50,453 B`):** (`https://buy.polar.sh/polar_cl_6ZsPAeTxdSxqlsDZQqka8SQj1VO5V72cKOlgd416v9F`)
+  - **PinFence Agency Multi-Client Pack — `$19` One-Time (`PINFENCE-AGENCY-`, 10 activations · `pinfence-agency-v1.0.0.zip` `56,941 B`):** (`https://buy.polar.sh/polar_cl_spwlOO7c9KykPiw5nZLE6nKPKWGZaZMRt8OFu174XQh`)
+  - **PinFence Startup SecOps & CI Pack — `$39` One-Time (`PINFENCE-SECOPS-`, 50 activations · `pinfence-secops-v1.0.0.zip` `63,926 B`):** (`https://buy.polar.sh/polar_cl_bnJicFLUUQ6pU6x7XEK1E60Vbh9ctMMj5alEP2Hudxb`)
+
 ---
 
 ## Verified Engineering Deep-Dives (Dev.to · `@nhan_cua_chung_ta`)
@@ -127,16 +136,17 @@ Designed as the official verified commercial domain for **Polar.sh**, **Enterpri
 
 ---
 
-## All 23 Public GitHub Repositories & 20 Live GitHub Pages Sites (`HTTP 200`)
+## All 24 Public GitHub Repositories & 21 Live GitHub Pages Sites (`HTTP 200`)
 
-### Flagship Portal & 19 Interactive Product & Simulator Sites (20 Live Pages)
+### Flagship Portal & 20 Interactive Product & Simulator Sites (21 Live Pages)
 
 | # | Product / Repository | Version / License | Live GitHub Pages | Public GitHub Repository | Key Live Capability |
 |---|---|---|---|---|---|
-| 1 | **VeriStack Studio** | `v1.10.0` · MIT | `https://ngrey9.github.io/veristack-studio/` | `https://github.com/NGrey9/veristack-studio` | Flagship Studio Portal, 6-Tab Catalog (22 items), 24/24 Polar.sh USD Checkouts, 10 Dev.to Deep-Dives, Estimator & Legal Center |
+| 1 | **VeriStack Studio** | `v1.11.0` · MIT | `https://ngrey9.github.io/veristack-studio/` | `https://github.com/NGrey9/veristack-studio` | Flagship Studio Portal, 6-Tab Catalog (23 items), 27/27 Polar.sh USD Checkouts, 6 Active MCP Registry Servers, 10 Dev.to Deep-Dives, Estimator & Legal Center |
 | 2 | **ReqMCP Studio** | `v1.0.0` · MIT + Polar.sh | `https://ngrey9.github.io/reqmcp-studio/` | `https://github.com/NGrey9/reqmcp-studio` | 3-Tab Live MCP Playground + BigInt ROI + Polar.sh `$29`/`$49/yr` (`35/35`) |
 | 3 | **MCPKit Pro** | `v1.1.0` · Polar.sh (`$79`/`$199`) | `https://ngrey9.github.io/mcpkit-pro/` | `https://github.com/NGrey9/mcpkit-pro` | OAuth 2.1 RFC 9728 + Dual-Server MCP Starter Kit + Live Polar.sh (`19/19`, `0` deps) |
 | 4 | **BurnClamp** | `v1.0.0` · MIT + Polar.sh (`$9`/`$19`/`$39`) | `https://ngrey9.github.io/burnclamp/` | `https://github.com/NGrey9/burnclamp` | Local BYOK AI Agent & MCP FinOps Circuit-Breaker + MCP Bloat X-Ray + 4-Tab Offline Studio (`15/15`, `0` deps) |
+| 5 | **PinFence** | `v1.0.0` · MIT + Polar.sh (`$9`/`$19`/`$39`) | `https://ngrey9.github.io/pinfence/` | `https://github.com/NGrey9/pinfence` | Local MCP Tool-Poisoning Scanner, Unicode Tag-Block/BiDi Decoder, SARIF 2.1.0 & SHA-256 `mcp.lock.json` Verifier (`14/14`, `0` deps) |
 | 5 | **CertCliff 2027** | `v1.0.1` · MIT + Polar.sh (`$39`/`$129`) | `https://ngrey9.github.io/certcliff-2027/` | `https://github.com/NGrey9/certcliff-2027` | 15/03/2027 TLS SC-081v3 & Chrome 164+ P-256 CA Guard + GH Action + MCP (`10/10`) |
 | 6 | **DataExit Kit** | `v1.0.1` · MIT + Polar.sh (`$19`/`$79`/`$199`) | `https://ngrey9.github.io/dataexit-eu-act/` | `https://github.com/NGrey9/dataexit-eu-act` | 12/01/2027 EU Data Act Art. 29 Zero-Egress BigInt Auditor + MCP + n8n (`14/14`) |
 | 6 | **VaultShield** | `1.0.0` · MIT + Polar.sh (`$24`/`$49`) | `https://ngrey9.github.io/obsidian-vaultshield/` | `https://github.com/NGrey9/obsidian-vaultshield` | Local-First Obsidian Secret & PII Redactor + Pro License Key (Desktop + Mobile, `0` telemetry) |

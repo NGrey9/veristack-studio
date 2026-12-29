@@ -20,10 +20,16 @@ const ALL_DOCS_FILES = [...HTML_FILES, 'styles.css', 'app.js'];
 const EXPECTED_STRICT_CSP =
   "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none';";
 
-// All 24 live authorized Polar.sh checkout links for VeriStack Studio (ngrey9-studio) across 11 commercial lines:
-// BurnClamp ($9/$19/$39) + ReqMCP ($29/$49/yr) + MCPKit Pro ($79/$199) + CertCliff 2027 ($39/$129)
+// All 27 live authorized Polar.sh checkout links for VeriStack Studio (ngrey9-studio) across 12 commercial lines:
+// PinFence ($9/$19/$39) + BurnClamp ($9/$19/$39) + ReqMCP ($29/$49/yr) + MCPKit Pro ($79/$199) + CertCliff 2027 ($39/$129)
 // + DataExit Kit ($19/$79/$199) + CRAGuard ($49/$149) + EUFlow E-Invoice ($49/$149) + VaultShield ($24/$49)
 // + RunnerFuse ($39/$129) + BugSnap MCP ($29/$99) + TagPulse ($49/$149).
+const POLAR_PINFENCE_SOLO =
+  'https://buy.polar.sh/polar_cl_6ZsPAeTxdSxqlsDZQqka8SQj1VO5V72cKOlgd416v9F';
+const POLAR_PINFENCE_AGENCY =
+  'https://buy.polar.sh/polar_cl_spwlOO7c9KykPiw5nZLE6nKPKWGZaZMRt8OFu174XQh';
+const POLAR_PINFENCE_SECOPS =
+  'https://buy.polar.sh/polar_cl_bnJicFLUUQ6pU6x7XEK1E60Vbh9ctMMj5alEP2Hudxb';
 const POLAR_BURNCLAMP_SOLO =
   'https://buy.polar.sh/polar_cl_pU3ngu6wN1TKhyR8FjNNkXLnlZWBPOpqKQ74B48V3yM';
 const POLAR_BURNCLAMP_AGENCY =
@@ -74,6 +80,9 @@ const POLAR_TAGPULSE_AGENCY =
   'https://buy.polar.sh/polar_cl_PBHQyF7ZSez45sKAUj06dDtk0m89eWWzRX3ok1ukK6J';
 
 const ALLOWED_POLAR_CHECKOUT_URLS = new Set([
+  POLAR_PINFENCE_SOLO,
+  POLAR_PINFENCE_AGENCY,
+  POLAR_PINFENCE_SECOPS,
   POLAR_BURNCLAMP_SOLO,
   POLAR_BURNCLAMP_AGENCY,
   POLAR_BURNCLAMP_TEAM,
@@ -137,8 +146,9 @@ const ALLOWED_DEVTO_URLS = new Set([
 const CLOUDEXIT_RADAR_REPO_URL = 'https://github.com/NGrey9/cloudexit-radar-amplify';
 const CLOUDEXIT_RADAR_PAGES_URL = 'https://ngrey9.github.io/cloudexit-radar-amplify/';
 
-const EXPECTED_23_PUBLIC_REPOS = [
+const EXPECTED_24_PUBLIC_REPOS = [
   'https://github.com/NGrey9/veristack-studio',
+  'https://github.com/NGrey9/pinfence',
   'https://github.com/NGrey9/burnclamp',
   'https://github.com/NGrey9/reqmcp-studio',
   'https://github.com/NGrey9/mcpkit-pro',
@@ -163,8 +173,9 @@ const EXPECTED_23_PUBLIC_REPOS = [
   'https://github.com/NGrey9/idemgate-knolo',
 ];
 
-const EXPECTED_20_LIVE_PAGES = [
+const EXPECTED_21_LIVE_PAGES = [
   'https://ngrey9.github.io/veristack-studio/',
+  'https://ngrey9.github.io/pinfence/',
   'https://ngrey9.github.io/burnclamp/',
   'https://ngrey9.github.io/reqmcp-studio/',
   'https://ngrey9.github.io/mcpkit-pro/',
@@ -454,32 +465,36 @@ test('Zero placeholders, zero local workspace leaks, and zero fabricated claims'
   }
 });
 
-test('Studio Catalog v5 (v1.10.0) verifies all 23 Public Repos, 20 Live Pages, 6 Category Filters, Showcases, 24/24 Live Polar.sh Checkouts, 10 Dev.to Deep-Dives, CloudExit Radar Showcase, and #services', () => {
+test('Studio Catalog v5 (v1.11.0) verifies all 24 Public Repos, 21 Live Pages, 6 Category Filters, Showcases, 27/27 Live Polar.sh Checkouts, 10 Dev.to Deep-Dives, CloudExit Radar Showcase, and #services', () => {
   const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
   const readmeMd = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   const privacyHtml = fs.readFileSync(path.join(DOCS_DIR, 'privacy.html'), 'utf8');
   const termsHtml = fs.readFileSync(path.join(DOCS_DIR, 'terms.html'), 'utf8');
   const refundHtml = fs.readFileSync(path.join(DOCS_DIR, 'refund.html'), 'utf8');
 
-  // 1. All 23 public GitHub repos & all 20 live GitHub Pages URLs MUST be linked in docs/index.html
-  assert.equal(EXPECTED_23_PUBLIC_REPOS.length, 23);
-  assert.equal(EXPECTED_20_LIVE_PAGES.length, 20);
+  // 1. All 24 public GitHub repos & all 21 live GitHub Pages URLs MUST be linked in docs/index.html
+  assert.equal(EXPECTED_24_PUBLIC_REPOS.length, 24);
+  assert.equal(EXPECTED_21_LIVE_PAGES.length, 21);
 
-  for (const repoUrl of EXPECTED_23_PUBLIC_REPOS) {
+  for (const repoUrl of EXPECTED_24_PUBLIC_REPOS) {
     assert.ok(indexHtml.includes(`href="${repoUrl}"`), `docs/index.html missing public repo href="${repoUrl}"`);
   }
-  for (const pageUrl of EXPECTED_20_LIVE_PAGES) {
+  for (const pageUrl of EXPECTED_21_LIVE_PAGES) {
     assert.ok(indexHtml.includes(`href="${pageUrl}"`), `docs/index.html missing live GitHub Pages href="${pageUrl}"`);
   }
 
   // Extra verified release, checkout, legal & profile anchors
   for (const extraUrl of [
+    'https://github.com/NGrey9/pinfence/releases/tag/v1.0.0',
     'https://github.com/NGrey9/burnclamp/releases/tag/v1.0.0',
     'https://github.com/NGrey9/reqmcp-studio/releases/tag/v1.0.0',
     'https://github.com/NGrey9/bugsnap-mcp/releases/tag/v1.0.0',
     'https://github.com/NGrey9/obsidian-vaultshield/releases/tag/1.0.0',
     'https://ngrey9.github.io/tagpulse/privacy.html',
     'https://ngrey9.github.io/jira-worklog-pulse/security.html',
+    POLAR_PINFENCE_SOLO,
+    POLAR_PINFENCE_AGENCY,
+    POLAR_PINFENCE_SECOPS,
     POLAR_BURNCLAMP_SOLO,
     POLAR_BURNCLAMP_AGENCY,
     POLAR_BURNCLAMP_TEAM,
@@ -524,22 +539,29 @@ test('Studio Catalog v5 (v1.10.0) verifies all 23 Public Repos, 20 Live Pages, 6
     assert.equal(upworkHref, EXPECTED_UPWORK_URL, `Upwork URL drift detected: ${upworkHref}`);
   }
 
-  // 2. Verify all 24/24 live Polar.sh checkout links and zero unauthorized Polar links
+  // 2. Verify all 27/27 live Polar.sh checkout links and zero unauthorized Polar links
   const allPolarLinks = [...indexHtml.matchAll(/https:\/\/buy\.polar\.sh\/[^\s"']+/g)].map((m) => m[0]);
   const uniquePolarLinks = new Set(allPolarLinks);
   assert.equal(
     uniquePolarLinks.size,
-    24,
-    `Expected exactly 24 unique Polar.sh checkout links, found ${uniquePolarLinks.size}`
+    27,
+    `Expected exactly 27 unique Polar.sh checkout links, found ${uniquePolarLinks.size}`
   );
   assert.deepEqual(
     uniquePolarLinks,
     ALLOWED_POLAR_CHECKOUT_URLS,
-    'Polar.sh checkout links on docs/index.html must match the exact 24 authorized URLs'
+    'Polar.sh checkout links on docs/index.html must match the exact 27 authorized URLs'
   );
   for (const polarUrl of ALLOWED_POLAR_CHECKOUT_URLS) {
     assert.ok(readmeMd.includes(polarUrl), `README.md missing live Polar.sh checkout URL ${polarUrl}`);
   }
+
+  const pinfenceSpotlightMatch = indexHtml.match(/<article class="spotlight-card" id="pinfence">([\s\S]*?)<\/article>/);
+  assert.ok(pinfenceSpotlightMatch, 'docs/index.html missing #pinfence spotlight card');
+  assert.ok(pinfenceSpotlightMatch[1].includes('href="https://ngrey9.github.io/pinfence/"'), '#pinfence missing live workbench link');
+  assert.ok(pinfenceSpotlightMatch[1].includes(`href="${POLAR_PINFENCE_SOLO}"`), '#pinfence missing Solo $9 link');
+  assert.ok(pinfenceSpotlightMatch[1].includes(`href="${POLAR_PINFENCE_AGENCY}"`), '#pinfence missing Agency $19 link');
+  assert.ok(pinfenceSpotlightMatch[1].includes(`href="${POLAR_PINFENCE_SECOPS}"`), '#pinfence missing SecOps $39 link');
 
   const burnclampSpotlightMatch = indexHtml.match(/<article class="spotlight-card" id="burnclamp">([\s\S]*?)<\/article>/);
   assert.ok(burnclampSpotlightMatch, 'docs/index.html missing #burnclamp spotlight card');
@@ -678,7 +700,8 @@ test('Studio Catalog v5 (v1.10.0) verifies all 23 Public Repos, 20 Live Pages, 6
     'VeriStack Studio',
     'ngrey9-studio',
     'Studio Catalog v5',
-    'v1.10.0',
+    'v1.11.0',
+    'PinFence',
     'BurnClamp',
     'Verified Engineering Deep-Dives',
     'Read Technical Deep-Dive →',
@@ -697,9 +720,9 @@ test('Studio Catalog v5 (v1.10.0) verifies all 23 Public Repos, 20 Live Pages, 6
     '$129',
     '$149',
     '$199',
-    '23 Live Repos',
-    '20 Live Pages',
-    '24 Polar.sh USD',
+    '24 Live Repos',
+    '21 Live Pages',
+    '27 Polar.sh USD',
     'Competition &amp; Open-Source Engineering Showcases',
     '60-Second Quantitative Diagnostics',
     'EN 16931',
@@ -721,12 +744,20 @@ test('Studio Catalog v5 (v1.10.0) verifies all 23 Public Repos, 20 Live Pages, 6
     assert.ok(indexHtml.includes(expected), `docs/index.html missing required content: ${expected}`);
   }
 
-  // 4. Verify all 23 Open-Source Proof rows inside #open-source (20 Pages repos + 3 Full-Stack Showcases)
+  // 4. Verify all 24 Open-Source Proof rows inside #open-source (21 Pages repos + 3 Full-Stack Showcases)
   const ossRows = [...indexHtml.matchAll(/<article class="oss-row[^"]*">([\s\S]*?)<\/article>/g)];
-  assert.equal(ossRows.length, 23, `Expected 23 public repo rows in #open-source, found ${ossRows.length}`);
+  assert.equal(ossRows.length, 24, `Expected 24 public repo rows in #open-source, found ${ossRows.length}`);
 
   const expectedOssRows = [
     ['VeriStack Studio', ['https://ngrey9.github.io/veristack-studio/', 'https://github.com/NGrey9/veristack-studio']],
+    [
+      'PinFence',
+      [
+        'https://ngrey9.github.io/pinfence/',
+        'https://github.com/NGrey9/pinfence',
+        'https://github.com/NGrey9/pinfence/releases/tag/v1.0.0',
+      ],
+    ],
     [
       'BurnClamp',
       [
@@ -813,7 +844,7 @@ test('Studio Catalog v5 (v1.10.0) verifies all 23 Public Repos, 20 Live Pages, 6
   assert.deepEqual(filterMatches, expectedFilters, `Expected exact 6 category filters ${expectedFilters.join(', ')}`);
 
   const cardBlocks = [...indexHtml.matchAll(/<article class="system-card" data-category="([^"]+)">([\s\S]*?)<\/article>/g)];
-  assert.equal(cardBlocks.length, 22, `Expected 22 catalog cards in #systems, found ${cardBlocks.length}`);
+  assert.equal(cardBlocks.length, 23, `Expected 23 catalog cards in #systems, found ${cardBlocks.length}`);
 
   const categoryCounts = new Map();
   for (const [, cat, body] of cardBlocks) {
@@ -824,11 +855,23 @@ test('Studio Catalog v5 (v1.10.0) verifies all 23 Public Repos, 20 Live Pages, 6
       assert.ok(body.includes('href="#mcpkit-pro"'), 'MCPKit Pro system card missing #mcpkit-pro purchase link');
     }
   }
-  assert.equal(categoryCounts.get('mcp-ai'), 5);
+  assert.equal(categoryCounts.get('mcp-ai'), 6);
   assert.equal(categoryCounts.get('eu-compliance'), 4);
   assert.equal(categoryCounts.get('devops-security'), 4);
   assert.equal(categoryCounts.get('saas-productivity'), 4);
   assert.equal(categoryCounts.get('showcase'), 5);
+
+  const pinfenceCard = cardBlocks.find(([, cat, body]) => cat === 'mcp-ai' && body.includes('<h3>PinFence</h3>'));
+  assert.ok(
+    pinfenceCard &&
+      pinfenceCard[2].includes(`href="${POLAR_PINFENCE_SOLO}"`) &&
+      pinfenceCard[2].includes('Solo $9 ↗') &&
+      pinfenceCard[2].includes(`href="${POLAR_PINFENCE_AGENCY}"`) &&
+      pinfenceCard[2].includes('Agency $19 ↗') &&
+      pinfenceCard[2].includes(`href="${POLAR_PINFENCE_SECOPS}"`) &&
+      pinfenceCard[2].includes('SecOps $39 ↗'),
+    'PinFence catalog card missing live Solo $9 / Agency $19 / SecOps $39 Polar.sh buttons'
+  );
 
   const burnclampCard = cardBlocks.find(([, cat, body]) => cat === 'mcp-ai' && body.includes('<h3>BurnClamp</h3>'));
   assert.ok(
@@ -996,13 +1039,14 @@ test('Studio Catalog v5 (v1.10.0) verifies all 23 Public Repos, 20 Live Pages, 6
     assert.ok(html.includes('VeriStack Studio (ngrey9-studio)'), `docs/${label}: missing VeriStack Studio (ngrey9-studio)`);
     assert.ok(html.includes('nguyennhanqng123@gmail.com'), `docs/${label}: missing real email`);
     assert.ok(html.includes('Polar.sh'), `docs/${label}: missing Polar.sh Merchant of Record notice`);
+    assert.ok(html.includes('PinFence'), `docs/${label}: missing PinFence product coverage`);
     assert.ok(html.includes('BurnClamp'), `docs/${label}: missing BurnClamp product coverage`);
     assert.ok(html.includes('VaultShield'), `docs/${label}: missing VaultShield product coverage`);
     assert.ok(html.includes('RunnerFuse'), `docs/${label}: missing RunnerFuse product coverage`);
     assert.ok(html.includes('BugSnap MCP'), `docs/${label}: missing BugSnap MCP product coverage`);
     assert.ok(html.includes('TagPulse'), `docs/${label}: missing TagPulse product coverage`);
   }
-  assert.ok(termsHtml.includes('24 Live Products'), 'docs/terms.html: missing 24 Live Products heading');
+  assert.ok(termsHtml.includes('27 Live Products'), 'docs/terms.html: missing 27 Live Products heading');
   assert.ok(refundHtml.includes('14 calendar days'), 'docs/refund.html: missing 14 calendar days refund policy');
   assert.ok(refundHtml.includes('Merchant of Record'), 'docs/refund.html: missing Merchant of Record wording');
 });
@@ -1081,7 +1125,7 @@ test('Interactive Scope Estimator enforces Enterprise 2-Stage pricing bounds, mi
   assert.ok(brief.includes('https://www.upwork.com/freelancers/~01cf418859265ced48'));
 });
 
-test('AI Catalog discovery manifest (docs/.well-known/ai-catalog.json) conforms to AI Catalog v0.9 RC & lists all 7 verified MCP repos', () => {
+test('AI Catalog discovery manifest (docs/.well-known/ai-catalog.json) conforms to AI Catalog v0.9 RC & lists all 8 verified MCP repos (6 live OCI)', () => {
   const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
   assert.ok(
     indexHtml.includes('<link rel="ai-catalog" href="./.well-known/ai-catalog.json" type="application/ai-catalog+json">'),
@@ -1101,10 +1145,11 @@ test('AI Catalog discovery manifest (docs/.well-known/ai-catalog.json) conforms 
   assert.equal(catalog.host.documentationUrl, 'https://ngrey9.github.io/veristack-studio/');
   assert.equal(catalog.host.logoUrl, 'https://ngrey9.github.io/veristack-studio/favicon.svg');
 
-  assert.ok(Array.isArray(catalog.entries) && catalog.entries.length === 7, `Expected 7 MCP catalog entries, got ${catalog.entries?.length}`);
+  assert.ok(Array.isArray(catalog.entries) && catalog.entries.length === 8, `Expected 8 MCP catalog entries, got ${catalog.entries?.length}`);
 
   const expectedRepos = new Map([
     ['burnclamp', { repo: 'https://github.com/NGrey9/burnclamp', pages: 'https://ngrey9.github.io/burnclamp/' }],
+    ['pinfence', { repo: 'https://github.com/NGrey9/pinfence', pages: 'https://ngrey9.github.io/pinfence/' }],
     ['dataexit-eu-act', { repo: 'https://github.com/NGrey9/dataexit-eu-act', pages: 'https://ngrey9.github.io/dataexit-eu-act/' }],
     ['bugsnap-mcp', { repo: 'https://github.com/NGrey9/bugsnap-mcp', pages: 'https://ngrey9.github.io/bugsnap-mcp/' }],
     ['certcliff-2027', { repo: 'https://github.com/NGrey9/certcliff-2027', pages: 'https://ngrey9.github.io/certcliff-2027/' }],
@@ -1173,6 +1218,11 @@ test('AI Catalog discovery manifest (docs/.well-known/ai-catalog.json) conforms 
     if (slug === 'burnclamp') {
       assert.equal(entry.data.packages[0].registryType, 'oci');
       assert.equal(entry.data.packages[0].identifier, 'ghcr.io/ngrey9/burnclamp:v1.0.0');
+      assert.deepEqual(entry.data.packages[0].transport, { type: 'stdio' });
+    }
+    if (slug === 'pinfence') {
+      assert.equal(entry.data.packages[0].registryType, 'oci');
+      assert.equal(entry.data.packages[0].identifier, 'ghcr.io/ngrey9/pinfence:v1.0.0');
       assert.deepEqual(entry.data.packages[0].transport, { type: 'stdio' });
     }
     if (slug === 'dataexit-eu-act') {

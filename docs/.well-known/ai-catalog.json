@@ -71,6 +71,70 @@
       }
     },
     {
+      "identifier": "urn:air:ngrey9.github.io:pinfence:mcp",
+      "displayName": "PinFence MCP Server",
+      "type": "application/mcp-server-card+json",
+      "version": "1.0.0",
+      "description": "Local-first zero-dependency Node 24 MCP tool-poisoning scanner, stealth Unicode Tag-Block & BiDi Trojan-Source decoder, SARIF 2.1.0 exporter, and cryptographic SHA-256 mcp.lock.json rug-pull verifier over stdio MCP.",
+      "tags": [
+        "mcp",
+        "mcp-security",
+        "tool-poisoning",
+        "rug-pull",
+        "unicode-tag-block",
+        "sarif",
+        "appsec",
+        "local-first",
+        "mit"
+      ],
+      "publisher": {
+        "identifier": "https://ngrey9.github.io/veristack-studio/",
+        "displayName": "VeriStack Studio",
+        "identityType": "url"
+      },
+      "updatedAt": "2026-12-29T12:28:32Z",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+        "name": "io.github.NGrey9/pinfence",
+        "title": "PinFence",
+        "description": "Local MCP tool-poisoning scanner, stealth-Unicode decoder & cryptographic mcp.lock.json verifier.",
+        "version": "1.0.0",
+        "websiteUrl": "https://ngrey9.github.io/pinfence/",
+        "repository": {
+          "url": "https://github.com/NGrey9/pinfence",
+          "source": "github",
+          "id": "1516581577"
+        },
+        "packages": [
+          {
+            "registryType": "oci",
+            "identifier": "ghcr.io/ngrey9/pinfence:v1.0.0",
+            "runtimeHint": "docker",
+            "transport": {
+              "type": "stdio"
+            }
+          }
+        ]
+      },
+      "extensions": {
+        "https://ai-catalog.org/extensions/policy-urls": {
+          "privacyPolicyUrl": "https://ngrey9.github.io/pinfence/privacy.html",
+          "termsOfServiceUrl": "https://ngrey9.github.io/pinfence/terms.html"
+        },
+        "https://ai-catalog.org/extensions/metadata": {
+          "license": "MIT",
+          "transport": "stdio",
+          "repositoryUrl": "https://github.com/NGrey9/pinfence",
+          "websiteUrl": "https://ngrey9.github.io/pinfence/",
+          "tools": [
+            "pinfence_scan_manifest",
+            "pinfence_pin_lockfile",
+            "pinfence_verify_lockfile"
+          ]
+        }
+      }
+    },
+    {
       "identifier": "urn:air:ngrey9.github.io:dataexit-eu-act:mcp",
       "displayName": "DataExit Kit MCP Server",
       "type": "application/mcp-server-card+json",
