@@ -1,10 +1,10 @@
-# VeriStack Studio (`ngrey9-studio`) — Official Commercial Portal (`v1.12.0` / Studio Catalog v5)
+# VeriStack Studio (`ngrey9-studio`) — Official Commercial Portal (`v1.13.0` / Studio Catalog v5)
 
-Official static commercial portal, live Polar.sh storefront (**31/31 live USD checkouts `$9–$199`** across **13 live commercial product lines + `$49` All-in-One Bundle**: **HookGuard `v1.0.0`**, **PinFence `v1.0.0`**, **BurnClamp `v1.0.0`**, **ReqMCP Studio**, **MCPKit Pro `v1.1.0`**, **CertCliff 2027**, **DataExit Kit**, **CRAGuard `v1.1.1`**, **EUFlow E-Invoice `v1.1.1`**, **VaultShield `1.0.0`**, **RunnerFuse `v1.2.0`**, **BugSnap MCP `v1.2.0`**, and **TagPulse `v1.2.0`**), **7 active Official MCP Registry servers** (`io.github.NGrey9/*`), **10 code-verified Dev.to Engineering Deep-Dives** (+ Bonus AI Verification Playbook), **CloudExit Radar** (`NGrey9/cloudexit-radar-amplify`) AWS Amplify Gen 2 showcase, complete **25 public GitHub repositories & 22 live GitHub Pages interactive sites** proof ledger, 4 Enterprise B2B 2-Stage Consulting Ladders (`$950–$3,000` Blueprint → `$4,500–$18,000` Rollout) with 60-second quantitative browser diagnostics, interactive scope estimator, and compliance legal center for **VeriStack Studio (`ngrey9-studio`)** — an independent technical studio based in Vietnam (UTC+07:00).
+Official static commercial portal, live Polar.sh storefront (**34/34 live USD checkouts `$9–$199`** across **14 live commercial product lines + `$49` All-in-One Bundle**: **RowFence `v1.0.0`**, **HookGuard `v1.0.0`**, **PinFence `v1.0.0`**, **BurnClamp `v1.0.0`**, **ReqMCP Studio**, **MCPKit Pro `v1.1.0`**, **CertCliff 2027**, **DataExit Kit**, **CRAGuard `v1.1.1`**, **EUFlow E-Invoice `v1.1.1`**, **VaultShield `1.0.0`**, **RunnerFuse `v1.2.0`**, **BugSnap MCP `v1.2.0`**, and **TagPulse `v1.2.0`**), **8 active Official MCP Registry servers** (`io.github.NGrey9/*`), **10 code-verified Dev.to Engineering Deep-Dives** (+ Bonus AI Verification Playbook), **CloudExit Radar** (`NGrey9/cloudexit-radar-amplify`) AWS Amplify Gen 2 showcase, complete **26 public GitHub repositories & 23 live GitHub Pages interactive sites** proof ledger, 4 Enterprise B2B 2-Stage Consulting Ladders (`$950–$3,000` Blueprint → `$4,500–$18,000` Rollout) with 60-second quantitative browser diagnostics, interactive scope estimator, and compliance legal center for **VeriStack Studio (`ngrey9-studio`)** — an independent technical studio based in Vietnam (UTC+07:00).
 
 - **GitHub Pages Live URL:** `https://ngrey9.github.io/veristack-studio/`
 - **Repository:** `https://github.com/NGrey9/veristack-studio`
-- **Release Version:** `v1.12.0` (Studio Catalog v5 · 31/31 Polar.sh USD across 13 Commercial Lines + $49 Bundle · 7 Active Official MCP Registry Servers + 10 Code-Verified Dev.to Engineering Deep-Dives)
+- **Release Version:** `v1.13.0` (Studio Catalog v5 · 34/34 Polar.sh USD across 14 Commercial Lines + $49 Bundle · 8 Active Official MCP Registry Servers + 10 Code-Verified Dev.to Engineering Deep-Dives)
 - **Publisher / Studio ID:** `VeriStack Studio (ngrey9-studio)`
 - **Direct Contact:** `nguyennhanqng123@gmail.com`
 - **GitHub Profile:** `https://github.com/NGrey9`
@@ -142,6 +142,15 @@ Designed as the official verified commercial domain for **Polar.sh**, **Enterpri
   - **HookGuard Agency Multi-Client Pack — `$19` One-Time (`HGUARD-AGENCY-`, 10 activations · `hookguard-agency-v1.0.0.zip` `49,313 B`):** (`https://buy.polar.sh/polar_cl_duoVpgA2BjqWziYoAp2i1WjfDuYfGk7MzcrnY4VG8y6`)
   - **HookGuard Startup CI & Compliance Pack — `$39` One-Time (`HGUARD-TEAM-`, 50 activations · `hookguard-team-v1.0.0.zip` `53,966 B`):** (`https://buy.polar.sh/polar_cl_uolJvjcmuBO3twa6qvjjBTvs0hTohrnmh8tFA1wk5xr`)
 
+### 14. RowFence `v1.0.0` — Local-First PostgreSQL & Supabase RLS Policy Auditor, Multi-Tenant Access Matrix & pgTAP Generator (Live Polar.sh)
+- **Live 4-Tab Offline Workbench & Docs:** `https://ngrey9.github.io/rowfence/` (SQL & Migration Auditor, 4×4 Multi-Tenant Access Matrix Simulator, Auto-Fix SQL & pgTAP Generator, Customizable Plans)
+- **GitHub Repository:** `https://github.com/NGrey9/rowfence` · Release `v1.0.0` (`https://github.com/NGrey9/rowfence/releases/tag/v1.0.0`) · Official MCP Registry: `io.github.NGrey9/rowfence` (`ghcr.io/ngrey9/rowfence:v1.0.0`)
+- **Automated Verification:** `18/18 PASS` + Playwright Chromium Subpath Audit · `0` runtime dependencies (`Node 24`) · linear-time `O(n)` SQL lexer/parser (12 `RF-RLS-*` & `RF-MIG-*` rules, SARIF 2.1.0 & CWE-1236 CSV) · 4×4 tenant isolation simulator · auto-fix SQL & runnable pgTAP generator · native `stdio` MCP server + non-root Alpine Docker.
+- **Pricing & Live Polar.sh Checkout Links (MIT Core `$0` Forever · Instant License Key + Reproducible `.zip` & `.sha256`):**
+  - **RowFence Solo Indie Dev Pack — `$9` One-Time (`RFENCE-SOLO-`, 3 activations · `rowfence-solo-v1.0.0.zip` `55,059 B`):** (`https://buy.polar.sh/polar_cl_OVNEGzC96d6FzcPV8SMUrbC2HaRVMhDSrXB7L2Rpz8g`)
+  - **RowFence Agency Multi-Client Pack — `$19` One-Time (`RFENCE-AGENCY-`, 10 activations · `rowfence-agency-v1.0.0.zip` `61,809 B`):** (`https://buy.polar.sh/polar_cl_X941p5Y3WvmzkG0mow3hwUTpqdRVya0BnrQSc0FRfWF`)
+  - **RowFence Startup CI & SOC 2 Pack — `$39` One-Time (`RFENCE-TEAM-`, 50 activations · `rowfence-team-v1.0.0.zip` `69,536 B`):** (`https://buy.polar.sh/polar_cl_RpetNsleWCiEJzyfABqnu1jQrxXwTN5oM3pLE2R9dO5`)
+
 ---
 
 ## Verified Engineering Deep-Dives (Dev.to · `@nhan_cua_chung_ta`)
@@ -150,14 +159,15 @@ Designed as the official verified commercial domain for **Polar.sh**, **Enterpri
 
 ---
 
-## All 25 Public GitHub Repositories & 22 Live GitHub Pages Sites (`HTTP 200`)
+## All 26 Public GitHub Repositories & 23 Live GitHub Pages Sites (`HTTP 200`)
 
-### Flagship Portal & 21 Interactive Product & Simulator Sites (22 Live Pages)
+### Flagship Portal & 22 Interactive Product & Simulator Sites (23 Live Pages)
 
 | # | Product / Repository | Version / License | Live GitHub Pages | Public GitHub Repository | Key Live Capability |
 |---|---|---|---|---|---|
-| 1 | **VeriStack Studio** | `v1.12.0` · MIT | `https://ngrey9.github.io/veristack-studio/` | `https://github.com/NGrey9/veristack-studio` | Flagship Studio Portal, 6-Tab Catalog (24 items), 31/31 Polar.sh USD Checkouts, 7 Active MCP Registry Servers, 10 Dev.to Deep-Dives, Estimator & Legal Center |
-| 2 | **HookGuard** | `v1.0.0` · MIT + Polar.sh (`$9`/`$19`/`$39`) | `https://ngrey9.github.io/hookguard/` | `https://github.com/NGrey9/hookguard` | Local 7-Scheme Webhook Signature Verifier, `O(n)` Static Handler Auditor (SARIF 2.1.0), Loopback Chaos Runner & `stdio` MCP (`27/27`, `0` deps) |
+| 1 | **VeriStack Studio** | `v1.13.0` · MIT | `https://ngrey9.github.io/veristack-studio/` | `https://github.com/NGrey9/veristack-studio` | Flagship Studio Portal, 6-Tab Catalog (25 items), 34/34 Polar.sh USD Checkouts, 8 Active MCP Registry Servers, 10 Dev.to Deep-Dives, Estimator & Legal Center |
+| 2 | **RowFence** | `v1.0.0` · MIT + Polar.sh (`$9`/`$19`/`$39`) | `https://ngrey9.github.io/rowfence/` | `https://github.com/NGrey9/rowfence` | Local PostgreSQL & Supabase RLS Policy Auditor (12 rules, SARIF 2.1.0), 4×4 Multi-Tenant Matrix, Auto-Fix SQL & pgTAP Generator + `stdio` MCP (`18/18`, `0` deps) |
+| 3 | **HookGuard** | `v1.0.0` · MIT + Polar.sh (`$9`/`$19`/`$39`) | `https://ngrey9.github.io/hookguard/` | `https://github.com/NGrey9/hookguard` | Local 7-Scheme Webhook Signature Verifier, `O(n)` Static Handler Auditor (SARIF 2.1.0), Loopback Chaos Runner & `stdio` MCP (`27/27`, `0` deps) |
 | 2 | **ReqMCP Studio** | `v1.0.0` · MIT + Polar.sh | `https://ngrey9.github.io/reqmcp-studio/` | `https://github.com/NGrey9/reqmcp-studio` | 3-Tab Live MCP Playground + BigInt ROI + Polar.sh `$29`/`$49/yr` (`35/35`) |
 | 3 | **MCPKit Pro** | `v1.1.0` · Polar.sh (`$79`/`$199`) | `https://ngrey9.github.io/mcpkit-pro/` | `https://github.com/NGrey9/mcpkit-pro` | OAuth 2.1 RFC 9728 + Dual-Server MCP Starter Kit + Live Polar.sh (`19/19`, `0` deps) |
 | 4 | **BurnClamp** | `v1.0.0` · MIT + Polar.sh (`$9`/`$19`/`$39`) | `https://ngrey9.github.io/burnclamp/` | `https://github.com/NGrey9/burnclamp` | Local BYOK AI Agent & MCP FinOps Circuit-Breaker + MCP Bloat X-Ray + 4-Tab Offline Studio (`15/15`, `0` deps) |

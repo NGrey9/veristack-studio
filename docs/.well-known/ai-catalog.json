@@ -8,6 +8,71 @@
   },
   "entries": [
     {
+      "identifier": "urn:air:ngrey9.github.io:rowfence:mcp",
+      "displayName": "RowFence MCP Server",
+      "type": "application/mcp-server-card+json",
+      "version": "1.0.0",
+      "description": "Local-first zero-dependency Node 24 linear-time PostgreSQL & Supabase Row-Level Security (RLS) auditor (12 rules, SARIF 2.1.0 & CWE-1236 CSV), 4x4 multi-tenant access matrix simulator, and auto-fix SQL + pgTAP test generator over stdio MCP.",
+      "tags": [
+        "mcp",
+        "postgresql",
+        "supabase",
+        "rls",
+        "row-level-security",
+        "pgtap",
+        "sarif",
+        "appsec",
+        "local-first",
+        "mit"
+      ],
+      "publisher": {
+        "identifier": "https://ngrey9.github.io/veristack-studio/",
+        "displayName": "VeriStack Studio",
+        "identityType": "url"
+      },
+      "updatedAt": "2026-12-29T14:25:00Z",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+        "name": "io.github.NGrey9/rowfence",
+        "title": "RowFence",
+        "description": "Local PostgreSQL & Supabase RLS auditor, multi-tenant matrix simulator & pgTAP test generator.",
+        "version": "1.0.0",
+        "websiteUrl": "https://ngrey9.github.io/rowfence/",
+        "repository": {
+          "url": "https://github.com/NGrey9/rowfence",
+          "source": "github",
+          "id": "1516737436"
+        },
+        "packages": [
+          {
+            "registryType": "oci",
+            "identifier": "ghcr.io/ngrey9/rowfence:v1.0.0",
+            "runtimeHint": "docker",
+            "transport": {
+              "type": "stdio"
+            }
+          }
+        ]
+      },
+      "extensions": {
+        "https://ai-catalog.org/extensions/policy-urls": {
+          "privacyPolicyUrl": "https://ngrey9.github.io/rowfence/privacy.html",
+          "termsOfServiceUrl": "https://ngrey9.github.io/rowfence/terms.html"
+        },
+        "https://ai-catalog.org/extensions/metadata": {
+          "license": "MIT",
+          "transport": "stdio",
+          "repositoryUrl": "https://github.com/NGrey9/rowfence",
+          "websiteUrl": "https://ngrey9.github.io/rowfence/",
+          "tools": [
+            "rowfence_audit_sql",
+            "rowfence_simulate_matrix",
+            "rowfence_generate_fixes"
+          ]
+        }
+      }
+    },
+    {
       "identifier": "urn:air:ngrey9.github.io:hookguard:mcp",
       "displayName": "HookGuard MCP Server",
       "type": "application/mcp-server-card+json",

@@ -20,12 +20,18 @@ const ALL_DOCS_FILES = [...HTML_FILES, 'styles.css', 'app.js'];
 const EXPECTED_STRICT_CSP =
   "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none';";
 
-// All 31 live authorized Polar.sh checkout links for VeriStack Studio (ngrey9-studio) across 13 commercial lines + $49 All-in-One Bundle:
-// All-in-One Bundle ($49) + HookGuard ($9/$19/$39) + PinFence ($9/$19/$39) + BurnClamp ($9/$19/$39) + ReqMCP ($29/$49/yr) + MCPKit Pro ($79/$199) + CertCliff 2027 ($39/$129)
+// All 34 live authorized Polar.sh checkout links for VeriStack Studio (ngrey9-studio) across 14 commercial lines + $49 All-in-One Bundle:
+// All-in-One Bundle ($49) + RowFence ($9/$19/$39) + HookGuard ($9/$19/$39) + PinFence ($9/$19/$39) + BurnClamp ($9/$19/$39) + ReqMCP ($29/$49/yr) + MCPKit Pro ($79/$199) + CertCliff 2027 ($39/$129)
 // + DataExit Kit ($19/$79/$199) + CRAGuard ($49/$149) + EUFlow E-Invoice ($49/$149) + VaultShield ($24/$49)
 // + RunnerFuse ($39/$129) + BugSnap MCP ($29/$99) + TagPulse ($49/$149).
 const POLAR_MCP_BUNDLE =
   'https://buy.polar.sh/polar_cl_TrhWQPsqLPKw417NECe9P3SpXUyCEUv7LlsAE1LO8fC';
+const POLAR_ROWFENCE_SOLO =
+  'https://buy.polar.sh/polar_cl_OVNEGzC96d6FzcPV8SMUrbC2HaRVMhDSrXB7L2Rpz8g';
+const POLAR_ROWFENCE_AGENCY =
+  'https://buy.polar.sh/polar_cl_X941p5Y3WvmzkG0mow3hwUTpqdRVya0BnrQSc0FRfWF';
+const POLAR_ROWFENCE_TEAM =
+  'https://buy.polar.sh/polar_cl_RpetNsleWCiEJzyfABqnu1jQrxXwTN5oM3pLE2R9dO5';
 const POLAR_HOOKGUARD_SOLO =
   'https://buy.polar.sh/polar_cl_SCZ6ZLmC8eRfGQ1fe49DccxICfYUJ3kukCEWi1QSbQL';
 const POLAR_HOOKGUARD_AGENCY =
@@ -89,6 +95,9 @@ const POLAR_TAGPULSE_AGENCY =
 
 const ALLOWED_POLAR_CHECKOUT_URLS = new Set([
   POLAR_MCP_BUNDLE,
+  POLAR_ROWFENCE_SOLO,
+  POLAR_ROWFENCE_AGENCY,
+  POLAR_ROWFENCE_TEAM,
   POLAR_HOOKGUARD_SOLO,
   POLAR_HOOKGUARD_AGENCY,
   POLAR_HOOKGUARD_TEAM,
@@ -158,8 +167,9 @@ const ALLOWED_DEVTO_URLS = new Set([
 const CLOUDEXIT_RADAR_REPO_URL = 'https://github.com/NGrey9/cloudexit-radar-amplify';
 const CLOUDEXIT_RADAR_PAGES_URL = 'https://ngrey9.github.io/cloudexit-radar-amplify/';
 
-const EXPECTED_25_PUBLIC_REPOS = [
+const EXPECTED_26_PUBLIC_REPOS = [
   'https://github.com/NGrey9/veristack-studio',
+  'https://github.com/NGrey9/rowfence',
   'https://github.com/NGrey9/hookguard',
   'https://github.com/NGrey9/pinfence',
   'https://github.com/NGrey9/burnclamp',
@@ -186,8 +196,9 @@ const EXPECTED_25_PUBLIC_REPOS = [
   'https://github.com/NGrey9/idemgate-knolo',
 ];
 
-const EXPECTED_22_LIVE_PAGES = [
+const EXPECTED_23_LIVE_PAGES = [
   'https://ngrey9.github.io/veristack-studio/',
+  'https://ngrey9.github.io/rowfence/',
   'https://ngrey9.github.io/hookguard/',
   'https://ngrey9.github.io/pinfence/',
   'https://ngrey9.github.io/burnclamp/',
@@ -479,26 +490,27 @@ test('Zero placeholders, zero local workspace leaks, and zero fabricated claims'
   }
 });
 
-test('Studio Catalog v5 (v1.12.0) verifies all 25 Public Repos, 22 Live Pages, 6 Category Filters, Showcases, 31/31 Live Polar.sh Checkouts, 10 Dev.to Deep-Dives, CloudExit Radar Showcase, and #services', () => {
+test('Studio Catalog v5 (v1.13.0) verifies all 26 Public Repos, 23 Live Pages, 6 Category Filters, Showcases, 34/34 Live Polar.sh Checkouts, 10 Dev.to Deep-Dives, CloudExit Radar Showcase, and #services', () => {
   const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
   const readmeMd = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   const privacyHtml = fs.readFileSync(path.join(DOCS_DIR, 'privacy.html'), 'utf8');
   const termsHtml = fs.readFileSync(path.join(DOCS_DIR, 'terms.html'), 'utf8');
   const refundHtml = fs.readFileSync(path.join(DOCS_DIR, 'refund.html'), 'utf8');
 
-  // 1. All 25 public GitHub repos & all 22 live GitHub Pages URLs MUST be linked in docs/index.html
-  assert.equal(EXPECTED_25_PUBLIC_REPOS.length, 25);
-  assert.equal(EXPECTED_22_LIVE_PAGES.length, 22);
+  // 1. All 26 public GitHub repos & all 23 live GitHub Pages URLs MUST be linked in docs/index.html
+  assert.equal(EXPECTED_26_PUBLIC_REPOS.length, 26);
+  assert.equal(EXPECTED_23_LIVE_PAGES.length, 23);
 
-  for (const repoUrl of EXPECTED_25_PUBLIC_REPOS) {
+  for (const repoUrl of EXPECTED_26_PUBLIC_REPOS) {
     assert.ok(indexHtml.includes(`href="${repoUrl}"`), `docs/index.html missing public repo href="${repoUrl}"`);
   }
-  for (const pageUrl of EXPECTED_22_LIVE_PAGES) {
+  for (const pageUrl of EXPECTED_23_LIVE_PAGES) {
     assert.ok(indexHtml.includes(`href="${pageUrl}"`), `docs/index.html missing live GitHub Pages href="${pageUrl}"`);
   }
 
   // Extra verified release, checkout, legal & profile anchors
   for (const extraUrl of [
+    'https://github.com/NGrey9/rowfence/releases/tag/v1.0.0',
     'https://github.com/NGrey9/hookguard/releases/tag/v1.0.0',
     'https://github.com/NGrey9/pinfence/releases/tag/v1.0.0',
     'https://github.com/NGrey9/burnclamp/releases/tag/v1.0.0',
@@ -507,6 +519,9 @@ test('Studio Catalog v5 (v1.12.0) verifies all 25 Public Repos, 22 Live Pages, 6
     'https://github.com/NGrey9/obsidian-vaultshield/releases/tag/1.0.0',
     'https://ngrey9.github.io/tagpulse/privacy.html',
     'https://ngrey9.github.io/jira-worklog-pulse/security.html',
+    POLAR_ROWFENCE_SOLO,
+    POLAR_ROWFENCE_AGENCY,
+    POLAR_ROWFENCE_TEAM,
     POLAR_HOOKGUARD_SOLO,
     POLAR_HOOKGUARD_AGENCY,
     POLAR_HOOKGUARD_TEAM,
@@ -557,18 +572,18 @@ test('Studio Catalog v5 (v1.12.0) verifies all 25 Public Repos, 22 Live Pages, 6
     assert.equal(upworkHref, EXPECTED_UPWORK_URL, `Upwork URL drift detected: ${upworkHref}`);
   }
 
-  // 2. Verify all 31/31 live Polar.sh checkout links and zero unauthorized Polar links
+  // 2. Verify all 34/34 live Polar.sh checkout links and zero unauthorized Polar links
   const allPolarLinks = [...indexHtml.matchAll(/https:\/\/buy\.polar\.sh\/[^\s"']+/g)].map((m) => m[0]);
   const uniquePolarLinks = new Set(allPolarLinks);
   assert.equal(
     uniquePolarLinks.size,
-    31,
-    `Expected exactly 31 unique Polar.sh checkout links, found ${uniquePolarLinks.size}`
+    34,
+    `Expected exactly 34 unique Polar.sh checkout links, found ${uniquePolarLinks.size}`
   );
   assert.deepEqual(
     uniquePolarLinks,
     ALLOWED_POLAR_CHECKOUT_URLS,
-    'Polar.sh checkout links on docs/index.html must match the exact 31 authorized URLs'
+    'Polar.sh checkout links on docs/index.html must match the exact 34 authorized URLs'
   );
   for (const polarUrl of ALLOWED_POLAR_CHECKOUT_URLS) {
     assert.ok(readmeMd.includes(polarUrl), `README.md missing live Polar.sh checkout URL ${polarUrl}`);
@@ -577,6 +592,13 @@ test('Studio Catalog v5 (v1.12.0) verifies all 25 Public Repos, 22 Live Pages, 6
   const bundleBannerMatch = indexHtml.match(/<div class="product-banner bundle-banner" id="mcp-bundle">([\s\S]*?)<div class="spotlight-grid"/);
   assert.ok(bundleBannerMatch, 'docs/index.html missing #mcp-bundle All-in-One Bundle CTA banner');
   assert.ok(bundleBannerMatch[1].includes(`href="${POLAR_MCP_BUNDLE}"`), '#mcp-bundle missing live $49 All-in-One Bundle checkout link');
+
+  const rowfenceSpotlightMatch = indexHtml.match(/<article class="spotlight-card" id="rowfence">([\s\S]*?)<\/article>/);
+  assert.ok(rowfenceSpotlightMatch, 'docs/index.html missing #rowfence spotlight card');
+  assert.ok(rowfenceSpotlightMatch[1].includes('href="https://ngrey9.github.io/rowfence/"'), '#rowfence missing live workbench link');
+  assert.ok(rowfenceSpotlightMatch[1].includes(`href="${POLAR_ROWFENCE_SOLO}"`), '#rowfence missing Solo $9 link');
+  assert.ok(rowfenceSpotlightMatch[1].includes(`href="${POLAR_ROWFENCE_AGENCY}"`), '#rowfence missing Agency $19 link');
+  assert.ok(rowfenceSpotlightMatch[1].includes(`href="${POLAR_ROWFENCE_TEAM}"`), '#rowfence missing Team $39 link');
 
   const hookguardSpotlightMatch = indexHtml.match(/<article class="spotlight-card" id="hookguard">([\s\S]*?)<\/article>/);
   assert.ok(hookguardSpotlightMatch, 'docs/index.html missing #hookguard spotlight card');
@@ -729,7 +751,8 @@ test('Studio Catalog v5 (v1.12.0) verifies all 25 Public Repos, 22 Live Pages, 6
     'VeriStack Studio',
     'ngrey9-studio',
     'Studio Catalog v5',
-    'v1.12.0',
+    'v1.13.0',
+    'RowFence',
     'HookGuard',
     'PinFence',
     'BurnClamp',
@@ -750,9 +773,9 @@ test('Studio Catalog v5 (v1.12.0) verifies all 25 Public Repos, 22 Live Pages, 6
     '$129',
     '$149',
     '$199',
-    '25 Live Repos',
-    '22 Live Pages',
-    '31 Polar.sh USD',
+    '26 Live Repos',
+    '23 Live Pages',
+    '34 Polar.sh USD',
     'Competition &amp; Open-Source Engineering Showcases',
     '60-Second Quantitative Diagnostics',
     'EN 16931',
@@ -774,12 +797,20 @@ test('Studio Catalog v5 (v1.12.0) verifies all 25 Public Repos, 22 Live Pages, 6
     assert.ok(indexHtml.includes(expected), `docs/index.html missing required content: ${expected}`);
   }
 
-  // 4. Verify all 25 Open-Source Proof rows inside #open-source (22 Pages repos + 3 Full-Stack Showcases)
+  // 4. Verify all 26 Open-Source Proof rows inside #open-source (23 Pages repos + 3 Full-Stack Showcases)
   const ossRows = [...indexHtml.matchAll(/<article class="oss-row[^"]*">([\s\S]*?)<\/article>/g)];
-  assert.equal(ossRows.length, 25, `Expected 25 public repo rows in #open-source, found ${ossRows.length}`);
+  assert.equal(ossRows.length, 26, `Expected 26 public repo rows in #open-source, found ${ossRows.length}`);
 
   const expectedOssRows = [
     ['VeriStack Studio', ['https://ngrey9.github.io/veristack-studio/', 'https://github.com/NGrey9/veristack-studio']],
+    [
+      'RowFence',
+      [
+        'https://ngrey9.github.io/rowfence/',
+        'https://github.com/NGrey9/rowfence',
+        'https://github.com/NGrey9/rowfence/releases/tag/v1.0.0',
+      ],
+    ],
     [
       'HookGuard',
       [
@@ -882,7 +913,7 @@ test('Studio Catalog v5 (v1.12.0) verifies all 25 Public Repos, 22 Live Pages, 6
   assert.deepEqual(filterMatches, expectedFilters, `Expected exact 6 category filters ${expectedFilters.join(', ')}`);
 
   const cardBlocks = [...indexHtml.matchAll(/<article class="system-card" data-category="([^"]+)">([\s\S]*?)<\/article>/g)];
-  assert.equal(cardBlocks.length, 24, `Expected 24 catalog cards in #systems, found ${cardBlocks.length}`);
+  assert.equal(cardBlocks.length, 25, `Expected 25 catalog cards in #systems, found ${cardBlocks.length}`);
 
   const categoryCounts = new Map();
   for (const [, cat, body] of cardBlocks) {
@@ -893,11 +924,23 @@ test('Studio Catalog v5 (v1.12.0) verifies all 25 Public Repos, 22 Live Pages, 6
       assert.ok(body.includes('href="#mcpkit-pro"'), 'MCPKit Pro system card missing #mcpkit-pro purchase link');
     }
   }
-  assert.equal(categoryCounts.get('mcp-ai'), 7);
+  assert.equal(categoryCounts.get('mcp-ai'), 8);
   assert.equal(categoryCounts.get('eu-compliance'), 4);
   assert.equal(categoryCounts.get('devops-security'), 4);
   assert.equal(categoryCounts.get('saas-productivity'), 4);
   assert.equal(categoryCounts.get('showcase'), 5);
+
+  const rowfenceCard = cardBlocks.find(([, cat, body]) => cat === 'mcp-ai' && body.includes('<h3>RowFence</h3>'));
+  assert.ok(
+    rowfenceCard &&
+      rowfenceCard[2].includes(`href="${POLAR_ROWFENCE_SOLO}"`) &&
+      rowfenceCard[2].includes('Solo $9 ↗') &&
+      rowfenceCard[2].includes(`href="${POLAR_ROWFENCE_AGENCY}"`) &&
+      rowfenceCard[2].includes('Agency $19 ↗') &&
+      rowfenceCard[2].includes(`href="${POLAR_ROWFENCE_TEAM}"`) &&
+      rowfenceCard[2].includes('Team $39 ↗'),
+    'RowFence catalog card missing live Solo $9 / Agency $19 / Team $39 Polar.sh buttons'
+  );
 
   const hookguardCard = cardBlocks.find(([, cat, body]) => cat === 'mcp-ai' && body.includes('<h3>HookGuard</h3>'));
   assert.ok(
@@ -1089,6 +1132,7 @@ test('Studio Catalog v5 (v1.12.0) verifies all 25 Public Repos, 22 Live Pages, 6
     assert.ok(html.includes('VeriStack Studio (ngrey9-studio)'), `docs/${label}: missing VeriStack Studio (ngrey9-studio)`);
     assert.ok(html.includes('nguyennhanqng123@gmail.com'), `docs/${label}: missing real email`);
     assert.ok(html.includes('Polar.sh'), `docs/${label}: missing Polar.sh Merchant of Record notice`);
+    assert.ok(html.includes('RowFence'), `docs/${label}: missing RowFence product coverage`);
     assert.ok(html.includes('HookGuard'), `docs/${label}: missing HookGuard product coverage`);
     assert.ok(html.includes('PinFence'), `docs/${label}: missing PinFence product coverage`);
     assert.ok(html.includes('BurnClamp'), `docs/${label}: missing BurnClamp product coverage`);
@@ -1097,7 +1141,7 @@ test('Studio Catalog v5 (v1.12.0) verifies all 25 Public Repos, 22 Live Pages, 6
     assert.ok(html.includes('BugSnap MCP'), `docs/${label}: missing BugSnap MCP product coverage`);
     assert.ok(html.includes('TagPulse'), `docs/${label}: missing TagPulse product coverage`);
   }
-  assert.ok(termsHtml.includes('31 Live Products'), 'docs/terms.html: missing 31 Live Products heading');
+  assert.ok(termsHtml.includes('34 Live Products'), 'docs/terms.html: missing 34 Live Products heading');
   assert.ok(refundHtml.includes('14 calendar days'), 'docs/refund.html: missing 14 calendar days refund policy');
   assert.ok(refundHtml.includes('Merchant of Record'), 'docs/refund.html: missing Merchant of Record wording');
 });
@@ -1176,7 +1220,7 @@ test('Interactive Scope Estimator enforces Enterprise 2-Stage pricing bounds, mi
   assert.ok(brief.includes('https://www.upwork.com/freelancers/~01cf418859265ced48'));
 });
 
-test('AI Catalog discovery manifest (docs/.well-known/ai-catalog.json) conforms to AI Catalog v0.9 RC & lists all 9 verified MCP repos (7 live OCI)', () => {
+test('AI Catalog discovery manifest (docs/.well-known/ai-catalog.json) conforms to AI Catalog v0.9 RC & lists all 10 verified MCP repos (8 live OCI)', () => {
   const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
   assert.ok(
     indexHtml.includes('<link rel="ai-catalog" href="./.well-known/ai-catalog.json" type="application/ai-catalog+json">'),
@@ -1196,9 +1240,10 @@ test('AI Catalog discovery manifest (docs/.well-known/ai-catalog.json) conforms 
   assert.equal(catalog.host.documentationUrl, 'https://ngrey9.github.io/veristack-studio/');
   assert.equal(catalog.host.logoUrl, 'https://ngrey9.github.io/veristack-studio/favicon.svg');
 
-  assert.ok(Array.isArray(catalog.entries) && catalog.entries.length === 9, `Expected 9 MCP catalog entries, got ${catalog.entries?.length}`);
+  assert.ok(Array.isArray(catalog.entries) && catalog.entries.length === 10, `Expected 10 MCP catalog entries, got ${catalog.entries?.length}`);
 
   const expectedRepos = new Map([
+    ['rowfence', { repo: 'https://github.com/NGrey9/rowfence', pages: 'https://ngrey9.github.io/rowfence/' }],
     ['hookguard', { repo: 'https://github.com/NGrey9/hookguard', pages: 'https://ngrey9.github.io/hookguard/' }],
     ['burnclamp', { repo: 'https://github.com/NGrey9/burnclamp', pages: 'https://ngrey9.github.io/burnclamp/' }],
     ['pinfence', { repo: 'https://github.com/NGrey9/pinfence', pages: 'https://ngrey9.github.io/pinfence/' }],
@@ -1267,6 +1312,11 @@ test('AI Catalog discovery manifest (docs/.well-known/ai-catalog.json) conforms 
     assert.match(policyUrls.termsOfServiceUrl, /^https:\/\/ngrey9\.github\.io\/.+\/terms\.html$/);
 
     assert.equal(entry.data.name, `io.github.NGrey9/${slug}`, `${entry.identifier}: data.name must match Official MCP Registry case-sensitive namespace`);
+    if (slug === 'rowfence') {
+      assert.equal(entry.data.packages[0].registryType, 'oci');
+      assert.equal(entry.data.packages[0].identifier, 'ghcr.io/ngrey9/rowfence:v1.0.0');
+      assert.deepEqual(entry.data.packages[0].transport, { type: 'stdio' });
+    }
     if (slug === 'hookguard') {
       assert.equal(entry.data.packages[0].registryType, 'oci');
       assert.equal(entry.data.packages[0].identifier, 'ghcr.io/ngrey9/hookguard:v1.0.0');
