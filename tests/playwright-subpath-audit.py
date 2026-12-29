@@ -40,6 +40,9 @@ PAGES = ["index.html", "privacy.html", "terms.html", "refund.html"]
 
 EXPECTED_POLAR_LINKS = {
     "https://buy.polar.sh/polar_cl_TrhWQPsqLPKw417NECe9P3SpXUyCEUv7LlsAE1LO8fC",
+    "https://buy.polar.sh/polar_cl_SCZ6ZLmC8eRfGQ1fe49DccxICfYUJ3kukCEWi1QSbQL",
+    "https://buy.polar.sh/polar_cl_duoVpgA2BjqWziYoAp2i1WjfDuYfGk7MzcrnY4VG8y6",
+    "https://buy.polar.sh/polar_cl_uolJvjcmuBO3twa6qvjjBTvs0hTohrnmh8tFA1wk5xr",
     "https://buy.polar.sh/polar_cl_6ZsPAeTxdSxqlsDZQqka8SQj1VO5V72cKOlgd416v9F",
     "https://buy.polar.sh/polar_cl_spwlOO7c9KykPiw5nZLE6nKPKWGZaZMRt8OFu174XQh",
     "https://buy.polar.sh/polar_cl_bnJicFLUUQ6pU6x7XEK1E60Vbh9ctMMj5alEP2Hudxb",
@@ -91,8 +94,8 @@ EXPECTED_CLOUDEXIT_LINKS = {
 EXPECTED_UPWORK_URL = "https://www.upwork.com/freelancers/~01cf418859265ced48"
 
 EXPECTED_FILTER_COUNTS = [
-    ("all", 23),
-    ("mcp-ai", 6),
+    ("all", 24),
+    ("mcp-ai", 7),
     ("eu-compliance", 4),
     ("devops-security", 4),
     ("saas-productivity", 4),

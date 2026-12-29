@@ -8,6 +8,70 @@
   },
   "entries": [
     {
+      "identifier": "urn:air:ngrey9.github.io:hookguard:mcp",
+      "displayName": "HookGuard MCP Server",
+      "type": "application/mcp-server-card+json",
+      "version": "1.0.0",
+      "description": "Local-first zero-dependency Node 24 pure-JS RFC 4231 HMAC-SHA256 webhook signature verifier (7 production schemes), linear-time static handler security auditor (SARIF 2.1.0 & CWE-1236 CSV), and loopback chaos planner over stdio MCP.",
+      "tags": [
+        "mcp",
+        "webhooks",
+        "hmac-sha256",
+        "idempotency",
+        "replay-attack",
+        "sarif",
+        "appsec",
+        "local-first",
+        "mit"
+      ],
+      "publisher": {
+        "identifier": "https://ngrey9.github.io/veristack-studio/",
+        "displayName": "VeriStack Studio",
+        "identityType": "url"
+      },
+      "updatedAt": "2026-12-29T13:10:00Z",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+        "name": "io.github.NGrey9/hookguard",
+        "title": "HookGuard",
+        "description": "Local webhook signature verifier (7 schemes), static handler security auditor & chaos planner.",
+        "version": "1.0.0",
+        "websiteUrl": "https://ngrey9.github.io/hookguard/",
+        "repository": {
+          "url": "https://github.com/NGrey9/hookguard",
+          "source": "github",
+          "id": "1516643425"
+        },
+        "packages": [
+          {
+            "registryType": "oci",
+            "identifier": "ghcr.io/ngrey9/hookguard:v1.0.0",
+            "runtimeHint": "docker",
+            "transport": {
+              "type": "stdio"
+            }
+          }
+        ]
+      },
+      "extensions": {
+        "https://ai-catalog.org/extensions/policy-urls": {
+          "privacyPolicyUrl": "https://ngrey9.github.io/hookguard/privacy.html",
+          "termsOfServiceUrl": "https://ngrey9.github.io/hookguard/terms.html"
+        },
+        "https://ai-catalog.org/extensions/metadata": {
+          "license": "MIT",
+          "transport": "stdio",
+          "repositoryUrl": "https://github.com/NGrey9/hookguard",
+          "websiteUrl": "https://ngrey9.github.io/hookguard/",
+          "tools": [
+            "hookguard_verify_signature",
+            "hookguard_audit_handler",
+            "hookguard_generate_chaos_plan"
+          ]
+        }
+      }
+    },
+    {
       "identifier": "urn:air:ngrey9.github.io:burnclamp:mcp",
       "displayName": "BurnClamp MCP Server",
       "type": "application/mcp-server-card+json",
