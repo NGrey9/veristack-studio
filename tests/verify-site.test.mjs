@@ -271,6 +271,7 @@ test('Repository layout and GitHub Pages docs/ files exist cleanly', () => {
     'LICENSE',
     '.gitignore',
     'docs/.nojekyll',
+    'docs/.well-known/ai-catalog.json',
     'docs/favicon.svg',
     'docs/index.html',
     'docs/styles.css',
@@ -430,7 +431,7 @@ test('Zero placeholders, zero local workspace leaks, and zero fabricated claims'
     new RegExp('[A-Za-z]:\\\\proj' + 'ects\\\\', 'i'),
   ];
 
-  const filesToScan = [...ALL_DOCS_FILES.map((f) => path.join('docs', f)), 'README.md', 'LICENSE'];
+  const filesToScan = [...ALL_DOCS_FILES.map((f) => path.join('docs', f)), 'docs/.well-known/ai-catalog.json', 'README.md', 'LICENSE'];
 
   for (const rel of filesToScan) {
     const content = fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -1078,4 +1079,103 @@ test('Interactive Scope Estimator enforces Enterprise 2-Stage pricing bounds, mi
   assert.ok(brief.includes('VeriStack Studio (ngrey9-studio)'));
   assert.ok(brief.includes('nguyennhanqng123@gmail.com'));
   assert.ok(brief.includes('https://www.upwork.com/freelancers/~01cf418859265ced48'));
+});
+
+test('AI Catalog discovery manifest (docs/.well-known/ai-catalog.json) conforms to AI Catalog v0.9 RC & lists all 7 verified MCP repos', () => {
+  const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
+  assert.ok(
+    indexHtml.includes('<link rel="ai-catalog" href="./.well-known/ai-catalog.json" type="application/ai-catalog+json">'),
+    'docs/index.html missing <link rel="ai-catalog"> discovery element'
+  );
+
+  const catalogPath = path.join(DOCS_DIR, '.well-known', 'ai-catalog.json');
+  assert.ok(fs.existsSync(catalogPath), 'Missing docs/.well-known/ai-catalog.json');
+  const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+
+  // Top-level AI Catalog v0.9 RC structure (Level 2: Discoverable Catalog)
+  assert.equal(catalog.specVersion, '0.9');
+  assert.match(catalog.specVersion, /^[0-9]+\.[0-9]+$/);
+  assert.equal(typeof catalog.host, 'object');
+  assert.equal(catalog.host.displayName, 'VeriStack Studio');
+  assert.equal(catalog.host.identifier, 'https://ngrey9.github.io/veristack-studio/');
+  assert.equal(catalog.host.documentationUrl, 'https://ngrey9.github.io/veristack-studio/');
+  assert.equal(catalog.host.logoUrl, 'https://ngrey9.github.io/veristack-studio/favicon.svg');
+
+  assert.ok(Array.isArray(catalog.entries) && catalog.entries.length === 7, `Expected 7 MCP catalog entries, got ${catalog.entries?.length}`);
+
+  const expectedRepos = new Map([
+    ['burnclamp', { repo: 'https://github.com/NGrey9/burnclamp', pages: 'https://ngrey9.github.io/burnclamp/' }],
+    ['dataexit-eu-act', { repo: 'https://github.com/NGrey9/dataexit-eu-act', pages: 'https://ngrey9.github.io/dataexit-eu-act/' }],
+    ['bugsnap-mcp', { repo: 'https://github.com/NGrey9/bugsnap-mcp', pages: 'https://ngrey9.github.io/bugsnap-mcp/' }],
+    ['certcliff-2027', { repo: 'https://github.com/NGrey9/certcliff-2027', pages: 'https://ngrey9.github.io/certcliff-2027/' }],
+    ['anchorpulse', { repo: 'https://github.com/NGrey9/anchorpulse', pages: 'https://ngrey9.github.io/anchorpulse/' }],
+    ['reqmcp-studio', { repo: 'https://github.com/NGrey9/reqmcp-studio', pages: 'https://ngrey9.github.io/reqmcp-studio/' }],
+    ['mcpkit-pro', { repo: 'https://github.com/NGrey9/mcpkit-pro', pages: 'https://ngrey9.github.io/mcpkit-pro/' }],
+  ]);
+
+  const seenIds = new Set();
+  const matchedSlugs = new Set();
+  const reverseDnsRe = /^[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?(\.[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?)+$/;
+  const urlKeyRe = /^[A-Za-z][A-Za-z0-9+.-]*:\/\/[^/?#\s]+/;
+
+  for (const entry of catalog.entries) {
+    assert.equal(typeof entry.identifier, 'string');
+    assert.match(entry.identifier, /^urn:air:ngrey9\.github\.io:[a-z0-9-]+:[a-z0-9-]+$/);
+    assert.ok(!seenIds.has(entry.identifier), `Duplicate AI Catalog identifier: ${entry.identifier}`);
+    seenIds.add(entry.identifier);
+
+    assert.equal(entry.type, 'application/mcp-server-card+json');
+    // Strict AI Catalog mutual exclusion: exactly one of url or data
+    const hasUrl = typeof entry.url === 'string' && entry.url.length > 0;
+    const hasData = entry.data !== undefined && entry.data !== null;
+    assert.equal(hasUrl, false, `${entry.identifier}: inline MCP card entry must not also define url`);
+    assert.equal(hasData, true, `${entry.identifier}: entry must define inline data`);
+
+    assert.equal(typeof entry.displayName, 'string');
+    assert.ok(entry.displayName.length > 0);
+    assert.equal(typeof entry.description, 'string');
+    assert.ok(entry.description.length > 0);
+    assert.ok(Array.isArray(entry.tags) && entry.tags.length >= 3);
+    assert.equal(typeof entry.version, 'string');
+    assert.match(entry.updatedAt, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/);
+
+    assert.equal(entry.publisher.displayName, 'VeriStack Studio');
+    assert.equal(entry.publisher.identifier, 'https://ngrey9.github.io/veristack-studio/');
+
+    // Inline MCP Server metadata parity (server.schema.json 2025-12-11)
+    assert.equal(entry.data.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
+    assert.equal(entry.data.version, entry.version, `${entry.identifier}: entry.version must match data.version`);
+    assert.ok(
+      entry.data.description.length >= 1 && entry.data.description.length <= 100,
+      `${entry.identifier}: inline data.description must be <= 100 chars (got ${entry.data.description.length})`
+    );
+    assert.equal(entry.data.repository.source, 'github');
+    assert.match(entry.data.repository.id, /^\d+$/);
+
+    const slug = entry.identifier.split(':')[3];
+    const expected = expectedRepos.get(slug);
+    assert.ok(expected, `Unexpected catalog slug: ${slug}`);
+    assert.equal(entry.data.repository.url, expected.repo);
+    assert.equal(entry.data.websiteUrl, expected.pages);
+    matchedSlugs.add(slug);
+
+    // Validate extension keys and official policy-urls structure
+    assert.equal(typeof entry.extensions, 'object');
+    for (const key of Object.keys(entry.extensions)) {
+      assert.ok(urlKeyRe.test(key) || reverseDnsRe.test(key), `Invalid AI Catalog extension key: ${key}`);
+    }
+    const policyUrls = entry.extensions['https://ai-catalog.org/extensions/policy-urls'];
+    assert.equal(typeof policyUrls, 'object');
+    assert.match(policyUrls.privacyPolicyUrl, /^https:\/\/ngrey9\.github\.io\/.+\/privacy\.html$/);
+    assert.match(policyUrls.termsOfServiceUrl, /^https:\/\/ngrey9\.github\.io\/.+\/terms\.html$/);
+
+    if (slug === 'burnclamp') {
+      assert.equal(entry.data.name, 'io.github.ngrey9/burnclamp');
+      assert.equal(entry.data.packages[0].registryType, 'oci');
+      assert.equal(entry.data.packages[0].identifier, 'ghcr.io/ngrey9/burnclamp:v1.0.0');
+      assert.deepEqual(entry.data.packages[0].transport, { type: 'stdio' });
+    }
+  }
+
+  assert.deepEqual(matchedSlugs, new Set(expectedRepos.keys()), 'AI Catalog missing one or more expected MCP entries');
 });

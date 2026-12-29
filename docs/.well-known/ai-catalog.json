@@ -1,0 +1,392 @@
+{
+  "specVersion": "0.9",
+  "host": {
+    "displayName": "VeriStack Studio",
+    "identifier": "https://ngrey9.github.io/veristack-studio/",
+    "documentationUrl": "https://ngrey9.github.io/veristack-studio/",
+    "logoUrl": "https://ngrey9.github.io/veristack-studio/favicon.svg"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:ngrey9.github.io:burnclamp:mcp",
+      "displayName": "BurnClamp MCP Server",
+      "type": "application/mcp-server-card+json",
+      "version": "1.0.0",
+      "description": "Local-first zero-dependency BYOK AI Agent & MCP FinOps circuit-breaker, context-bloat X-Ray, BigInt micro-USD ledger, and Luhn/MOD-97 DLP redactor over stdio MCP.",
+      "tags": [
+        "mcp",
+        "finops",
+        "ai-agents",
+        "circuit-breaker",
+        "context-bloat",
+        "dlp",
+        "bigint",
+        "local-first",
+        "mit"
+      ],
+      "publisher": {
+        "identifier": "https://ngrey9.github.io/veristack-studio/",
+        "displayName": "VeriStack Studio",
+        "identityType": "url"
+      },
+      "updatedAt": "2026-12-29T12:00:00Z",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+        "name": "io.github.ngrey9/burnclamp",
+        "title": "BurnClamp",
+        "description": "Local AI agent & MCP FinOps circuit-breaker, context-bloat X-Ray, BigInt ledger & DLP redactor.",
+        "version": "1.0.0",
+        "websiteUrl": "https://ngrey9.github.io/burnclamp/",
+        "repository": {
+          "url": "https://github.com/NGrey9/burnclamp",
+          "source": "github",
+          "id": "1516353406"
+        },
+        "packages": [
+          {
+            "registryType": "oci",
+            "identifier": "ghcr.io/ngrey9/burnclamp:v1.0.0",
+            "runtimeHint": "docker",
+            "transport": {
+              "type": "stdio"
+            }
+          }
+        ]
+      },
+      "extensions": {
+        "https://ai-catalog.org/extensions/policy-urls": {
+          "privacyPolicyUrl": "https://ngrey9.github.io/burnclamp/privacy.html",
+          "termsOfServiceUrl": "https://ngrey9.github.io/burnclamp/terms.html"
+        },
+        "https://ai-catalog.org/extensions/metadata": {
+          "license": "MIT",
+          "transport": "stdio",
+          "repositoryUrl": "https://github.com/NGrey9/burnclamp",
+          "websiteUrl": "https://ngrey9.github.io/burnclamp/",
+          "tools": [
+            "burnclamp_budget_status",
+            "burnclamp_audit_mcp_config"
+          ]
+        }
+      }
+    },
+    {
+      "identifier": "urn:air:ngrey9.github.io:dataexit-eu-act:mcp",
+      "displayName": "DataExit Kit MCP Server",
+      "type": "application/mcp-server-card+json",
+      "version": "1.0.1",
+      "description": "Zero-dependency EU Data Act Article 29 cloud switching and egress-fee auditor, BigInt cent-exact waiver calculator, and formal switching notice generator over stdio MCP.",
+      "tags": [
+        "mcp",
+        "eu-data-act",
+        "finops",
+        "cloud-egress",
+        "compliance",
+        "bigint",
+        "local-first",
+        "mit"
+      ],
+      "publisher": {
+        "identifier": "https://ngrey9.github.io/veristack-studio/",
+        "displayName": "VeriStack Studio",
+        "identityType": "url"
+      },
+      "updatedAt": "2026-12-29T12:00:00Z",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+        "name": "io.github.ngrey9/dataexit-eu-act",
+        "title": "DataExit Kit",
+        "description": "EU Data Act Art. 29 cloud switching & egress-fee BigInt auditor and switching notice MCP server.",
+        "version": "1.0.1",
+        "websiteUrl": "https://ngrey9.github.io/dataexit-eu-act/",
+        "repository": {
+          "url": "https://github.com/NGrey9/dataexit-eu-act",
+          "source": "github",
+          "id": "1512457728"
+        }
+      },
+      "extensions": {
+        "https://ai-catalog.org/extensions/policy-urls": {
+          "privacyPolicyUrl": "https://ngrey9.github.io/veristack-studio/privacy.html",
+          "termsOfServiceUrl": "https://ngrey9.github.io/veristack-studio/terms.html"
+        },
+        "https://ai-catalog.org/extensions/metadata": {
+          "license": "MIT",
+          "transport": "stdio",
+          "repositoryUrl": "https://github.com/NGrey9/dataexit-eu-act",
+          "websiteUrl": "https://ngrey9.github.io/dataexit-eu-act/",
+          "tools": [
+            "dataexit_audit_contract",
+            "dataexit_calculate_egress_savings",
+            "dataexit_generate_switching_notice"
+          ]
+        }
+      }
+    },
+    {
+      "identifier": "urn:air:ngrey9.github.io:bugsnap-mcp:mcp",
+      "displayName": "BugSnap MCP Server",
+      "type": "application/mcp-server-card+json",
+      "version": "1.0.0",
+      "description": "Zero-leak Chrome MV3 bug capture extension and local stdio JSON-RPC 2.0 MCP server with 3-layer secret/PII redaction for console errors, failed network requests, and DOM context.",
+      "tags": [
+        "mcp",
+        "debugging",
+        "chrome-mv3",
+        "zero-leak",
+        "pii-redaction",
+        "developer-tools",
+        "local-first",
+        "mit"
+      ],
+      "publisher": {
+        "identifier": "https://ngrey9.github.io/veristack-studio/",
+        "displayName": "VeriStack Studio",
+        "identityType": "url"
+      },
+      "updatedAt": "2026-12-29T12:00:00Z",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+        "name": "io.github.ngrey9/bugsnap-mcp",
+        "title": "BugSnap MCP",
+        "description": "Local Chrome MV3 bug capture & stdio MCP server with 3-layer zero-leak secret/PII redaction.",
+        "version": "1.0.0",
+        "websiteUrl": "https://ngrey9.github.io/bugsnap-mcp/",
+        "repository": {
+          "url": "https://github.com/NGrey9/bugsnap-mcp",
+          "source": "github",
+          "id": "1512190570"
+        }
+      },
+      "extensions": {
+        "https://ai-catalog.org/extensions/policy-urls": {
+          "privacyPolicyUrl": "https://ngrey9.github.io/bugsnap-mcp/privacy.html",
+          "termsOfServiceUrl": "https://ngrey9.github.io/veristack-studio/terms.html"
+        },
+        "https://ai-catalog.org/extensions/metadata": {
+          "license": "MIT",
+          "transport": "stdio",
+          "repositoryUrl": "https://github.com/NGrey9/bugsnap-mcp",
+          "websiteUrl": "https://ngrey9.github.io/bugsnap-mcp/",
+          "tools": [
+            "list_bug_snaps",
+            "get_bug_snap",
+            "get_ai_fix_context",
+            "search_console_errors",
+            "export_github_issue"
+          ]
+        }
+      }
+    },
+    {
+      "identifier": "urn:air:ngrey9.github.io:certcliff-2027:mcp",
+      "displayName": "CertCliff 2027 MCP Server",
+      "type": "application/mcp-server-card+json",
+      "version": "1.0.1",
+      "description": "Zero-dependency offline ASN.1 DER X.509 TLS certificate cliff auditor and stdio MCP server checking CA/B Forum Ballot SC-081v3 (100d/47d) and Chrome 164+ CA distrust.",
+      "tags": [
+        "mcp",
+        "tls",
+        "x509",
+        "sc-081v3",
+        "security",
+        "acme",
+        "local-first",
+        "mit"
+      ],
+      "publisher": {
+        "identifier": "https://ngrey9.github.io/veristack-studio/",
+        "displayName": "VeriStack Studio",
+        "identityType": "url"
+      },
+      "updatedAt": "2026-12-29T12:00:00Z",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+        "name": "io.github.ngrey9/certcliff-2027",
+        "title": "CertCliff 2027",
+        "description": "Offline ASN.1 DER X.509 auditor & stdio MCP server for SC-081v3 and Chrome 164+ TLS cliffs.",
+        "version": "1.0.1",
+        "websiteUrl": "https://ngrey9.github.io/certcliff-2027/",
+        "repository": {
+          "url": "https://github.com/NGrey9/certcliff-2027",
+          "source": "github",
+          "id": "1512457626"
+        }
+      },
+      "extensions": {
+        "https://ai-catalog.org/extensions/policy-urls": {
+          "privacyPolicyUrl": "https://ngrey9.github.io/veristack-studio/privacy.html",
+          "termsOfServiceUrl": "https://ngrey9.github.io/veristack-studio/terms.html"
+        },
+        "https://ai-catalog.org/extensions/metadata": {
+          "license": "MIT",
+          "transport": "stdio",
+          "repositoryUrl": "https://github.com/NGrey9/certcliff-2027",
+          "websiteUrl": "https://ngrey9.github.io/certcliff-2027/",
+          "tools": [
+            "certcliff_audit_pem",
+            "certcliff_check_inventory",
+            "certcliff_generate_acme_plan"
+          ]
+        }
+      }
+    },
+    {
+      "identifier": "urn:air:ngrey9.github.io:anchorpulse:mcp",
+      "displayName": "AnchorPulse MCP Server",
+      "type": "application/mcp-server-card+json",
+      "version": "1.1.0",
+      "description": "Local-first Solana Anchor IDL inspector, breaking-change diff engine, 8-rule static Rust security scanner with auto-fix patch diffs, and PDA blueprint generator over stdio MCP.",
+      "tags": [
+        "mcp",
+        "solana",
+        "anchor",
+        "idl",
+        "security",
+        "rust",
+        "local-first",
+        "mit"
+      ],
+      "publisher": {
+        "identifier": "https://ngrey9.github.io/veristack-studio/",
+        "displayName": "VeriStack Studio",
+        "identityType": "url"
+      },
+      "updatedAt": "2026-12-29T12:00:00Z",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+        "name": "io.github.ngrey9/anchorpulse",
+        "title": "AnchorPulse",
+        "description": "Local Solana Anchor IDL inspector, breaking-change diff & 8-rule security stdio MCP server.",
+        "version": "1.1.0",
+        "websiteUrl": "https://ngrey9.github.io/anchorpulse/",
+        "repository": {
+          "url": "https://github.com/NGrey9/anchorpulse",
+          "source": "github",
+          "id": "1512256777"
+        }
+      },
+      "extensions": {
+        "https://ai-catalog.org/extensions/policy-urls": {
+          "privacyPolicyUrl": "https://ngrey9.github.io/veristack-studio/privacy.html",
+          "termsOfServiceUrl": "https://ngrey9.github.io/veristack-studio/terms.html"
+        },
+        "https://ai-catalog.org/extensions/metadata": {
+          "license": "MIT",
+          "transport": "stdio",
+          "repositoryUrl": "https://github.com/NGrey9/anchorpulse",
+          "websiteUrl": "https://ngrey9.github.io/anchorpulse/",
+          "tools": [
+            "inspect_idl",
+            "diff_idl",
+            "scan_anchor_security",
+            "derive_pda_blueprint"
+          ]
+        }
+      }
+    },
+    {
+      "identifier": "urn:air:ngrey9.github.io:reqmcp-studio:mcp-client",
+      "displayName": "ReqMCP Studio",
+      "type": "application/mcp-server-card+json",
+      "version": "1.0.0",
+      "description": "Git-native API, OpenAPI 3.x, and native stdio/Streamable HTTP MCP server inspector, breaking-change SARIF 2.1.0 diff CLI, and zero-install 3-tab browser playground (MIT Free Core).",
+      "tags": [
+        "mcp",
+        "mcp-inspector",
+        "openapi",
+        "sarif",
+        "vscode",
+        "developer-tools",
+        "local-first",
+        "mit"
+      ],
+      "publisher": {
+        "identifier": "https://ngrey9.github.io/veristack-studio/",
+        "displayName": "VeriStack Studio",
+        "identityType": "url"
+      },
+      "updatedAt": "2026-12-29T12:00:00Z",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+        "name": "io.github.ngrey9/reqmcp-studio",
+        "title": "ReqMCP Studio",
+        "description": "Git-native API, OpenAPI 3.x & stdio/Streamable HTTP MCP inspector and SARIF contract diff tool.",
+        "version": "1.0.0",
+        "websiteUrl": "https://ngrey9.github.io/reqmcp-studio/",
+        "repository": {
+          "url": "https://github.com/NGrey9/reqmcp-studio",
+          "source": "github",
+          "id": "1512126059"
+        }
+      },
+      "extensions": {
+        "https://ai-catalog.org/extensions/policy-urls": {
+          "privacyPolicyUrl": "https://ngrey9.github.io/veristack-studio/privacy.html",
+          "termsOfServiceUrl": "https://ngrey9.github.io/veristack-studio/terms.html"
+        },
+        "https://ai-catalog.org/extensions/metadata": {
+          "license": "MIT",
+          "role": "mcp-inspector-and-client",
+          "transports": [
+            "stdio",
+            "streamable-http"
+          ],
+          "repositoryUrl": "https://github.com/NGrey9/reqmcp-studio",
+          "websiteUrl": "https://ngrey9.github.io/reqmcp-studio/"
+        }
+      }
+    },
+    {
+      "identifier": "urn:air:ngrey9.github.io:mcpkit-pro:mcp-kit",
+      "displayName": "MCPKit Pro",
+      "type": "application/mcp-server-card+json",
+      "version": "1.1.0",
+      "description": "Zero-dependency Node 24 TypeScript production MCP starter kit shipping stdio + Streamable HTTP/SSE transports, OAuth 2.1 RFC 9728 JWT auth, 15-vector SSRF defense, and two reference servers.",
+      "tags": [
+        "mcp",
+        "oauth21",
+        "rfc9728",
+        "ssrf-defense",
+        "streamable-http",
+        "security",
+        "starter-kit"
+      ],
+      "publisher": {
+        "identifier": "https://ngrey9.github.io/veristack-studio/",
+        "displayName": "VeriStack Studio",
+        "identityType": "url"
+      },
+      "updatedAt": "2026-12-29T12:00:00Z",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+        "name": "io.github.ngrey9/mcpkit-pro",
+        "title": "MCPKit Pro",
+        "description": "Zero-dep Node 24 MCP starter kit with OAuth 2.1 RFC 9728, 15-vector SSRF guard & WAL audit.",
+        "version": "1.1.0",
+        "websiteUrl": "https://ngrey9.github.io/mcpkit-pro/",
+        "repository": {
+          "url": "https://github.com/NGrey9/mcpkit-pro",
+          "source": "github",
+          "id": "1512330969"
+        }
+      },
+      "extensions": {
+        "https://ai-catalog.org/extensions/policy-urls": {
+          "privacyPolicyUrl": "https://ngrey9.github.io/mcpkit-pro/privacy.html",
+          "termsOfServiceUrl": "https://ngrey9.github.io/mcpkit-pro/terms.html"
+        },
+        "https://ai-catalog.org/extensions/metadata": {
+          "license": "Commercial (public docs & benchmarks repo)",
+          "role": "mcp-starter-kit",
+          "transports": [
+            "stdio",
+            "streamable-http"
+          ],
+          "repositoryUrl": "https://github.com/NGrey9/mcpkit-pro",
+          "websiteUrl": "https://ngrey9.github.io/mcpkit-pro/"
+        }
+      }
+    }
+  ]
+}
