@@ -22,7 +22,9 @@ import http.server
 import json
 import os
 import socketserver
+import struct
 import threading
+import urllib.request
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -164,6 +166,7 @@ def run_audit() -> dict:
         "deepDiveStripCards": 0,
         "cloudExitLinksVerified": 0,
         "upworkLinksVerified": 0,
+        "seoDiscoveryVerified": False,
         "xssProbePassed": False,
     }
 
@@ -235,6 +238,38 @@ def run_audit() -> dict:
                         assert metrics["xssType"] == "undefined"
 
                         if page_name == "index.html" and vp_name == "desktop-1440x900":
+                            # Verify OG/Twitter social meta tags in rendered DOM
+                            og_meta = page.evaluate(
+                                """() => ({
+                                  ogImage: document.querySelector('meta[property="og:image"]')?.getAttribute('content') || '',
+                                  ogUrl: document.querySelector('meta[property="og:url"]')?.getAttribute('content') || '',
+                                  twitterCard: document.querySelector('meta[name="twitter:card"]')?.getAttribute('content') || '',
+                                  twitterImage: document.querySelector('meta[name="twitter:image"]')?.getAttribute('content') || '',
+                                })"""
+                            )
+                            assert og_meta["ogImage"] == "https://ngrey9.github.io/veristack-studio/og-card.png", f"Unexpected og:image: {og_meta}"
+                            assert og_meta["ogUrl"] == "https://ngrey9.github.io/veristack-studio/", f"Unexpected og:url: {og_meta}"
+                            assert og_meta["twitterCard"] == "summary_large_image", f"Unexpected twitter:card: {og_meta}"
+                            assert og_meta["twitterImage"] == "https://ngrey9.github.io/veristack-studio/og-card.png", f"Unexpected twitter:image: {og_meta}"
+
+                            # Verify og-card.png (HTTP 200, 1200x630 PNG) + llms.txt + robots.txt + sitemap.xml via subpath HTTP
+                            with urllib.request.urlopen(f"{base_url}/og-card.png") as r:
+                                assert r.status == 200, f"og-card.png HTTP {r.status}"
+                                png_bytes = r.read()
+                                assert png_bytes[:8] == b"\x89PNG\r\n\x1a\n", "og-card.png invalid PNG signature"
+                                w, h = struct.unpack(">II", png_bytes[16:24])
+                                assert (w, h) == (1200, 630), f"og-card.png expected 1200x630, got {w}x{h}"
+                            for seo_file, needle in [
+                                ("llms.txt", "io.github.NGrey9/rowfence"),
+                                ("robots.txt", "Sitemap: https://ngrey9.github.io/veristack-studio/sitemap.xml"),
+                                ("sitemap.xml", "<loc>https://ngrey9.github.io/veristack-studio/llms.txt</loc>"),
+                            ]:
+                                with urllib.request.urlopen(f"{base_url}/{seo_file}") as r:
+                                    assert r.status == 200, f"{seo_file} HTTP {r.status}"
+                                    body = r.read().decode("utf-8")
+                                    assert needle in body, f"{seo_file} missing {needle}"
+                            summary["seoDiscoveryVerified"] = True
+
                             # Verify all 20/20 Polar.sh checkout links rendered in DOM with safe rel/target
                             polar_anchors = page.evaluate(
                                 """() => Array.from(document.querySelectorAll('a[href^="https://buy.polar.sh/"]'))

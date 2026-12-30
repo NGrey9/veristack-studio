@@ -315,6 +315,10 @@ test('Repository layout and GitHub Pages docs/ files exist cleanly', () => {
     'docs/privacy.html',
     'docs/terms.html',
     'docs/refund.html',
+    'docs/og-card.png',
+    'docs/llms.txt',
+    'docs/robots.txt',
+    'docs/sitemap.xml',
   ]) {
     assert.ok(fs.existsSync(path.join(ROOT, rel)), `Missing required file: ${rel}`);
   }
@@ -467,7 +471,15 @@ test('Zero placeholders, zero local workspace leaks, and zero fabricated claims'
     new RegExp('[A-Za-z]:\\\\proj' + 'ects\\\\', 'i'),
   ];
 
-  const filesToScan = [...ALL_DOCS_FILES.map((f) => path.join('docs', f)), 'docs/.well-known/ai-catalog.json', 'README.md', 'LICENSE'];
+  const filesToScan = [
+    ...ALL_DOCS_FILES.map((f) => path.join('docs', f)),
+    'docs/.well-known/ai-catalog.json',
+    'docs/llms.txt',
+    'docs/robots.txt',
+    'docs/sitemap.xml',
+    'README.md',
+    'LICENSE',
+  ];
 
   for (const rel of filesToScan) {
     const content = fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -1355,4 +1367,58 @@ test('AI Catalog discovery manifest (docs/.well-known/ai-catalog.json) conforms 
   }
 
   assert.deepEqual(matchedSlugs, new Set(expectedRepos.keys()), 'AI Catalog missing one or more expected MCP entries');
+});
+
+test('Social preview card (docs/og-card.png 1200x630), OG/Twitter meta tags, llms.txt, robots.txt, and sitemap.xml are valid', () => {
+  const pngBuf = fs.readFileSync(path.join(DOCS_DIR, 'og-card.png'));
+  assert.equal(pngBuf.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', 'docs/og-card.png missing PNG signature');
+  assert.equal(pngBuf.readUInt32BE(16), 1200, 'docs/og-card.png width must be 1200px');
+  assert.equal(pngBuf.readUInt32BE(20), 630, 'docs/og-card.png height must be 630px');
+
+  const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
+  for (const snippet of [
+    '<meta property="og:title"',
+    '<meta property="og:description"',
+    '<meta property="og:image" content="https://ngrey9.github.io/veristack-studio/og-card.png">',
+    '<meta property="og:url" content="https://ngrey9.github.io/veristack-studio/">',
+    '<meta property="og:type" content="website">',
+    '<meta name="twitter:card" content="summary_large_image">',
+    '<meta name="twitter:image" content="https://ngrey9.github.io/veristack-studio/og-card.png">',
+  ]) {
+    assert.ok(indexHtml.includes(snippet), `docs/index.html missing social meta tag: ${snippet}`);
+  }
+
+  const robotsTxt = fs.readFileSync(path.join(DOCS_DIR, 'robots.txt'), 'utf8');
+  assert.match(robotsTxt, /Allow:\s*\//);
+  assert.ok(robotsTxt.includes('Sitemap: https://ngrey9.github.io/veristack-studio/sitemap.xml'));
+
+  const sitemapXml = fs.readFileSync(path.join(DOCS_DIR, 'sitemap.xml'), 'utf8');
+  assert.ok(sitemapXml.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'));
+  for (const loc of [
+    'https://ngrey9.github.io/veristack-studio/',
+    'https://ngrey9.github.io/veristack-studio/llms.txt',
+    'https://ngrey9.github.io/veristack-studio/privacy.html',
+    'https://ngrey9.github.io/veristack-studio/terms.html',
+    'https://ngrey9.github.io/veristack-studio/refund.html',
+  ]) {
+    assert.ok(sitemapXml.includes(`<loc>${loc}</loc>`), `docs/sitemap.xml missing <loc>${loc}</loc>`);
+  }
+
+  const llmsTxt = fs.readFileSync(path.join(DOCS_DIR, 'llms.txt'), 'utf8');
+  assert.ok(llmsTxt.startsWith('# VeriStack Studio'), 'docs/llms.txt must start with H1 title');
+  for (const token of [
+    'https://ngrey9.github.io/veristack-studio/',
+    'https://ngrey9.github.io/veristack-studio/.well-known/ai-catalog.json',
+    'io.github.NGrey9/burnclamp',
+    'io.github.NGrey9/pinfence',
+    'io.github.NGrey9/hookguard',
+    'io.github.NGrey9/rowfence',
+    'ghcr.io/ngrey9/burnclamp:v1.0.0',
+    'ghcr.io/ngrey9/pinfence:v1.0.0',
+    'ghcr.io/ngrey9/hookguard:v1.0.0',
+    'ghcr.io/ngrey9/rowfence:v1.0.0',
+    POLAR_MCP_BUNDLE,
+  ]) {
+    assert.ok(llmsTxt.includes(token), `docs/llms.txt missing ${token}`);
+  }
 });

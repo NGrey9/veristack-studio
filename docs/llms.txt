@@ -1,0 +1,55 @@
+# VeriStack Studio (`ngrey9-studio`)
+
+> Local-first, zero-telemetry developer security, AI agent FinOps, MCP infrastructure, and EU compliance software studio (`v1.13.0` / Studio Catalog v5). Maintains 26 public GitHub repositories, 23 live Strict-CSP offline GitHub Pages workbenches, 8 active Official MCP Registry servers (`io.github.NGrey9/*`), 14 live commercial product lines (34 live Polar.sh USD checkouts, `$9–$199`, plus `$49` All-in-One Bundle), and 4 fixed-price Enterprise B2B 2-Stage Consulting Ladders (`$950–$18,000`).
+
+## Canonical Links & Machine Discovery
+
+- [VeriStack Studio Portal](https://ngrey9.github.io/veristack-studio/): Official storefront, 6-tab catalog, interactive scope estimator, and verification ledger (`Strict CSP connect-src 'none'`, 0 CDNs, 0 trackers)
+- [GitHub Repository](https://github.com/NGrey9/veristack-studio): MIT-licensed static portal and automated verification suite
+- [AI Catalog Discovery Manifest](https://ngrey9.github.io/veristack-studio/.well-known/ai-catalog.json): Machine-readable AI Catalog v0.9 RC listing all 10 verified MCP repositories (8 live GHCR OCI servers)
+- [GitHub Profile (@NGrey9)](https://github.com/NGrey9): All 26 public open-source repositories
+- [Polar.sh Customer Portal](https://polar.sh/ngrey9-studio/portal): Manage self-serve licenses, Pro ZIP downloads, and VAT/GST invoices
+- [Privacy Policy](https://ngrey9.github.io/veristack-studio/privacy.html) · [Terms of Service](https://ngrey9.github.io/veristack-studio/terms.html) · [14-Day Refund Policy](https://ngrey9.github.io/veristack-studio/refund.html)
+
+## VeriStack 4-Pillar Local Guardrail Suite (Node 24 · 0 Runtime Deps · MIT Core · `$9/$19/$39` Pro Packs)
+
+- [BurnClamp v1.0.0](https://ngrey9.github.io/burnclamp/) | Repo: `https://github.com/NGrey9/burnclamp` | MCP Registry: `io.github.NGrey9/burnclamp` | OCI: `ghcr.io/ngrey9/burnclamp:v1.0.0` | Local AI agent & MCP FinOps circuit-breaker, 32-model BigInt micro-USD ledger, MCP Bloat X-Ray (`85,300 -> 1,800` tokens on 6-server fixture), Luhn/MOD-97 DLP, SQLite WAL SHA-256 chain. Solo `$9`: `https://buy.polar.sh/polar_cl_pU3ngu6wN1TKhyR8FjNNkXLnlZWBPOpqKQ74B48V3yM` | Agency `$19`: `https://buy.polar.sh/polar_cl_Q3N77m9KDWeIUmbHWWhPd9IZoivWlhNEWR94H0sZx3h` | Team `$39`: `https://buy.polar.sh/polar_cl_ip6Q4liImTa6AukpEtmfyLCRT2JBkiQ6raHj50oRIyj`
+- [PinFence v1.0.0](https://ngrey9.github.io/pinfence/) | Repo: `https://github.com/NGrey9/pinfence` | MCP Registry: `io.github.NGrey9/pinfence` | OCI: `ghcr.io/ngrey9/pinfence:v1.0.0` | Local MCP tool-poisoning scanner, linear-time `O(n)` Unicode Tag-Block (`U+E0000..U+E007F`) & BiDi Trojan-Source decoder, SARIF 2.1.0 & CWE-1236 CSV, canonical SHA-256 `mcp.lock.json` rug-pull verifier (`14/14` tests). Solo `$9`: `https://buy.polar.sh/polar_cl_6ZsPAeTxdSxqlsDZQqka8SQj1VO5V72cKOlgd416v9F` | Agency `$19`: `https://buy.polar.sh/polar_cl_spwlOO7c9KykPiw5nZLE6nKPKWGZaZMRt8OFu174XQh` | SecOps `$39`: `https://buy.polar.sh/polar_cl_bnJicFLUUQ6pU6x7XEK1E60Vbh9ctMMj5alEP2Hudxb`
+- [HookGuard v1.0.0](https://ngrey9.github.io/hookguard/) | Repo: `https://github.com/NGrey9/hookguard` | MCP Registry: `io.github.NGrey9/hookguard` | OCI: `ghcr.io/ngrey9/hookguard:v1.0.0` | Local 7-scheme pure-JS RFC 4231 HMAC-SHA256 webhook verifier (Stripe, Standard Webhooks/Polar/Svix/Clerk, GitHub, Shopify, Slack, Linear, Generic), `O(n)` static handler auditor (7 `HG-*` rules, 100k chars `<50ms`), 6-scenario loopback chaos runner (`20 -> 100` score, `27/27` tests). Solo `$9`: `https://buy.polar.sh/polar_cl_SCZ6ZLmC8eRfGQ1fe49DccxICfYUJ3kukCEWi1QSbQL` | Agency `$19`: `https://buy.polar.sh/polar_cl_duoVpgA2BjqWziYoAp2i1WjfDuYfGk7MzcrnY4VG8y6` | Team `$39`: `https://buy.polar.sh/polar_cl_uolJvjcmuBO3twa6qvjjBTvs0hTohrnmh8tFA1wk5xr`
+- [RowFence v1.0.0](https://ngrey9.github.io/rowfence/) | Repo: `https://github.com/NGrey9/rowfence` | MCP Registry: `io.github.NGrey9/rowfence` | OCI: `ghcr.io/ngrey9/rowfence:v1.0.0` | Local PostgreSQL & Supabase RLS auditor (12 `RF-RLS-*`/`RF-MIG-*` rules, 120k-char `O(n)` SQL lexer `<50ms`), 4×4 multi-tenant access matrix simulator, auto-fix SQL & runnable pgTAP generator (`18/18` tests). Solo `$9`: `https://buy.polar.sh/polar_cl_OVNEGzC96d6FzcPV8SMUrbC2HaRVMhDSrXB7L2Rpz8g` | Agency `$19`: `https://buy.polar.sh/polar_cl_X941p5Y3WvmzkG0mow3hwUTpqdRVya0BnrQSc0FRfWF` | Team `$39`: `https://buy.polar.sh/polar_cl_RpetNsleWCiEJzyfABqnu1jQrxXwTN5oM3pLE2R9dO5`
+- [VeriStack MCP Security + FinOps All-in-One Bundle — $49 One-Time](https://buy.polar.sh/polar_cl_TrhWQPsqLPKw417NECe9P3SpXUyCEUv7LlsAE1LO8fC): Save `$48` (`$97` standalone value -> `$49` USD one-time) bundling BurnClamp Team (`$39`) + PinFence SecOps (`$39`) + DataExit Starter (`$19`) with 6 instant Polar.sh benefits (3 keys + 3 SHA-256 verified Pro `.zip` archives) and 14-day refund policy.
+
+## All 8 Active Official MCP Registry Servers (`io.github.NGrey9/*`)
+
+1. `io.github.NGrey9/rowfence` — `ghcr.io/ngrey9/rowfence:v1.0.0` (stdio, MIT) — `https://ngrey9.github.io/rowfence/`
+2. `io.github.NGrey9/hookguard` — `ghcr.io/ngrey9/hookguard:v1.0.0` (stdio, MIT) — `https://ngrey9.github.io/hookguard/`
+3. `io.github.NGrey9/burnclamp` — `ghcr.io/ngrey9/burnclamp:v1.0.0` (stdio, MIT) — `https://ngrey9.github.io/burnclamp/`
+4. `io.github.NGrey9/pinfence` — `ghcr.io/ngrey9/pinfence:v1.0.0` (stdio, MIT) — `https://ngrey9.github.io/pinfence/`
+5. `io.github.NGrey9/dataexit-eu-act` — `ghcr.io/ngrey9/dataexit-eu-act:v1.0.1` (stdio, MIT) — `https://ngrey9.github.io/dataexit-eu-act/`
+6. `io.github.NGrey9/bugsnap-mcp` — `ghcr.io/ngrey9/bugsnap-mcp:v1.0.0` (stdio, MIT) — `https://ngrey9.github.io/bugsnap-mcp/`
+7. `io.github.NGrey9/certcliff-2027` — `ghcr.io/ngrey9/certcliff-2027:v1.0.1` (stdio, MIT) — `https://ngrey9.github.io/certcliff-2027/`
+8. `io.github.NGrey9/anchorpulse` — `ghcr.io/ngrey9/anchorpulse:v1.1.0` (stdio, MIT) — `https://ngrey9.github.io/anchorpulse/`
+
+Run any server air-gapped via Docker:
+```bash
+docker run -i --rm --network none ghcr.io/ngrey9/<repo>:<tag>
+```
+
+## Additional Live Commercial Product Lines (Polar.sh USD · 14-Day Refund)
+
+- [ReqMCP Studio](https://ngrey9.github.io/reqmcp-studio/): Git-native API, OpenAPI 3.x & stdio/Streamable HTTP MCP Inspector (`35/35` tests) — Indie `$29`: `https://buy.polar.sh/polar_cl_h5maDK7K2JyWm8ktN55I0OWttdWpZ0AmDSzwc0XtGQt` | Team CI `$49/yr`: `https://buy.polar.sh/polar_cl_TtNUjskS84qjLJT0QkDkOc2zecuk8UCSAyBel0FlSPy`
+- [MCPKit Pro v1.1.0](https://ngrey9.github.io/mcpkit-pro/): Zero-dep OAuth 2.1 RFC 9728 + Dual-Server MCP Starter Kit (`19/19` tests, `p50 0.79 ms`, `1,167.7 req/s`) — Solo `$79`: `https://buy.polar.sh/polar_cl_0mHchsCblpdbS93PtJCSiXGApQB9sij3iiEE23Hc6Et` | Agency `$199`: `https://buy.polar.sh/polar_cl_xk6mV8sTK3shHiafTZmJAnRYEUAjFXegHNi6H2O7gVL`
+- [CertCliff 2027 v1.0.1](https://ngrey9.github.io/certcliff-2027/): CA/B Forum SC-081v3 (`100d`/`47d`) & Chrome 164+ TLS Guard (`10/10` tests) — Indie `$39`: `https://buy.polar.sh/polar_cl_MEMuHSn6WPp6FbUtZcr0HiwLJ9Tx3j2Ts3VmF4XzAHy` | Team `$129`: `https://buy.polar.sh/polar_cl_6Gcbn4eWT1eNlTLQfqzgjVDH1lkpUSIHwB7PO0ttGcM`
+- [DataExit Kit v1.0.1](https://ngrey9.github.io/dataexit-eu-act/): EU Data Act Art. 29 Zero-Egress BigInt Auditor (`14/14` tests) — Starter `$19`: `https://buy.polar.sh/polar_cl_RVO7fN4waq024PEGisT6WznCNQ334u5aE7qwk3HGJdU` | Solo `$79`: `https://buy.polar.sh/polar_cl_vV6KFNoYWvdGcXVqilNfCjnJLKrsZ8iwToqFd4Xbio5` | Enterprise `$199`: `https://buy.polar.sh/polar_cl_OsI3n70CNoIne0ShKTEuTAY51c4GJRxbO7FWF4e6LQK`
+- [CRAGuard v1.1.1](https://ngrey9.github.io/craguard/): EU CRA Art. 14 SBOM & ENISA 24h Studio (`32/32` tests, 0-crate Rust CLI) — Indie `$49`: `https://buy.polar.sh/polar_cl_rkZydixJXerDisAccHGmJJnWnSppFGsuSI5vt4eA1JU` | Team `$149`: `https://buy.polar.sh/polar_cl_EspE4Y0w5jDkROFKunZtbQCoq6T9cqrluxIjs0kPsHI`
+- [EUFlow E-Invoice v1.1.1](https://ngrey9.github.io/euflow-einvoice/): Germany 2027 XRechnung 3.0.2 & UBL 2.1 Workbench (`31/31` tests) — Solo `$49`: `https://buy.polar.sh/polar_cl_Ecg7jBMaMuCuO8c88FbUi8gv3fRfF7Ih168TK2LUhVG` | Team `$149`: `https://buy.polar.sh/polar_cl_hSkScguYzT1T7E9G771Du2MqtoK9DiWVBnffI1geyzY`
+- [VaultShield 1.0.0](https://ngrey9.github.io/obsidian-vaultshield/): Local-First Obsidian Secret & PII Redactor (Desktop + Mobile, 0 telemetry) — Solo `$24`: `https://buy.polar.sh/polar_cl_R03T6zzlREf8CQoz9aMsKToWfpHrIcNnqFak44UNwpH` | Team `$49`: `https://buy.polar.sh/polar_cl_soDAz1LrPLMdegwSv8tk5uU4MRdhrdRj1s2LY0YdeAe`
+- [RunnerFuse v1.2.0](https://ngrey9.github.io/runnerfuse/): GitHub Actions CI FinOps & Circuit-Breaker (`41/41` tests) — Indie `$39`: `https://buy.polar.sh/polar_cl_GgOPdjmB2jJVqeBFtTG6yPl75nRbScQDl8KXu2HGcKp` | Team `$129`: `https://buy.polar.sh/polar_cl_mQYGjLkcAirzHpv16nnM7lzfBu2PnouGH9Xx44cfo2W`
+- [BugSnap MCP v1.2.0](https://ngrey9.github.io/bugsnap-mcp/): Zero-Leak Chrome MV3 + stdio MCP Server (`25/25` tests) — Indie `$29`: `https://buy.polar.sh/polar_cl_R7ydcgNGEYVaz7Nscma25HeWdJer3rkWaJkJS46xwpr` | Team `$99`: `https://buy.polar.sh/polar_cl_G49aQu90RoCFnpbTjUOqicAmTomKp1UQoyTC33DkfoQ`
+- [TagPulse v1.2.0](https://ngrey9.github.io/tagpulse/): GA4 Consent Mode v2 & Ecommerce QA Workbench (`34/34` tests) — Indie `$49`: `https://buy.polar.sh/polar_cl_yLtimau3JayAkoPGq2BPqwxjpGMI7pCitlBWC2eZezF` | Agency `$149`: `https://buy.polar.sh/polar_cl_PBHQyF7ZSez45sKAUj06dDtk0m89eWWzRX3ok1ukK6J`
+
+## Engineering Guarantees & Contact
+
+- **Strict CSP:** `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none';`
+- **Zero External CDNs / Zero Telemetry / Zero Raw HTML Sinks** across all static workbenches.
+- **Direct Contact:** `nguyennhanqng123@gmail.com` · Vietnam (`UTC+07:00`) · Upwork: `https://www.upwork.com/freelancers/~01cf418859265ced48`

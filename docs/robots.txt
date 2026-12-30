@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ngrey9.github.io/veristack-studio/sitemap.xml
